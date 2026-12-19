@@ -65,7 +65,9 @@ export default function PluginResources({ pluginId }: { pluginId: string }) {
   const importResource = (type: 'zip' | 'directory') =>
     run(async () => {
       const path =
-        type === 'zip' ? await tauriApi.dialog.openFile() : await tauriApi.dialog.openDirectory()
+        type === 'zip'
+          ? await tauriApi.dialog.openFile()
+          : await tauriApi.dialog.openDirectory('plugins')
       if (!path) return
       await tauriApi.plugin.registerImportPath(path)
       const next = await tauriApi.resources.preview(pluginId, { type, path })

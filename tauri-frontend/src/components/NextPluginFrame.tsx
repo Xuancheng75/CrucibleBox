@@ -1,3 +1,4 @@
+import { deliverPending } from './SendTo'
 import { createNextUiController } from '../features/plugins/runtime/NextUiController'
 import { useThemeStore } from '../store/theme.store'
 import { useAppStore } from '../store/app.store'
@@ -30,6 +31,13 @@ export function NextPluginFrame({
 }) {
   const frameRef = useRef<HTMLIFrameElement>(null)
   const [ready, setReady] = useState(false)
+  useEffect(() => {
+    if (!ready || !session.permissions?.includes('dialog')) return
+    const deliver = () => deliverPending(pluginId)
+    window.addEventListener('cb-send-ready', deliver)
+    deliver()
+    return () => window.removeEventListener('cb-send-ready', deliver)
+  }, [ready, pluginId, session])
   const [error, setError] = useState<string | null>(null)
   const [leaseError, setLeaseError] = useState(false)
   const reconnectRef = useRef<(() => Promise<void>) | null>(null)
@@ -39,6 +47,7 @@ export function NextPluginFrame({
     let port: MessagePort | undefined
     let dispatcher: ReturnType<typeof createNextDispatcher> | undefined
     let connected = false
+    let fileReferences = false
     let active = true
     let themeStyleEnabled = false
     const themeController = createNextUiController()
@@ -65,9 +74,31 @@ export function NextPluginFrame({
     }
     const drop = (event: Event) => {
       if (!active || !port || !session.permissions?.includes('dialog')) return
-      const detail = (event as CustomEvent<{ pluginId?: unknown; paths?: unknown }>).detail
+      const detail = (
+        event as CustomEvent<{ pluginId?: unknown; paths?: unknown; projectId?: string }>
+      ).detail
       if (detail?.pluginId !== pluginId) return
       try {
+        if (fileReferences) {
+          const paths = validateFilesDropped(JSON.stringify(detail.paths))
+          void invoke(
+            'grant_drop',
+            { token: session.token, paths },
+            { headers: { Origin: window.location.origin } }
+          )
+            .then((files) => {
+              if (active)
+                port?.postMessage({
+                  kind: 'next-file-refs',
+                  files,
+                  context: detail.projectId ? { projectId: detail.projectId } : undefined
+                })
+            })
+            .catch((e) => {
+              if (active) setError(String(e))
+            })
+          return
+        }
         port.postMessage({
           kind: 'next-files-dropped',
           paths: validateFilesDropped(JSON.stringify(detail.paths))
@@ -192,6 +223,7 @@ export function NextPluginFrame({
         if (!active) return
         if (data?.kind === 'next-mounted') {
           clearTimeout(timer)
+          fileReferences = data.fileReferences === true
           setReady(true)
           sendVisibility()
         } else if (data?.kind === 'next-theme-style-subscribe' && data.version === 2) {

@@ -38,12 +38,24 @@ const pluginHostCandidates = staged
       join(target, 'src-tauri', 'binaries', 'cruciblebox-plugin-host-x86_64-pc-windows-gnu.exe')
     ]
   : [
+      join(target, 'App', 'cruciblebox-plugin-host.exe'),
       join(target, 'cruciblebox-plugin-host.exe'),
       join(target, 'resources', 'cruciblebox-plugin-host.exe')
     ]
 const pluginHost = firstFile(pluginHostCandidates)
 if (!pluginHost)
   throw new Error(`Tauri runtime asset missing: cruciblebox-plugin-host.exe (${target})`)
+if (args.includes('--portable')) {
+  const app = join(target, 'App')
+  if (
+    pluginHost !== join(app, 'cruciblebox-plugin-host.exe') ||
+    !firstFile([join(app, 'WebView2Loader.dll')]) ||
+    !firstFile([join(target, '使用手册.md')])
+  )
+    throw Error('Portable 目录缺少运行文件或使用手册')
+  const exe = readFileSync(join(target, 'CrucibleBox.exe'))
+  if (!exe.includes('__TAURI_BUNDLE_TYPE_VAR_UNK')) throw Error('Portable 程序缺少未安装标识')
+}
 // Installed host binaries are fixed; plugin executables belong in installed plugin directories.
 if (!staged) {
   const binaries = new Set([
@@ -53,7 +65,7 @@ if (!staged) {
     'uninstall.exe',
     'uninstall cruciblebox.exe'
   ])
-  for (const root of [target, join(target, 'resources')]) {
+  for (const root of [target, join(target, 'App'), join(target, 'resources')]) {
     if (!existsSync(root)) continue
     for (const entry of readdirSync(root, { withFileTypes: true })) {
       if (

@@ -41,6 +41,16 @@ impl Manager {
         }
         let stage = stage.canonicalize().map_err(|error| error.to_string())?;
         let target = target_parent.join(target.file_name().unwrap());
+        if let Some(approved) = execution.approved_output {
+            if target != approved
+                || params["replace"] != false
+                || params["reference"]
+                    .as_str()
+                    .is_some_and(|path| Path::new(path) != approved)
+            {
+                return Err("PLAN_APPROVAL_REQUIRED".into());
+            }
+        }
         let _parent = crate::next2_files::open_authorized(&target_parent)?;
         drop(crate::next2_files::open_authorized(&stage)?);
         if target.exists() {

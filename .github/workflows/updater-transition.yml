@@ -6,11 +6,19 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: Signed release draft to test (tauri-v2.2.0)
+        description: Signed release draft to test (tauri-v2.3.0)
         required: true
         type: string
+      staged_run:
+        description: Optional successful Tauri Release stage-only run at this commit
+        type: string
+      baseline:
+        description: Previous installed host
+        type: choice
+        default: '2.2.0'
+        options: ['2.2.0', '2.1.1']
       retained_plugin_artifact:
-        description: Existing public 2.1.1 API 6 JavaScript plugin ZIP for data preservation
+        description: Public JavaScript plugin ZIP for the selected baseline with storage write permission
         required: true
         type: string
       installer_test_approved:
@@ -29,10 +37,12 @@ jobs:
     # This approved test downloads the draft; it never publishes or edits it.
     permissions:
       contents: write
+      actions: read
     runs-on: windows-latest
     timeout-minutes: 30
     env:
       CRUCIBLEBOX_INSTALLER_TEST_APPROVED: 'true'
+      CRUCIBLEBOX_UPDATER_BASELINE: ${{ inputs.baseline }}
       CRUCIBLEBOX_UPDATER_TEST_PLUGIN_ARTIFACT: ${{ inputs.retained_plugin_artifact }}
       CARGO_TARGET_DIR: ${{ github.workspace }}/.workbench/updater-transition-target
       TEMP: ${{ github.workspace }}/.workbench/temp
@@ -64,15 +74,29 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ inputs.release_tag }}
+          STAGED_RUN: ${{ inputs.staged_run }}
         run: |
           $ErrorActionPreference = 'Stop'
           $version = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
           if ($env:RELEASE_TAG -ne "tauri-v$version") { throw 'Release tag differs from checked-out source' }
           if ($env:CRUCIBLEBOX_UPDATER_TEST_PLUGIN_ARTIFACT -notmatch '^[a-z0-9][a-z0-9._-]*\.zip$') { throw 'Expected a public ZIP asset filename' }
-          gh release download tauri-v2.1.1 --pattern 'CrucibleBox_2.1.1_x64-setup.exe' --pattern $env:CRUCIBLEBOX_UPDATER_TEST_PLUGIN_ARTIFACT --pattern 'SHA256SUMS.txt' --dir .workbench/updater-transition/old
+          $baseline = $env:CRUCIBLEBOX_UPDATER_BASELINE
+          if ($baseline -notin '2.1.1','2.2.0') { throw 'Unsupported baseline' }
+          $installer = if ($baseline -eq '2.2.0') { 'CrucibleBox_2.2.0_hotfix.1_x64-setup.exe' } else { 'CrucibleBox_2.1.1_x64-setup.exe' }
+          gh release download "tauri-v$baseline" --pattern $installer --pattern $env:CRUCIBLEBOX_UPDATER_TEST_PLUGIN_ARTIFACT --pattern 'SHA256SUMS.txt' --dir .workbench/updater-transition/old
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          gh release download $env:RELEASE_TAG --pattern '*-setup.exe' --pattern '*-setup.exe.sig' --pattern '*win-x64-portable.zip' --dir .workbench/updater-transition/new
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ($env:STAGED_RUN) {
+            if ($env:STAGED_RUN -notmatch '^[0-9]+$') { throw 'Invalid staged run' }
+            $run = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:STAGED_RUN" | ConvertFrom-Json
+            if ($run.conclusion -ne 'success' -or $run.head_sha -ne $env:GITHUB_SHA -or $run.path -ne '.github/workflows/tauri-release.yml' -or $run.event -ne 'workflow_dispatch') { throw 'Unexpected candidate build' }
+            gh run download $env:STAGED_RUN --name "signed-host-$version" --dir .workbench/updater-transition/new
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          } else {
+            gh release download $env:RELEASE_TAG --pattern '*-setup.exe' --pattern '*win-x64-portable.zip' --dir .workbench/updater-transition/new
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            gh release download "developer-v$version" --pattern '*-setup.exe.sig' --dir .workbench/updater-transition/new
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
           Expand-Archive ".workbench/updater-transition/new/CrucibleBox_${version}_win-x64-portable.zip" .workbench/updater-transition/new/portable
           # Compare the signed installer payload before executing any installer.
           $setup = ".workbench/updater-transition/new/CrucibleBox_${version}_x64-setup.exe"

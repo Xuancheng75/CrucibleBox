@@ -10,6 +10,7 @@
   let appearance
   let validateFilesDropped
   const fileListeners = new Set()
+  const receivers = new Set()
   const visibilityListeners = new Set()
   let visible = true
   let validateAppearance
@@ -80,6 +81,7 @@
     activeClientIds.clear()
     appearanceListeners.clear()
     fileListeners.clear()
+    receivers.clear()
     visibilityListeners.clear()
     styleElement?.remove()
     decorations?.remove()
@@ -207,6 +209,10 @@
         }
         return
       }
+      if (data?.kind === 'next-file-refs') {
+        for (const receive of receivers) receive(data.files, data.context)
+        return
+      }
       if (data?.kind === 'next-files-dropped') {
         try {
           const paths = validateFilesDropped(JSON.stringify(data.paths))
@@ -250,6 +256,8 @@
       const cleanup = await renderer.mount({
         root,
         session: data.session,
+        taskQueue: true,
+        taskContext: true,
         exchange,
         appearance,
         enableThemeStyle(version) {
@@ -259,6 +267,10 @@
             port.postMessage({ kind: 'next-theme-style-subscribe', version: 2 })
           }
           return true
+        },
+        onFilesReceived(listener) {
+          receivers.add(listener)
+          return () => receivers.delete(listener)
         },
         onFilesDropped(listener) {
           if (typeof listener !== 'function') throw new Error('INVALID_EVENT')
@@ -281,7 +293,7 @@
         if (disposed) cleanup()
         else unmount = cleanup
       }
-      if (!disposed) port.postMessage({ kind: 'next-mounted' })
+      if (!disposed) port.postMessage({ kind: 'next-mounted',fileReferences: receivers.size>0 })
     } catch (error) {
       root.textContent = String(error)
       close('INTERNAL_ERROR')

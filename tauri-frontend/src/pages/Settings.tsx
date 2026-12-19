@@ -1,3 +1,7 @@
+import { Switch } from 'antd'
+import { useAppStore } from '../store/app.store'
+import { invoke } from '@tauri-apps/api/core'
+import Storage from './Storage'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   Typography,
@@ -50,7 +54,12 @@ function loadChannel(): AppUpdateChannel {
 }
 
 export default function Settings() {
+  const aiEnabled = useAppStore((s) => s.aiEnabled)
   const { token } = antdTheme.useToken()
+  const [portable, setPortable] = useState<boolean>()
+  useEffect(() => {
+    void invoke<boolean>('portable_mode').then(setPortable)
+  }, [])
   const [version, setVersion] = useState('')
   const [platform, setPlatform] = useState('')
   const [updateState, setUpdateState] = useState<UpdateState>({
@@ -483,76 +492,85 @@ export default function Settings() {
         </Space>
       </Card>
 
-      <Card
-        className="ob-surface-card ob-settings-card"
-        data-card-variant="3"
-        title={<span className="ob-card-heading">应用更新</span>}
-        style={{
-          marginTop: 16,
-          border: `1px solid ${token.colorBorder}`,
-          borderRadius: token.borderRadius,
-          boxShadow: 'none'
-        }}
-        styles={{ body: { padding: 24 } }}
-      >
-        <Space direction="vertical" size="middle" style={{ width: '100%' }}>
-          <Space wrap>
-            <Text>更新通道</Text>
-            <Select<AppUpdateChannel>
-              aria-label="更新通道"
-              className="ob-update-channel-select"
-              value={channel}
-              disabled={updateBusy}
-              options={[
-                { value: 'stable', label: '稳定版' },
-                { value: 'beta', label: '测试版' }
-              ]}
-              onChange={(next) => {
-                setChannel(next)
-                void tauriApi.settings.set('updateChannel', next).catch(() => {})
-                try {
-                  localStorage.setItem(UPDATE_CHANNEL_KEY, next)
-                } catch {
-                  // localStorage 不可用时静默降级
-                }
-              }}
-            />
-            <Tag color={updateState.phase === 'error' ? 'error' : 'blue'}>{updateStatus}</Tag>
-          </Space>
-
-          {updateState.phase === 'available' && (
-            <Alert
-              type="success"
-              showIcon
-              icon={<CheckCircleOutlined />}
-              message={`发现新版本 v${updateState.availableVersion ?? ''}`}
-              description={updateState.message ?? '可下载并安装到最新版本。'}
-            />
-          )}
-          {updateState.message && updateState.phase === 'error' && (
-            <Alert type="error" message={updateState.message} />
-          )}
-          {updateState.phase === 'downloading' && (
-            <Progress percent={Math.round(updateState.progressPercent ?? 0)} />
-          )}
-
-          <Space wrap>
-            <Button loading={checking} disabled={updateBusy} onClick={() => void handleCheck()}>
-              检查更新
-            </Button>
-            {updateState.phase === 'available' && (
-              <Button type="primary" loading={downloading} onClick={() => void handleDownload()}>
-                下载更新
-              </Button>
-            )}
-            {updateState.phase === 'downloaded' && (
-              <Button type="primary" danger onClick={() => void handleInstall()}>
-                重启并安装
-              </Button>
-            )}
-          </Space>
+      <Storage portable={portable} />
+      <Card title="本地 AI" style={{ marginTop: 16 }}>
+        <Space>
+          <Switch checked={aiEnabled} onChange={(v) => useAppStore.getState().setAI(v)} />{' '}
+          使用已有的本机模型服务，不下载模型。关闭入口不会取消已批准的任务。
         </Space>
       </Card>
+      {portable === false && (
+        <Card
+          className="ob-surface-card ob-settings-card"
+          data-card-variant="3"
+          title={<span className="ob-card-heading">应用更新</span>}
+          style={{
+            marginTop: 16,
+            border: `1px solid ${token.colorBorder}`,
+            borderRadius: token.borderRadius,
+            boxShadow: 'none'
+          }}
+          styles={{ body: { padding: 24 } }}
+        >
+          <Space direction="vertical" size="middle" style={{ width: '100%' }}>
+            <Space wrap>
+              <Text>更新通道</Text>
+              <Select<AppUpdateChannel>
+                aria-label="更新通道"
+                className="ob-update-channel-select"
+                value={channel}
+                disabled={updateBusy}
+                options={[
+                  { value: 'stable', label: '稳定版' },
+                  { value: 'beta', label: '测试版' }
+                ]}
+                onChange={(next) => {
+                  setChannel(next)
+                  void tauriApi.settings.set('updateChannel', next).catch(() => {})
+                  try {
+                    localStorage.setItem(UPDATE_CHANNEL_KEY, next)
+                  } catch {
+                    // localStorage 不可用时静默降级
+                  }
+                }}
+              />
+              <Tag color={updateState.phase === 'error' ? 'error' : 'blue'}>{updateStatus}</Tag>
+            </Space>
+
+            {updateState.phase === 'available' && (
+              <Alert
+                type="success"
+                showIcon
+                icon={<CheckCircleOutlined />}
+                message={`发现新版本 v${updateState.availableVersion ?? ''}`}
+                description={updateState.message ?? '可下载并安装到最新版本。'}
+              />
+            )}
+            {updateState.message && updateState.phase === 'error' && (
+              <Alert type="error" message={updateState.message} />
+            )}
+            {updateState.phase === 'downloading' && (
+              <Progress percent={Math.round(updateState.progressPercent ?? 0)} />
+            )}
+
+            <Space wrap>
+              <Button loading={checking} disabled={updateBusy} onClick={() => void handleCheck()}>
+                检查更新
+              </Button>
+              {updateState.phase === 'available' && (
+                <Button type="primary" loading={downloading} onClick={() => void handleDownload()}>
+                  下载更新
+                </Button>
+              )}
+              {updateState.phase === 'downloaded' && (
+                <Button type="primary" danger onClick={() => void handleInstall()}>
+                  重启并安装
+                </Button>
+              )}
+            </Space>
+          </Space>
+        </Card>
+      )}
       <Card
         className="ob-surface-card ob-settings-card"
         data-card-variant="4"

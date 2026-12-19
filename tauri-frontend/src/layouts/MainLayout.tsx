@@ -11,6 +11,8 @@ import { pageTransitionDirection, type AppPage } from '../app-pages'
 const { Header, Sider, Content } = Layout
 
 const PAGE_META: Record<AppPage, { title: string; hud: string }> = {
+  assistant: { title: '本地 AI', hud: 'ASSISTANT' },
+  projects: { title: '项目', hud: 'PROJECTS' },
   home: { title: '工作台', hud: 'WORKBENCH' },
   marketplace: { title: '插件市场', hud: 'MARKET' },
   tasks: { title: '任务中心', hud: 'TASKS' },
@@ -26,6 +28,7 @@ interface MainLayoutProps {
 
 export default function MainLayout({ children, appVersion }: MainLayoutProps) {
   const { token } = theme.useToken()
+  const aiEnabled = useAppStore((s) => s.aiEnabled)
   const currentPage = useAppStore((state) => state.currentPage)
   const previousPage = useAppStore((state) => state.previousPage)
   const activePluginId = useAppStore((state) => state.activePluginId)
@@ -99,6 +102,7 @@ export default function MainLayout({ children, appVersion }: MainLayoutProps) {
           }}
         >
           <IconRail
+            aiEnabled={aiEnabled}
             appVersion={appVersion}
             selectedKey={selectedNavigationPage}
             onChange={setCurrentPage}
@@ -121,6 +125,7 @@ export default function MainLayout({ children, appVersion }: MainLayoutProps) {
         {horizontal && (
           <div className="ob-top-navigation">
             <IconRail
+              aiEnabled={aiEnabled}
               appVersion={appVersion}
               selectedKey={selectedNavigationPage}
               onChange={setCurrentPage}

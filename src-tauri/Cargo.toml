@@ -1,6 +1,6 @@
 [package]
 name = "cruciblebox"
-version = "2.2.0"
+version = "2.3.0"
 edition = "2021"
 description = "CrucibleBox - extensible Windows toolbox (Tauri 2)"
 authors = ["CrucibleBox"]
@@ -14,6 +14,8 @@ custom-protocol = ["tauri/custom-protocol"]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
+minisign-verify = "=0.2.5"
+tempfile = "=3.27.0"
 tauri = { version = "2", features = ["protocol-asset"] }
 tauri-plugin-updater = "2"
 tauri-plugin-dialog = "2"
@@ -23,7 +25,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 semver = "1"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
-tempfile = "=3.27.0"
+
 cruciblebox-next2-protocol = { path = "crates/next2-protocol" }
 cruciblebox-next2-runtime = { path = "crates/next2-runtime" }
 cruciblebox-task-core = { path = "crates/task-core" }

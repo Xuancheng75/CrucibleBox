@@ -5,6 +5,9 @@ pub use cruciblebox_repository::{DbStatus, PluginBackendRecord, PluginRow, Versi
 #[derive(Clone)]
 pub struct Db(cruciblebox_repository::Db);
 impl Db {
+    pub fn set_portable_root(&mut self, root: &std::path::Path) {
+        self.0.set_portable_root(root);
+    }
     #[cfg(test)]
     pub(crate) fn conn(&self) -> &std::sync::Mutex<rusqlite::Connection> {
         self.0.fixture_connection()

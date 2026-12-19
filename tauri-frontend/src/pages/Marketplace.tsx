@@ -49,6 +49,7 @@ export default function Marketplace() {
   const [channelReady, setChannelReady] = useState(false)
   const [origins, setOrigins] = useState<PluginMarketplaceOrigin[]>([])
   const [catalogStale, setCatalogStale] = useState(false)
+  const [legacyCatalog, setLegacyCatalog] = useState(false)
 
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set())
   const [selectionMode, setSelectionMode] = useState(false)
@@ -90,6 +91,7 @@ export default function Marketplace() {
         const merged = payload.plugins.map(marketplaceEntry)
         setRemoteCatalog(merged)
         setCatalogStale(payload.stale)
+        setLegacyCatalog(payload.source.endsWith('/plugins.json'))
 
         await fetchPlugins()
         const nextOrigins = await tauriApi.plugin.marketplaceOrigins()
@@ -198,7 +200,7 @@ export default function Marketplace() {
           path,
           taskId: phaseTaskId,
           title: `安装 ${plugin.name}`,
-          marketplaceSourceId: 0
+          marketplaceSourceId: legacyCatalog ? undefined : 0
         }
       ])
     } catch (error) {
@@ -288,7 +290,7 @@ export default function Marketplace() {
           path,
           taskId,
           title: `安装 ${plugin.name}`,
-          marketplaceSourceId: 0
+          marketplaceSourceId: legacyCatalog ? undefined : 0
         }))
       )
     }
@@ -325,6 +327,8 @@ export default function Marketplace() {
               ++catalogGeneration.current
               setChannel(next)
               setRemoteCatalog(null)
+              setCatalogStale(false)
+              setLegacyCatalog(false)
               setSelected(null)
               setSelectionMode(false)
               setSelectedIds(new Set())
@@ -354,6 +358,14 @@ export default function Marketplace() {
           </Button>
         </div>
       </div>
+      {legacyCatalog && (
+        <Alert
+          type="info"
+          showIcon
+          message="正在使用兼容目录。旧版包需逐项确认权限，安装后不标记为已验证的官方来源。"
+          style={{ marginBottom: 16 }}
+        />
+      )}
       {catalogStale && (
         <Alert
           type="warning"

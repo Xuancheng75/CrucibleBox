@@ -2,13 +2,7 @@ import { create } from 'zustand'
 import { tauriApi, type HostTaskEventPayload, type HostTaskMutation } from '../api/tauriApi'
 
 export type HostTaskStatus =
-  | 'queued'
-  | 'running'
-  | 'paused'
-  | 'waiting-user'
-  | 'completed'
-  | 'failed'
-  | 'cancelled'
+  'queued' | 'running' | 'paused' | 'waiting-user' | 'completed' | 'failed' | 'cancelled'
 
 export interface HostTask {
   id: string
@@ -21,6 +15,8 @@ export interface HostTask {
   stage?: string
   owner?: string
   kind?: string
+  parentTaskId?: string | null
+  projectId?: string | null
   resultRefs?: string[]
   createdAt: number
   updatedAt: number
@@ -77,6 +73,8 @@ function toTask(snapshot: HostTaskEventPayload): HostTask {
     owner: snapshot.owner,
     kind: snapshot.kind,
     resultRefs: snapshot.resultRefs,
+    projectId: snapshot.projectId,
+    parentTaskId: snapshot.parentTaskId,
     error: snapshot.error,
     createdAt: snapshot.createdAt ?? Date.now(),
     updatedAt: snapshot.updatedAt ?? Date.now()
@@ -106,6 +104,8 @@ function merge(state: TaskState, task: HostTaskEventPayload): HostTask[] {
     owner: task.owner ?? existing?.owner,
     kind: task.kind ?? existing?.kind,
     resultRefs: task.resultRefs ?? existing?.resultRefs,
+    projectId: task.projectId ?? existing?.projectId,
+    parentTaskId: task.parentTaskId ?? existing?.parentTaskId,
     error: task.error ?? existing?.error,
     createdAt: task.createdAt ?? existing?.createdAt ?? now,
     updatedAt: task.updatedAt ?? now

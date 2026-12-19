@@ -156,6 +156,21 @@ impl Manager {
                 if execution_context.task.is_some() {
                     return Err(error("NESTED_TASK_DENIED".into()));
                 }
+                let parent = params["parentTaskId"].as_str();
+                let project = params["projectId"].as_str();
+                let context_db = (parent.is_some() || project.is_some())
+                    .then(|| self.db.lock().unwrap().clone());
+                let project = if let Some(db) = &context_db {
+                    cruciblebox_repository::task_projection::plugin_task_project(
+                        db.repository(),
+                        &row.id,
+                        parent,
+                        project,
+                    )
+                    .map_err(error)?
+                } else {
+                    None
+                };
                 let mut execution = request.clone();
                 execution.target = serde_json::from_value(params["target"].clone())
                     .map_err(|e| error(e.to_string()))?;
@@ -216,44 +231,64 @@ impl Manager {
                 let execution_owner = row.id.clone();
                 let manager = self.clone();
                 let owner = owner.to_owned();
-                let id = self
-                    .services
-                    .runtime
-                    .start(
-                        &row.id,
-                        &resource,
-                        Box::new(move |ctx| {
-                            ctx.check_cancelled()?;
-                            let result = manager
-                                .execute(
-                                    &owner,
-                                    &execution,
-                                    route,
-                                    Execution {
-                                        task: Some((ctx, &task_provider)),
-                                        deadline: timeout.map(|duration| Instant::now() + duration),
-                                        ..Execution::default()
-                                    },
-                                )
-                                .map_err(|error| format!("{}: {}", error.code, error.message));
-                            manager.file_operations.clear_task(&ctx.task_id())?;
-                            let created = manager
-                                .services
-                                .runtime
-                                .get(&execution_owner, &ctx.task_id())
-                                .and_then(|value| value["createdAt"].as_u64())
-                                .ok_or("TASK_METADATA_UNAVAILABLE")?;
-                            save_task_outcome(
-                                &*manager.db.lock().map_err(|_| "STORAGE_UNAVAILABLE")?,
-                                &execution_owner,
-                                &ctx.task_id(),
-                                created,
-                                &result,
-                            )?;
-                            result
-                        }),
-                    )
-                    .map_err(error)?;
+                let execute = Box::new(move |ctx: &crate::task_runtime::Context| {
+                    ctx.check_cancelled()?;
+                    let result = manager
+                        .execute(
+                            &owner,
+                            &execution,
+                            route,
+                            Execution {
+                                task: Some((ctx, &task_provider)),
+                                deadline: timeout.map(|duration| Instant::now() + duration),
+                                ..Execution::default()
+                            },
+                        )
+                        .map_err(|error| format!("{}: {}", error.code, error.message));
+                    manager.file_operations.clear_task(&ctx.task_id())?;
+                    let created = manager
+                        .services
+                        .runtime
+                        .get(&execution_owner, &ctx.task_id())
+                        .and_then(|value| value["createdAt"].as_u64())
+                        .ok_or("TASK_METADATA_UNAVAILABLE")?;
+                    save_task_outcome(
+                        &*manager.db.lock().map_err(|_| "STORAGE_UNAVAILABLE")?,
+                        &execution_owner,
+                        &ctx.task_id(),
+                        created,
+                        &result,
+                    )?;
+                    result
+                });
+                let runtime = &self.services.runtime;
+                let id = if params["queue"] == true {
+                    runtime.enqueue(&row.id, &resource, execute)
+                } else {
+                    runtime.start(&row.id, &resource, execute)
+                }
+                .map_err(error)?;
+                if let Some(db) = context_db {
+                    if let Err(reason) = cruciblebox_repository::task_projection::link_plan(
+                        db.repository(),
+                        &id,
+                        parent,
+                        project.as_deref(),
+                        None,
+                    ) {
+                        runtime.cancel(&row.id, &id);
+                        return Err(error(reason));
+                    }
+                    if let Some(app) = &self.services.platform.app_handle {
+                        use tauri::Emitter;
+                        if let Some(task) =
+                            cruciblebox_repository::task_projection::get(db.repository(), &id)
+                                .map_err(error)?
+                        {
+                            let _ = app.emit("host:task", task);
+                        }
+                    }
+                }
                 Ok(json!({"taskId":id}))
             }
             "tasks.controlState" => {
@@ -319,7 +354,10 @@ impl Manager {
                 {
                     return Err(error("TASK_AUTHORITY_DENIED".into()));
                 }
-                let accepted = self.services.runtime.cancel(&row.id, id);
+                let db = self.db.lock().unwrap().clone();
+                let accepted =
+                    crate::host_task::cancel_tree(&self.services.runtime, &db, &row.id, id)
+                        .map_err(error)?;
                 Ok(
                     json!({"accepted":accepted,"task":self.task(owner, &row.id, id, false).map_err(error)?}),
                 )

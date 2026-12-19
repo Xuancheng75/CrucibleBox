@@ -55,6 +55,7 @@ export type CapabilityMethod = {
   name: LegacyServiceMethod
   params: CapabilitySchema
   result: CapabilitySchema
+  aiDescription?: string
   contexts?: ('renderer' | 'backend')[]
 }
 export type ServiceMethod = LegacyServiceMethod | CapabilityMethod
@@ -138,7 +139,15 @@ export type FileReference = { ref: string; name: string; bytes: number }
 export type FileReadParams = { ref: string; offset: number; length: number }
 export type FileResolveParams = { ref: string }
 export type FilePublishParams = { taskId: string; path: string; name: string }
-export type TaskStartParams = { target: Target; method: string; params: Json; timeoutMs?: number }
+export type TaskStartParams = {
+  target: Target
+  method: string
+  params: Json
+  timeoutMs?: number
+  queue?: boolean
+  parentTaskId?: string
+  projectId?: string
+}
 export type TaskProgressParams = {
   taskId: string
   sequence: number

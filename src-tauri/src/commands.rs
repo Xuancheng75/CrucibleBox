@@ -225,6 +225,9 @@ pub async fn app_check_update(
     if webview.label() != "main" {
         return Err("unauthorized".into());
     }
+    if crate::portable::portable_mode() {
+        return Err("便携版请下载 Portable 并在退出后更新程序文件".into());
+    }
     let endpoint = match channel.as_str() {
         "stable" => {
             "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-stable/latest.json"
@@ -536,8 +539,19 @@ pub fn plugin_enable(
     }
     let _graph_change = next_backend.next2.graph_change()?;
     let _lifecycle = backend.begin_lifecycle_operation(&id)?;
-    let manifest = crate::manifest::read_manifest(std::path::Path::new(&record.installed_path))
-        .map_err(|error| format!("插件包读取失败：{error}"))?;
+    let path = std::path::Path::new(&record.installed_path);
+    if !path
+        .join("plugin.json")
+        .try_exists()
+        .map_err(|e| e.to_string())?
+    {
+        return Err(format!(
+            "{} 的安装文件缺失，请通过「导入插件」重新导入原安装包 {}-{}.zip 修复。",
+            record.name, record.name, record.version
+        ));
+    }
+    let manifest =
+        crate::manifest::read_manifest(path).map_err(|error| format!("插件包读取失败：{error}"))?;
     if manifest.manifest_version != Some(cruciblebox_next2_protocol::MANIFEST_VERSION) {
         return Err(
             "此插件是旧架构版本，请在插件市场升级到 Next 版本。原插件包和用户数据已保留。".into(),
@@ -911,15 +925,20 @@ fn marketplace_agent(
         .map(|(agent, _)| agent)
 }
 
+#[path = "plugin_collection.rs"]
+pub(crate) mod plugin_collection;
 fn marketplace_catalog_urls(channel: &str) -> Vec<String> {
     let rolling_tag = if channel == "beta" {
         "tauri-beta"
     } else {
         "tauri-stable"
     };
-    vec![format!(
-        "https://github.com/Xuancheng75/CrucibleBox/releases/download/{rolling_tag}/plugins.json"
-    )]
+    let base =
+        format!("https://github.com/Xuancheng75/CrucibleBox/releases/download/{rolling_tag}");
+    vec![
+        format!("{base}/plugins-2.3.json"),
+        format!("{base}/plugins.json"),
+    ]
 }
 
 fn marketplace_channel(requested: Option<&str>) -> Result<String, String> {
@@ -960,7 +979,9 @@ fn fetch_marketplace_catalog(
 ) -> Result<MarketplaceCatalogResponse, String> {
     let channel = marketplace_channel(requested_channel)?;
     if !force_refresh {
-        if let Some((catalog, source, fetched_at)) = read_catalog_cache(db, "official", &channel) {
+        if let Some((catalog, source, fetched_at)) =
+            read_catalog_cache(db, "official-2.3", &channel)
+        {
             let age = SystemTime::now()
                 .duration_since(UNIX_EPOCH)
                 .map(|duration| duration.as_secs().saturating_sub(fetched_at))
@@ -994,13 +1015,14 @@ fn fetch_marketplace_catalog(
     }
 
     let mut catalog_errors = Vec::new();
-    let mut skip_ureq = false;
+    let urls = marketplace_catalog_urls(&channel);
+    let mut index = 0;
 
     #[cfg(windows)]
     if policy.mode != "manual" && !policy.uses_manual_proxy() {
-        for catalog_url in marketplace_catalog_urls(&channel) {
+        while let Some(catalog_url) = urls.get(index) {
             match crate::marketplace_transport::get_text(
-                &catalog_url,
+                catalog_url,
                 MARKETPLACE_MAX_CATALOG_BYTES,
                 policy.uses_system_proxy(),
             ) {
@@ -1013,10 +1035,10 @@ fn fetch_marketplace_catalog(
                             .unwrap_or_default();
                         write_catalog_cache(
                             db,
-                            "official",
+                            "official-2.3",
                             &channel,
                             &value,
-                            &catalog_url,
+                            catalog_url,
                             fetched_at,
                         )?;
                         marketplace_catalog_cache()
@@ -1045,98 +1067,98 @@ fn fetch_marketplace_catalog(
                     let permanent = error.contains("响应状态异常：404");
                     catalog_errors.push(format!("{catalog_url}（WinHTTP）：{error}"));
                     if permanent {
-                        skip_ureq = true;
-                        break;
+                        index += 1;
+                        continue;
                     }
                 }
             }
+            break;
         }
     }
 
-    if !skip_ureq {
-        for catalog_url in marketplace_catalog_urls(&channel) {
-            let agent = match marketplace_agent(&catalog_url, 8, 30, policy) {
-                Ok(agent) => agent,
+    'catalogs: for catalog_url in urls.into_iter().skip(index) {
+        let agent = match marketplace_agent(&catalog_url, 8, 30, policy) {
+            Ok(agent) => agent,
+            Err(error) => {
+                catalog_errors.push(format!("{catalog_url}：路由解析失败：{error}"));
+                break;
+            }
+        };
+        for attempt in 1..=MARKETPLACE_DOWNLOAD_ATTEMPTS {
+            let response = match agent
+                .get(&catalog_url)
+                .set("Accept", "application/json")
+                .set("Cache-Control", "no-cache")
+                .set(
+                    "User-Agent",
+                    concat!("CrucibleBox/", env!("CARGO_PKG_VERSION")),
+                )
+                .call()
+            {
+                Ok(response) => response,
                 Err(error) => {
-                    catalog_errors.push(format!("{catalog_url}：路由解析失败：{error}"));
+                    let permanent = matches!(error, ureq::Error::Status(404, _));
+                    catalog_errors.push(format!("{catalog_url}（第 {attempt} 次）：{error}"));
+                    if permanent {
+                        continue 'catalogs;
+                    }
+                    if attempt < MARKETPLACE_DOWNLOAD_ATTEMPTS {
+                        std::thread::sleep(MARKETPLACE_RETRY_BASE_DELAY * attempt as u32);
+                    }
                     continue;
                 }
             };
-            for attempt in 1..=MARKETPLACE_DOWNLOAD_ATTEMPTS {
-                let response = match agent
-                    .get(&catalog_url)
-                    .set("Accept", "application/json")
-                    .set("Cache-Control", "no-cache")
-                    .set(
-                        "User-Agent",
-                        concat!("CrucibleBox/", env!("CARGO_PKG_VERSION")),
-                    )
-                    .call()
-                {
-                    Ok(response) => response,
-                    Err(error) => {
-                        let permanent = matches!(error, ureq::Error::Status(404, _));
-                        catalog_errors.push(format!("{catalog_url}（第 {attempt} 次）：{error}"));
-                        if permanent {
-                            break;
-                        }
-                        if attempt < MARKETPLACE_DOWNLOAD_ATTEMPTS {
-                            std::thread::sleep(MARKETPLACE_RETRY_BASE_DELAY * attempt as u32);
-                        }
-                        continue;
-                    }
-                };
-                let mut catalog_text = String::new();
-                if let Err(error) = response
-                    .into_reader()
-                    .take(MARKETPLACE_MAX_CATALOG_BYTES + 1)
-                    .read_to_string(&mut catalog_text)
-                {
-                    catalog_errors.push(format!("{catalog_url}（第 {attempt} 次）：{error}"));
-                    continue;
-                }
-                if catalog_text.len() as u64 > MARKETPLACE_MAX_CATALOG_BYTES {
-                    catalog_errors.push(format!("{catalog_url}：官方插件目录超过安全大小限制"));
-                    continue;
-                }
-                match serde_json::from_str::<MarketplaceCatalog>(&catalog_text) {
-                    Ok(value) if validate_catalog(&value).is_ok() => {
-                        let fetched_at = SystemTime::now()
-                            .duration_since(UNIX_EPOCH)
-                            .map(|duration| duration.as_secs())
-                            .unwrap_or_default();
-                        write_catalog_cache(
-                            db,
-                            "official",
-                            &channel,
-                            &value,
-                            &catalog_url,
+            let mut catalog_text = String::new();
+            if let Err(error) = response
+                .into_reader()
+                .take(MARKETPLACE_MAX_CATALOG_BYTES + 1)
+                .read_to_string(&mut catalog_text)
+            {
+                catalog_errors.push(format!("{catalog_url}（第 {attempt} 次）：{error}"));
+                continue;
+            }
+            if catalog_text.len() as u64 > MARKETPLACE_MAX_CATALOG_BYTES {
+                catalog_errors.push(format!("{catalog_url}：官方插件目录超过安全大小限制"));
+                continue;
+            }
+            match serde_json::from_str::<MarketplaceCatalog>(&catalog_text) {
+                Ok(value) if validate_catalog(&value).is_ok() => {
+                    let fetched_at = SystemTime::now()
+                        .duration_since(UNIX_EPOCH)
+                        .map(|duration| duration.as_secs())
+                        .unwrap_or_default();
+                    write_catalog_cache(
+                        db,
+                        "official-2.3",
+                        &channel,
+                        &value,
+                        &catalog_url,
+                        fetched_at,
+                    )?;
+                    marketplace_catalog_cache()
+                        .lock()
+                        .unwrap_or_else(|poisoned| poisoned.into_inner())
+                        .replace(MarketplaceCatalogCache {
+                            channel: channel.clone(),
+                            network_route: policy.cache_key(),
+                            catalog: value.clone(),
+                            source: catalog_url.to_string(),
                             fetched_at,
-                        )?;
-                        marketplace_catalog_cache()
-                            .lock()
-                            .unwrap_or_else(|poisoned| poisoned.into_inner())
-                            .replace(MarketplaceCatalogCache {
-                                channel: channel.clone(),
-                                network_route: policy.cache_key(),
-                                catalog: value.clone(),
-                                source: catalog_url.to_string(),
-                                fetched_at,
-                                checked_at: Instant::now(),
-                            });
-                        return Ok(marketplace_catalog_response(
-                            value,
-                            catalog_url.to_string(),
-                            false,
-                            fetched_at,
-                            policy.route(),
-                        ));
-                    }
-                    Ok(_) => catalog_errors.push(format!("{catalog_url}：官方目录版本不受支持")),
-                    Err(error) => catalog_errors.push(format!("{catalog_url}：解析失败：{error}")),
+                            checked_at: Instant::now(),
+                        });
+                    return Ok(marketplace_catalog_response(
+                        value,
+                        catalog_url.to_string(),
+                        false,
+                        fetched_at,
+                        policy.route(),
+                    ));
                 }
+                Ok(_) => catalog_errors.push(format!("{catalog_url}：官方目录版本不受支持")),
+                Err(error) => catalog_errors.push(format!("{catalog_url}：解析失败：{error}")),
             }
         }
+        break;
     }
 
     let cache = marketplace_catalog_cache()
@@ -1151,7 +1173,7 @@ fn fetch_marketplace_catalog(
             policy.route(),
         ));
     }
-    if let Some((catalog, source, fetched_at)) = read_catalog_cache(db, "official", &channel) {
+    if let Some((catalog, source, fetched_at)) = read_catalog_cache(db, "official-2.3", &channel) {
         return Ok(marketplace_catalog_response(
             catalog,
             source,
@@ -1439,6 +1461,7 @@ fn marketplace_download_execute(
         .into_iter()
         .find(|plugin| plugin.id == id)
         .ok_or_else(|| "当前目录中没有该插件".to_string())?;
+    plugin_collection::check_version(&plugin)?;
     if plugin.size == 0 || plugin.size > MAX_PLUGIN_BYTES {
         return Err("插件包大小超出安全限制".into());
     }
@@ -1830,12 +1853,31 @@ pub fn plugin_install_commit(
     if !is_main_window(&window) {
         return Err("unauthorized".into());
     }
-    let result = install.commit_approved_with_runtime(
-        &install.task_runtime(),
+    commit_install(
+        &install,
+        &db,
         token,
+        marketplace_source_id,
         task_id.as_deref(),
         approval,
-    )?;
+    )
+}
+pub(crate) fn commit_install(
+    install: &crate::install::InstallManager,
+    db: &Arc<Mutex<Db>>,
+    token: String,
+    marketplace_source_id: Option<i64>,
+    task_id: Option<&str>,
+    approval: Option<cruciblebox_next2_runtime::package::Approval>,
+) -> Result<Value, String> {
+    if marketplace_source_id == Some(0) {
+        if let Err(e) = install.require_official(&token) {
+            install.discard(token)?;
+            return Err(e);
+        }
+    }
+    let result =
+        install.commit_approved_with_runtime(&install.task_runtime(), token, task_id, approval)?;
     if let (Some(source_id), Some(plugin_id)) = (
         marketplace_source_id.filter(|id| *id >= 0),
         result
@@ -1846,9 +1888,9 @@ pub fn plugin_install_commit(
         let source_url = if source_id == 0 {
             "official".to_string()
         } else {
-            marketplace_source(&db, source_id)?.url
+            marketplace_source(db, source_id)?.url
         };
-        let db = lock(&db);
+        let db = lock(db);
         db.marketplace_origin_set(plugin_id, source_id, &source_url)
             .map_err(|error| format!("插件安装成功，但记录目录来源失败：{error}"))?;
     }
@@ -2169,18 +2211,40 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "requires GitHub access"]
+    fn live_stable_marketplace_catalog() {
+        let root = tempfile::tempdir().unwrap();
+        let db = Arc::new(Mutex::new(
+            Db::open(&root.path().join("market.db")).unwrap(),
+        ));
+        let policy = crate::network_policy::NetworkPolicy {
+            mode: "system".into(),
+            proxy_url: None,
+        };
+        let response =
+            super::fetch_marketplace_catalog(&db, true, Some("stable"), &policy).unwrap();
+        assert!(!response.stale && !response.catalog.plugins.is_empty());
+        assert!(marketplace_catalog_urls("stable").contains(&response.source));
+        println!(
+            "{} {} entries",
+            response.source,
+            response.catalog.plugins.len()
+        );
+    }
+
+    #[test]
     fn stable_marketplace_catalog_uses_its_channel() {
         let urls = marketplace_catalog_urls("stable");
-        assert_eq!(urls.len(), 1);
+        assert_eq!(urls[1], "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-stable/plugins.json");
         assert_eq!(
             urls[0],
-            "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-stable/plugins.json"
+            "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-stable/plugins-2.3.json"
         );
     }
 
     #[test]
     fn beta_marketplace_catalog_is_channel_isolated() {
         let urls = marketplace_catalog_urls("beta");
-        assert_eq!(urls, vec!["https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-beta/plugins.json"]);
+        assert_eq!(urls, vec!["https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-beta/plugins-2.3.json","https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-beta/plugins.json"]);
     }
 }
