@@ -119,7 +119,7 @@ impl Manager {
         {
             return Err("DIRECTORY_REQUIRED".into());
         }
-        let environment: std::collections::HashMap<String, String> = params
+        let mut environment: std::collections::HashMap<String, String> = params
             .get("environment")
             .map(|value| serde_json::from_value(value.clone()))
             .transpose()
@@ -146,6 +146,17 @@ impl Manager {
                 "TEMP" | "TMP" | "TMPDIR" | "SYSTEMROOT"
             ) {
                 return Err("PROCESS_ENVIRONMENT_RESERVED".into());
+            }
+        }
+        // tool::run clears inherited variables and supplies per-task TEMP/TMP/TMPDIR.
+        if crate::portable::portable_mode() {
+            for (key, path) in
+                crate::portable::profile_environment(crate::portable::root()?.join("Data"))
+            {
+                if names.contains(key) {
+                    return Err("PROCESS_ENVIRONMENT_RESERVED".into());
+                }
+                environment.insert(key.into(), path.to_string_lossy().into_owned());
             }
         }
         let output = cruciblebox_next2_runtime::tool::run(

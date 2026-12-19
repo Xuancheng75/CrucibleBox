@@ -14,6 +14,8 @@ import { tauriApi } from './api/tauriApi'
 import { useTaskStore } from './store/task.store'
 
 const PAGE_COMPONENTS: Record<AppPage, React.LazyExoticComponent<React.ComponentType>> = {
+  assistant: lazy(APP_PAGE_LOADERS.assistant),
+  projects: lazy(APP_PAGE_LOADERS.projects),
   home: lazy(APP_PAGE_LOADERS.home),
   marketplace: lazy(APP_PAGE_LOADERS.marketplace),
   tasks: lazy(APP_PAGE_LOADERS.tasks),
@@ -26,6 +28,8 @@ const StartupUpdatePrompt = lazy(() => import('./components/StartupUpdatePrompt'
 const PluginWorkspace = lazy(() => import('./components/PluginView'))
 
 const PAGE_NAMES: Record<AppPage, string> = {
+  assistant: '本地 AI',
+  projects: '项目',
   home: '主页',
   marketplace: '插件市场',
   tasks: '任务中心',
@@ -85,7 +89,7 @@ export default function App() {
         }
         unlisten = stop
         const snapshot = await tauriApi.hostTasks.list()
-        if (active) snapshot.forEach((task) => useTaskStore.getState().mergeSnapshot(task))
+        if (active) useTaskStore.getState().mergeSnapshots(snapshot)
       })
       .catch((error: unknown) => console.error('[host-tasks] failed to load tasks', error))
     return () => {

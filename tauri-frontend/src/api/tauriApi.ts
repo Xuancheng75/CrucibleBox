@@ -296,6 +296,7 @@ export interface HostTaskEventPayload {
   executorKey?: string | null
   checkpointRef?: string | null
   parentTaskId?: string | null
+  projectId?: string | null
 }
 
 export type HostTaskMutation = Partial<HostTaskEventPayload> & Pick<HostTaskEventPayload, 'id'>
@@ -303,6 +304,10 @@ export type HostTaskMutation = Partial<HostTaskEventPayload> & Pick<HostTaskEven
 // ---------------------------------------------------------------------------
 // API 封装
 // ---------------------------------------------------------------------------
+
+async function pickerDirectory(projects = false) {
+  return (await invoke<string | null>('picker_directory', { projects })) ?? undefined
+}
 
 export const tauriApi = {
   hostTasks: {
@@ -495,6 +500,7 @@ export const tauriApi = {
       const selected = await openDialog({
         multiple: false,
         directory: false,
+        defaultPath: await pickerDirectory(),
         filters: [{ name: 'ZIP 插件包', extensions: ['zip'] }]
       })
       return typeof selected === 'string' ? selected : null
@@ -505,6 +511,7 @@ export const tauriApi = {
       const selected = await openDialog({
         multiple: true,
         directory: false,
+        defaultPath: await pickerDirectory(),
         filters: [{ name: 'ZIP 插件包', extensions: ['zip'] }]
       })
       if (!selected) return []
@@ -512,8 +519,12 @@ export const tauriApi = {
     },
 
     /** 选择插件目录（@tauri-apps/plugin-dialog，替代 Electron dialog:open-directory） */
-    openDirectory: async (): Promise<string | null> => {
-      const selected = await openDialog({ multiple: false, directory: true })
+    openDirectory: async (purpose?: 'plugins' | 'projects'): Promise<string | null> => {
+      const selected = await openDialog({
+        multiple: false,
+        directory: true,
+        defaultPath: purpose ? await pickerDirectory(purpose === 'projects') : undefined
+      })
       return typeof selected === 'string' ? selected : null
     }
   },

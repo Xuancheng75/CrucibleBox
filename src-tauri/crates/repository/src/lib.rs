@@ -19,6 +19,7 @@ use std::sync::{Arc, Mutex};
 /// outer application-state mutex before calling observers or filesystem work.
 #[derive(Clone)]
 pub struct Db {
+    portable_root: Option<Arc<Path>>,
     conn: Arc<Mutex<Connection>>,
 }
 
@@ -32,7 +33,11 @@ pub fn checkpoint_wal_before_copy(path: &Path) -> rusqlite::Result<()> {
 }
 
 impl Db {
-    /// 打开数据库并执行 v1-v10 迁移与日志清理。与 better-sqlite3 引擎语义对等：
+    pub fn set_portable_root(&mut self, root: &Path) {
+        self.portable_root = Some(Arc::from(root));
+    }
+
+    /// 打开数据库并执行 v1-v11 迁移与日志清理。与 better-sqlite3 引擎语义对等：
     /// 迁移失败则抛错（调用方安全退出）；日志清理失败仅记录（不阻断）。
     /// 注意：调用方需确保父目录已创建（对等 TS getDbPath 的 mkdirSync）。
     pub fn open(path: &Path) -> rusqlite::Result<Self> {
@@ -46,6 +51,7 @@ impl Db {
         conn.busy_timeout(std::time::Duration::from_secs(5))?;
 
         let db = Db {
+            portable_root: None,
             conn: Arc::new(Mutex::new(conn)),
         };
         run_migrations(&db)?;
@@ -793,7 +799,7 @@ fn pragma_i64(conn: &Connection, name: &str) -> rusqlite::Result<i64> {
 // 迁移（对等 database/index.ts MIGRATIONS 数组，v1..=v3）
 // ---------------------------------------------------------------------------
 
-const MIGRATIONS_COUNT: i64 = 10;
+const MIGRATIONS_COUNT: i64 = 12;
 
 fn run_migrations(db: &Db) -> rusqlite::Result<()> {
     let mut version = db.version().unwrap_or(0);
@@ -831,6 +837,19 @@ fn migrate_one(db: &Db, version: i64) -> rusqlite::Result<()> {
         6 => migrate_v7(&guard),
         7 => migrate_v8(&guard),
         8 => guard.execute_batch("CREATE TABLE IF NOT EXISTS host_task_executor_revisions (task_id TEXT PRIMARY KEY, owner TEXT NOT NULL, core_sequence INTEGER NOT NULL CHECK(core_sequence >= 0));"),
+        11 => {
+            guard.execute_batch("CREATE TABLE IF NOT EXISTS project_locations (id TEXT PRIMARY KEY, path TEXT NOT NULL);")?;
+            if !guard.prepare("SELECT * FROM host_tasks LIMIT 0")?.column_names().contains(&"approved_plan") {
+                guard.execute_batch("ALTER TABLE host_tasks ADD COLUMN approved_plan TEXT;")?;
+            }
+            Ok(())
+        },
+        10 => {
+            if !guard.prepare("SELECT * FROM host_tasks LIMIT 0")?.column_names().contains(&"project_id") {
+                guard.execute_batch("ALTER TABLE host_tasks ADD COLUMN project_id TEXT;")?;
+            }
+            Ok(())
+        },
         9 => guard.execute_batch("CREATE TABLE IF NOT EXISTS retained_plugin_data (name TEXT PRIMARY KEY, source_id TEXT NOT NULL, config_data TEXT NOT NULL, retained_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP); CREATE TABLE IF NOT EXISTS retained_plugin_storage (name TEXT NOT NULL REFERENCES retained_plugin_data(name) ON DELETE CASCADE, key TEXT NOT NULL, value TEXT NOT NULL, updated_at TEXT, PRIMARY KEY(name,key)); CREATE TABLE IF NOT EXISTS retained_plugin_migrations (name TEXT NOT NULL REFERENCES retained_plugin_data(name) ON DELETE CASCADE, migration TEXT NOT NULL, applied_at TEXT, PRIMARY KEY(name,migration));"),
         _ => Ok(()),
     }

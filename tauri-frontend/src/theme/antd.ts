@@ -5,10 +5,7 @@ import type { ToolboxTheme } from '../../../shared/types/theme.types'
 export function antdThemeConfig(toolboxTheme: ToolboxTheme): ThemeConfig {
   const tokens = toolboxTheme.tokens
   return {
-    algorithm:
-      toolboxTheme.mode === 'dark'
-        ? antdTheme.darkAlgorithm
-        : antdTheme.defaultAlgorithm,
+    algorithm: toolboxTheme.mode === 'dark' ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
     token: {
       colorPrimary: tokens.colorPrimary,
       colorInfo: tokens.colorLink,
@@ -27,6 +24,7 @@ export function antdThemeConfig(toolboxTheme: ToolboxTheme): ThemeConfig {
       fontFamily: tokens.fontFamily
     },
     components: {
+      Button: { primaryShadow: 'none', defaultShadow: 'none' },
       Modal: {
         // Modal 面板（header/content）与 .ob-modal-surface 内容面统一用
         // colorBgContainer：默认 headerBg/contentBg 是 colorBgElevated，与主题 CSS

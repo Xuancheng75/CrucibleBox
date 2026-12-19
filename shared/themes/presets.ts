@@ -1,7 +1,7 @@
 import type { ThemeTokens, ToolboxTheme } from '../types/theme.types'
 
 const DEFAULT_FONT =
-  "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif"
+  "Inter, 'Segoe UI Variable', 'Segoe UI', MiSans, 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans SC', sans-serif"
 
 export function createLightTokens(
   primary: string,
@@ -21,11 +21,11 @@ export function createLightTokens(
     colorTextTertiary: '#c0c0c0',
     colorBorder: '#e8e8e8',
     colorBorderSecondary: '#f0f0f0',
-    colorSuccess: '#52c41a',
+    colorSuccess: '#32825c',
     colorSuccessBg: '#f6ffed',
-    colorWarning: '#faad14',
+    colorWarning: '#a76c17',
     colorWarningBg: '#fffbe6',
-    colorError: '#ff4d4f',
+    colorError: '#c84646',
     colorErrorBg: '#fff2f0',
     colorLink: '#6366f1',
     borderRadius: 10,
@@ -65,16 +65,16 @@ export function createDarkTokens(
 
 function createBlueWorkbenchTokens(): ThemeTokens {
   return {
-    ...createLightTokens('#2f78c2', '#2068ad', '#dfedff'),
+    ...createLightTokens('#2f78c2', '#2068ad', '#e7f0fb'),
     colorBg: '#f7fbff',
-    colorBgLayout: '#f2f7fd',
+    colorBgLayout: '#f1f5fa',
     colorBgContainer: '#ffffff',
     colorBgElevated: '#ffffff',
-    colorText: '#1b3552',
-    colorTextSecondary: '#607f9e',
-    colorTextTertiary: '#829db8',
-    colorBorder: '#cbdeef',
-    colorBorderSecondary: '#dfeaf5',
+    colorText: '#20344c',
+    colorTextSecondary: '#556c84',
+    colorTextTertiary: '#677d92',
+    colorBorder: '#dce5ee',
+    colorBorderSecondary: '#e3eaf1',
     colorLink: '#2f78c2',
     borderRadius: 10
   }

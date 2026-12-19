@@ -71,6 +71,13 @@ impl Manager {
         Ok(Arc::new(Slot {
             version: row.version.clone(),
             token: worker.session().into(),
+            background: kind == InstanceKind::Service && manifest.background,
+            background_dependencies: if manifest.background && kind == InstanceKind::Service {
+                manifest.dependencies.iter().map(|d| d.id.clone()).collect()
+            } else {
+                vec![]
+            },
+            exports: manifest.exports.iter().map(|e| e.id.clone()).collect(),
             background_interval: if kind == InstanceKind::Service {
                 manifest.background_interval_ms.map(Duration::from_millis)
             } else {
@@ -102,6 +109,7 @@ impl Manager {
             .name("next2-worker-supervisor".into())
             .spawn(move || {
                 let mut last_tick = Instant::now();
+                let mut last_use = last_tick;
                 loop {
                     std::thread::sleep(Duration::from_millis(100));
                     let (Some(manager), Some(slot)) = (manager.upgrade(), slot.upgrade()) else {
@@ -112,8 +120,22 @@ impl Manager {
                     {
                         break;
                     }
+                    if !slot.background {
+                        if Arc::strong_count(&slot) > 2 {
+                            last_use = Instant::now();
+                        } else if last_use.elapsed() >= Duration::from_secs(2) {
+                            match manager.retire(&owner, kind, &slot, true) {
+                                Ok(true) => break,
+                                Ok(false) => last_use = Instant::now(),
+                                Err(e) => {
+                                    manager.lifecycle_failure(&owner, &e);
+                                    break;
+                                }
+                            }
+                        }
+                    }
                     if let Err(failure) = manager.poll_worker(&slot, &provider, &mut last_tick) {
-                        if matches!(manager.retire(&owner, kind, &slot), Ok(true)) {
+                        if matches!(manager.retire(&owner, kind, &slot, false), Ok(true)) {
                             manager.lifecycle_failure(&owner, &failure);
                         }
                         break;
@@ -185,8 +207,35 @@ impl Manager {
         owner: &str,
         kind: InstanceKind,
         slot: &Arc<Slot>,
+        idle_only: bool,
     ) -> Result<bool, String> {
+        if idle_only
+            && self
+                .sessions
+                .lock()
+                .map_err(|_| "INTERNAL_ERROR")?
+                .values()
+                .any(|s| s.plugin_id == owner)
+        {
+            return Ok(false);
+        }
         let mut workers = self.workers.lock().map_err(|_| "INTERNAL_ERROR")?;
+        // The map and supervisor each own one Arc. Each active call acquires another under this lock.
+        if idle_only {
+            let needed = kind == InstanceKind::Service
+                && workers.values().any(|worker| {
+                    let Instance::Ready(other) = worker else {
+                        return false;
+                    };
+                    other
+                        .background_dependencies
+                        .iter()
+                        .any(|id| slot.exports.contains(id))
+                });
+            if needed || Arc::strong_count(slot) != 2 {
+                return Ok(false);
+            }
+        }
         let key = (owner.into(), kind);
         if matches!(workers.get(&key), Some(Instance::Ready(current)) if Arc::ptr_eq(current, slot))
         {

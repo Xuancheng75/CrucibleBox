@@ -20,11 +20,12 @@ struct Control {
 struct View {
     payload: Value,
     control: Arc<Control>,
+    order: u64,
 }
 pub struct TaskRuntime {
     authority: Runtime<SqliteRepository, QuietObserver>,
     publications: cruciblebox_file_publication::Store,
-    gate: Mutex<()>,
+    gate: Mutex<u64>,
     views: Mutex<BTreeMap<String, View>>,
     observers: Mutex<BTreeMap<String, Event>>,
 }
@@ -34,6 +35,7 @@ pub struct Context {
     id: String,
     owner: String,
     control: Arc<Control>,
+    queued_admission: bool,
 }
 pub type Executor = Box<dyn FnOnce(&Context) -> Result<Value, String> + Send>;
 fn error(e: Error) -> String {
@@ -151,7 +153,7 @@ impl TaskRuntime {
         Ok(Arc::new(Self {
             authority,
             publications,
-            gate: Mutex::new(()),
+            gate: Mutex::new(0),
             views: Mutex::new(BTreeMap::new()),
             observers: Mutex::new(BTreeMap::new()),
         }))
@@ -258,16 +260,26 @@ impl TaskRuntime {
         resource: &str,
         supplied_id: Option<&str>,
     ) -> Result<Context, String> {
+        self.prepare_with_admission(owner, resource, supplied_id, false)
+    }
+    fn prepare_with_admission(
+        self: &Arc<Self>,
+        owner: &str,
+        resource: &str,
+        supplied_id: Option<&str>,
+        queued_admission: bool,
+    ) -> Result<Context, String> {
         let resource = resource.trim();
         if resource.is_empty() {
             return Err("resourceKey must not be empty".into());
         }
-        let gate = self.gate.lock().map_err(|_| "task authority unavailable")?;
-        // Preserve the existing trusted service single-flight contract.
-        if let Some(id) = self.active(owner, resource) {
-            return Err(format!(
-                "Resource \"{resource}\" is already owned by task \"{id}\""
-            ));
+        let mut gate = self.gate.lock().map_err(|_| "task authority unavailable")?;
+        if !queued_admission {
+            if let Some(id) = self.active(owner, resource) {
+                return Err(format!(
+                    "Resource \"{resource}\" is already owned by task \"{id}\""
+                ));
+            }
         }
         let id = match supplied_id {
             Some(id) => id.to_owned(),
@@ -296,6 +308,8 @@ impl TaskRuntime {
         )
         .map_err(error)?;
         self.authority.submit(record).map_err(error)?;
+        let order = *gate;
+        *gate += 1;
         let control = Arc::new(Control {
             cancelled: AtomicBool::new(false),
             pause: AtomicBool::new(false),
@@ -315,6 +329,7 @@ impl TaskRuntime {
                 View {
                     payload: json!({"taskId":id,"resourceKey":resource,"createdAt":time()}),
                     control: control.clone(),
+                    order,
                 },
             );
         }
@@ -325,6 +340,7 @@ impl TaskRuntime {
             id: id.clone(),
             owner: owner.into(),
             control,
+            queued_admission,
         };
 
         Ok(ctx)
@@ -366,6 +382,7 @@ impl TaskRuntime {
                 id: id.into(),
                 owner: owner.into(),
                 control,
+                queued_admission: false,
             }
             .update_progress(stage, percent, message, None);
         }
@@ -376,7 +393,24 @@ impl TaskRuntime {
         resource: &str,
         execute: Executor,
     ) -> Result<String, String> {
-        let ctx = self.prepare(owner, resource, None)?;
+        self.spawn(owner, resource, false, execute)
+    }
+    pub fn enqueue(
+        self: &Arc<Self>,
+        owner: &str,
+        resource: &str,
+        execute: Executor,
+    ) -> Result<String, String> {
+        self.spawn(owner, resource, true, execute)
+    }
+    fn spawn(
+        self: &Arc<Self>,
+        owner: &str,
+        resource: &str,
+        queued_admission: bool,
+        execute: Executor,
+    ) -> Result<String, String> {
+        let ctx = self.prepare_with_admission(owner, resource, None, queued_admission)?;
         let id = ctx.id.clone();
         let runtime = self.clone();
         let failure_id = id.clone();
@@ -485,6 +519,25 @@ impl TaskRuntime {
     }
 }
 impl Context {
+    fn has_earlier_active_task(&self) -> Result<bool, String> {
+        let active = self.runtime.authority.list(&self.owner).map_err(error)?;
+        let views = self
+            .runtime
+            .views
+            .lock()
+            .map_err(|_| "task views unavailable")?;
+        let current = views.get(&self.id).ok_or("task view missing")?;
+        Ok(active
+            .iter()
+            .filter(|task| !task.status.terminal())
+            .any(|task| {
+                views.get(&task.id).is_some_and(|view| {
+                    view.order < current.order
+                        && view.payload["resourceKey"] == current.payload["resourceKey"]
+                })
+            }))
+    }
+
     fn start_running(&self) -> Result<(), String> {
         loop {
             let gate = self
@@ -498,6 +551,11 @@ impl Context {
                 drop(gate);
                 self.runtime.emit(&self.owner, &self.id);
                 return Err("操作已取消".into());
+            }
+            if self.queued_admission && self.has_earlier_active_task()? {
+                drop(gate);
+                std::thread::sleep(std::time::Duration::from_millis(25));
+                continue;
             }
             let old = self.runtime.snapshot(&self.owner, &self.id)?;
             match self
@@ -640,6 +698,21 @@ impl Context {
         }
         if let Err(diagnostic) = &result {
             if diagnostic.starts_with(cruciblebox_file_publication::RECOVERY_REQUIRED) {
+                // Keep the reservation for startup recovery, but wake waiting plans.
+                if let Some(view) = self
+                    .runtime
+                    .views
+                    .lock()
+                    .map_err(|_| "task views unavailable")?
+                    .get_mut(&self.id)
+                {
+                    view.payload["error"] = json!({
+                        "name": "PublicationRecoveryRequired",
+                        "message": format!("输出未能确认，请重启工具箱恢复。{diagnostic}")
+                    });
+                }
+                drop(gate);
+                self.runtime.emit(&self.owner, &self.id);
                 return Err(diagnostic.clone());
             }
         }
@@ -985,6 +1058,70 @@ fn random_task_id() -> Result<String, String> {
 #[cfg(test)]
 mod tests {
     #[test]
+    fn queued_admission_serializes_by_owner_and_resource() {
+        let runtime = TaskRuntime::memory();
+        let owner = "sample-alpha";
+        let resource = "next2:sample-backend";
+        let (first_started, started) = std::sync::mpsc::channel();
+        let (release, released) = std::sync::mpsc::channel();
+        let first = runtime
+            .start(
+                owner,
+                resource,
+                Box::new(move |_| {
+                    first_started.send(()).unwrap();
+                    released.recv().unwrap();
+                    Ok(json!("first"))
+                }),
+            )
+            .unwrap();
+        started
+            .recv_timeout(std::time::Duration::from_secs(2))
+            .unwrap();
+        assert!(runtime
+            .start(owner, resource, Box::new(|_| Ok(json!(null))))
+            .is_err());
+        let (order, events) = std::sync::mpsc::channel();
+        let mut followers = Vec::new();
+        for number in [2, 3, 4] {
+            let order = order.clone();
+            let id = runtime
+                .enqueue(
+                    owner,
+                    resource,
+                    Box::new(move |_| {
+                        order.send(number).unwrap();
+                        Ok(json!(number))
+                    }),
+                )
+                .unwrap();
+            assert_eq!(runtime.get(owner, &id).unwrap()["status"], "queued");
+            followers.push(id);
+        }
+        assert!(runtime.get("other-owner", &followers[0]).is_none());
+        assert!(runtime.cancel(owner, &followers[1]));
+        wait(&runtime, owner, &followers[1], "cancelled");
+        let independent = runtime
+            .start(owner, "next2:independent", Box::new(|_| Ok(json!(null))))
+            .unwrap();
+        wait(&runtime, owner, &independent, "succeeded");
+        assert_eq!(
+            runtime.get(owner, &followers[0]).unwrap()["status"],
+            "queued"
+        );
+        assert_eq!(
+            runtime.get(owner, &followers[2]).unwrap()["status"],
+            "queued"
+        );
+        release.send(()).unwrap();
+        wait(&runtime, owner, &first, "succeeded");
+        for position in [0, 2] {
+            wait(&runtime, owner, &followers[position], "succeeded");
+        }
+        assert_eq!(events.try_iter().collect::<Vec<_>>(), [2, 4]);
+    }
+
+    #[test]
     fn executor_failure_after_publication_is_visible_and_finished() {
         let runtime = TaskRuntime::memory();
         let ctx = runtime
@@ -1196,7 +1333,12 @@ mod tests {
                 if fail_on_refs {
                     let failure = published.unwrap_err();
                     assert!(failure.starts_with(cruciblebox_file_publication::RECOVERY_REQUIRED));
-                    assert!(ctx.finish_external_commit(&Err(failure)).is_err());
+                    assert!(ctx.finish_external_commit(&Err(failure.clone())).is_err());
+                    assert!(ctx.finish(Err(failure)).is_err());
+                    assert_eq!(
+                        runtime.get("sample-native", "external-output").unwrap()["error"]["name"],
+                        "PublicationRecoveryRequired"
+                    );
                     assert!(
                         stage.exists(),
                         "receipt was acknowledged before references became durable"

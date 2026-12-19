@@ -26,6 +26,9 @@ impl Manager {
         let mut directory = std::env::current_exe().expect("host executable location");
         directory.pop();
         let name = "cruciblebox-plugin-host.exe";
+        if crate::portable::portable_mode() {
+            directory.push("App");
+        }
         let adjacent = directory.join(name);
         let mut candidates = vec![adjacent.clone(), directory.join("resources").join(name)];
         if cfg!(debug_assertions) {

@@ -26,9 +26,12 @@ await mkdir(appdata, { recursive: true })
 const configuration = JSON.parse(await readFile('src-tauri/tauri.conf.json', 'utf8'))
 const retainedArtifact = process.env.CRUCIBLEBOX_UPDATER_TEST_PLUGIN_ARTIFACT
 assert.match(retainedArtifact, /^[a-z0-9][a-z0-9._-]*\.zip$/)
+const baseline = process.env.CRUCIBLEBOX_UPDATER_BASELINE
+assert(['2.1.1', '2.2.0'].includes(baseline))
+const api7 = baseline === '2.2.0'
 const report = {
   passed: false,
-  from: '2.1.1',
+  from: baseline,
   to: configuration.version,
   profile: 'disposable runner account default Windows profile',
   checks: []
@@ -166,9 +169,12 @@ function savedData() {
 }
 let oldApp, server
 try {
-  const oldInstaller = join(root, 'old/CrucibleBox_2.1.1_x64-setup.exe')
+  const installerName = api7
+    ? 'CrucibleBox_2.2.0_hotfix.1_x64-setup.exe'
+    : 'CrucibleBox_2.1.1_x64-setup.exe'
+  const oldInstaller = join(root, 'old', installerName)
   const sums = await readFile(join(root, 'old/SHA256SUMS.txt'), 'utf8')
-  for (const name of ['CrucibleBox_2.1.1_x64-setup.exe', retainedArtifact]) {
+  for (const name of [installerName, retainedArtifact]) {
     const line = sums.split(/\r?\n/).find((line) => line.endsWith('  ' + name))
     assert(line, 'Old release checksum missing: ' + name)
     assert.equal(hash(await readFile(join(root, 'old', name))), line.slice(0, 64).toLowerCase())
@@ -181,7 +187,7 @@ try {
     stdio: 'inherit'
   })
   let page = await connect()
-  assert.equal(await page.invoke('app_get_version'), '2.1.1')
+  assert.equal(await page.invoke('app_get_version'), baseline)
   assert.equal(await page.invoke('settings_set', { key: 'updateChannel', value: 'stable' }), true)
   assert.equal(await page.invoke('settings_get', { key: 'updateChannel' }), 'stable')
   const pluginPath = join(root, 'old', retainedArtifact)
@@ -212,7 +218,7 @@ try {
   )
   const response = await page.invoke('next_renderer_request', {
     raw: JSON.stringify({
-      wireVersion: 4,
+      wireVersion: api7 ? 5 : 4,
       requestId: 'renderer-1',
       session: descriptor.token,
       target: { kind: 'platform' },
@@ -237,7 +243,7 @@ try {
   await writeFile(userFile, userBytes)
   const before = savedData()
   report.checks.push(
-    'official-2.1.1-installed-and-started',
+    `official-${baseline}-installed-and-started`,
     'old-plugin-import-and-real-public-storage-write'
   )
   const setupName = `CrucibleBox_${configuration.version}_x64-setup.exe`
@@ -322,7 +328,7 @@ try {
   const plugins = await page.invoke('plugin_list'),
     retained = plugins.find((item) => item.name === oldPlugin.name)
   assert.equal(retained.version, oldPlugin.version)
-  assert.equal(retained.enabled, false)
+  assert.equal(retained.enabled, api7)
   page.close()
   assert.deepEqual(savedData(), before)
   assert.deepEqual(await readFile(userFile), userBytes)
@@ -332,7 +338,9 @@ try {
       hash(
         name === 'cruciblebox.exe'
           ? expected
-          : await readFile(join(root, 'new/portable/CrucibleBox', name))
+          : await readFile(
+              join(root, 'new/portable/CrucibleBox', name === 'cruciblebox.exe' ? '' : 'App', name)
+            )
       )
     )
   report.checks.push(
@@ -340,9 +348,9 @@ try {
     'valid-update-download-signature-and-NSIS-install',
     'installed-executables-match-signed-NSIS-payload',
     'NSIS-payload-matches-portable-except-exact-Tauri-bundle-marker',
-    'updated-2.2.0-startup',
+    `updated-${configuration.version}-startup`,
     'settings-records-config-KV-migration-marks-user-files-retained',
-    'old-API6-disabled-with-data-retained'
+    api7 ? 'API7-enabled-with-data-retained' : 'old-API6-disabled-with-data-retained'
   )
   report.installerSha256 = hash(setup)
   report.executableSha256 = hash(expected)

@@ -1,3 +1,4 @@
+import { invoke } from '@tauri-apps/api/core'
 import { useEffect, useRef, useState } from 'react'
 import { Alert, Button, Modal, Progress, Space, Tag, Typography, theme } from 'antd'
 import { DownloadOutlined, RocketOutlined } from '@ant-design/icons'
@@ -44,6 +45,7 @@ export default function StartupUpdatePrompt() {
 
     void (async () => {
       try {
+        if ((await invoke<boolean>('portable_mode')) || cancelled) return
         const metadata = await retryUpdateCheck(
           () => tauriApi.app.checkUpdate('stable', UPDATE_CHECK_TIMEOUT_MS),
           { timeoutMs: UPDATE_CHECK_TIMEOUT_MS, maxAttempts: 2, retryDelayMs: 1_000 }
@@ -169,7 +171,11 @@ export default function StartupUpdatePrompt() {
         phase === 'available' ? (
           <Space>
             <Button onClick={closePrompt}>稍后提醒</Button>
-            <Button type="primary" icon={<DownloadOutlined />} onClick={() => void handleDownload()}>
+            <Button
+              type="primary"
+              icon={<DownloadOutlined />}
+              onClick={() => void handleDownload()}
+            >
               立即更新
             </Button>
           </Space>

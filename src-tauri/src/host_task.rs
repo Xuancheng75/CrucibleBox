@@ -14,27 +14,24 @@ use cruciblebox_repository::task_projection::upsert_projection;
 pub use cruciblebox_repository::task_projection::{
     list, recover, remove_terminal, upsert, HostTaskMutation, HostTaskSnapshot,
 };
-fn is_terminal(status: &str) -> bool {
-    matches!(status, "completed" | "failed" | "cancelled")
-}
-
 fn should_emit(task: &HostTaskSnapshot) -> bool {
     static LAST_EMIT: OnceLock<Mutex<HashMap<String, Instant>>> = OnceLock::new();
     let last = LAST_EMIT.get_or_init(|| Mutex::new(HashMap::new()));
     let now = Instant::now();
-    {
-        let mut last = last.lock().unwrap();
-        if is_terminal(&task.status)
-            || last
-                .get(&task.id)
-                .is_none_or(|previous| now.duration_since(*previous) >= Duration::from_millis(100))
-        {
-            last.insert(task.id.clone(), now);
-            true
-        } else {
-            false
-        }
+    let mut last = last.lock().unwrap();
+    // Only continuous progress needs throttling. A pause or finish may be the last event.
+    if task.status != "running" {
+        last.remove(&task.id);
+        return true;
     }
+    if last
+        .get(&task.id)
+        .is_some_and(|previous| now.duration_since(*previous) < Duration::from_millis(100))
+    {
+        return false;
+    }
+    last.insert(task.id.clone(), now);
+    true
 }
 
 fn emit_task(window: &WebviewWindow, task: &HostTaskSnapshot) {
@@ -70,7 +67,11 @@ pub fn executor_observer(
             _ => return,
         };
         let progress = snapshot.get("progress");
-        let refs = if let Some(refs) = snapshot.get("resultRefs").and_then(Value::as_array) {
+        let refs = if let Some(refs) = snapshot
+            .get("resultRefs")
+            .and_then(Value::as_array)
+            .filter(|items| !items.is_empty())
+        {
             refs.iter()
                 .filter_map(Value::as_str)
                 .map(str::to_string)
@@ -97,7 +98,9 @@ pub fn executor_observer(
             } else {
                 "plugin".into()
             }),
-            title: Some(if owner == "marketplace" {
+            title: Some(if owner == "assistant" {
+                "AI 任务".into()
+            } else if owner == "marketplace" {
                 "下载插件".into()
             } else if owner == "plugin-install" {
                 if kind.starts_with("resource-download:") {
@@ -136,6 +139,7 @@ pub fn executor_observer(
             executor_key: Some(format!("{owner}.{kind}")),
             checkpoint_ref: None,
             parent_task_id: None,
+            project_id: None,
         };
         let result = {
             let db = db.lock().unwrap();
@@ -229,6 +233,21 @@ pub fn host_task_reveal_result(
     }
 }
 
+pub fn cancel_tree(
+    runtime: &crate::task_runtime::TaskRuntime,
+    db: &Db,
+    owner: &str,
+    id: &str,
+) -> Result<bool, String> {
+    if !runtime.cancel(owner, id) {
+        return Ok(false);
+    }
+    for child in cruciblebox_repository::task_projection::child_tasks(db.repository(), owner, id)? {
+        runtime.cancel(owner, &child);
+    }
+    Ok(true)
+}
+
 #[tauri::command(async)]
 pub fn host_task_cancel(
     window: WebviewWindow,
@@ -249,7 +268,8 @@ pub fn host_task_cancel(
     if task.source == "marketplace" {
         return crate::commands::marketplace_cancel_task(window, id);
     }
-    Ok(runtime.cancel(&task.owner, &id))
+    let db = db.lock().unwrap().clone();
+    cancel_tree(&runtime, &db, &task.owner, &id)
 }
 
 #[tauri::command(async)]
@@ -295,7 +315,62 @@ mod tests {
             executor_key: None,
             checkpoint_ref: None,
             parent_task_id: None,
+            project_id: None,
         }
+    }
+
+    #[test]
+    fn moved_task_results_keep_external_paths() {
+        let (mut db, dir) = temp_db();
+        let old = dir.join("旧目录");
+        let new = dir.join("新 目录");
+        let mut legacy = change("legacy", "completed", 100);
+        legacy.result_refs = Some(vec![
+            old.join("Data/report.csv").to_string_lossy().into_owned(),
+            old.join("user.txt").to_string_lossy().into_owned(),
+        ]);
+        upsert(&db, legacy).unwrap();
+        db.set_portable_root(&old);
+        let file = "Projects/实验/Outputs/报告.docx";
+        let external = dir.join("outside.csv").to_string_lossy().into_owned();
+        let mut task = change("plan", "running", 10);
+        task.result_refs = Some(vec![
+            old.join(file).to_string_lossy().into_owned(),
+            external.clone(),
+        ]);
+        task.checkpoint_ref = Some(old.join("Data/resume").to_string_lossy().into_owned());
+        upsert(&db, task).unwrap();
+        drop(db);
+        let mut db = Db::open(&dir.join("tasks.db")).unwrap();
+        db.set_portable_root(&new);
+        std::fs::create_dir_all(new.join("Data")).unwrap();
+        std::fs::write(new.join("Data/resume"), b"ready").unwrap();
+        std::fs::write(new.join("Data/report.csv"), b"x,y").unwrap();
+        std::fs::write(new.join("user.txt"), b"outside").unwrap();
+        cruciblebox_repository::task_projection::migrate_portable_refs(db.repository(), &old)
+            .unwrap();
+        let legacy = cruciblebox_repository::task_projection::get(db.repository(), "legacy")
+            .unwrap()
+            .unwrap();
+        assert_eq!(
+            legacy.result_refs[0],
+            new.join("Data/report.csv").to_string_lossy()
+        );
+        assert_eq!(
+            legacy.result_refs[1],
+            old.join("user.txt").to_string_lossy()
+        );
+        recover(&db).unwrap();
+        let task = cruciblebox_repository::task_projection::get(db.repository(), "plan")
+            .unwrap()
+            .unwrap();
+        assert_eq!(task.status, "paused");
+        assert_eq!(
+            task.result_refs,
+            [new.join(file).to_string_lossy().into_owned(), external]
+        );
+        drop(db);
+        std::fs::remove_dir_all(dir).unwrap();
     }
 
     #[test]

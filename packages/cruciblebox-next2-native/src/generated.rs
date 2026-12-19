@@ -12,6 +12,8 @@ pub struct CapabilityMethod {
     pub params: CapabilitySchema,
     pub result: CapabilitySchema,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ai_description: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub contexts: Option<Vec<String>>,
 }
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]

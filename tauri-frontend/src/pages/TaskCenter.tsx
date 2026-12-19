@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { App, Button, Empty, Progress, Space, Tabs, Tag, Typography, theme } from 'antd'
+import { useEffect, useRef, useState } from 'react'
+import SendTo from '../components/SendTo'
+import { Select, App, Button, Empty, Progress, Space, Tabs, Tag, Typography, theme } from 'antd'
 import { CheckCircleOutlined, ClearOutlined, ClockCircleOutlined } from '@ant-design/icons'
 import { useTaskStore, type HostTaskStatus } from '../store/task.store'
-import { useAppStore } from '../store/app.store'
+import { useAppStore, type AssistantPlan } from '../store/app.store'
+import { invoke } from '@tauri-apps/api/core'
 import { usePluginStore } from '../store/plugin.store'
 import PluginLogs, { type PluginLogsHandle } from './PluginLogs'
 import { tauriApi } from '../api/tauriApi'
@@ -25,14 +27,32 @@ export default function TaskCenter() {
   const { message } = App.useApp()
   const [cancelling, setCancelling] = useState<Set<string>>(new Set())
   const tasks = useTaskStore((state) => state.tasks)
-  const variants = useMemo(() => cardVariants(tasks.map((task) => task.id)), [tasks])
-  const clearCompleted = useTaskStore((state) => state.clearCompleted)
-  const removeTask = useTaskStore((state) => state.removeTask)
+  const [limit, setLimit] = useState(30)
+  const removeTask = (id?: string) =>
+    useTaskStore
+      .getState()
+      .removeTerminal(id)
+      .catch((error) => message.error(String(error)))
   const activityTab = useAppStore((state) => state.activityTab)
   const setActivityTab = useAppStore((state) => state.setActivityTab)
+  const aiEnabled = useAppStore((s) => s.aiEnabled)
+  async function review(id: string) {
+    try {
+      const plan = await invoke<AssistantPlan>('assistant_review', { id })
+      if (!useAppStore.getState().aiEnabled) return
+      useAppStore.setState({ assistantFiles: [...plan.inputs], reviewPlan: plan })
+      useAppStore.getState().setCurrentPage('assistant')
+    } catch (error) {
+      message.error(String(error))
+    }
+  }
   const logsRef = useRef<PluginLogsHandle>(null)
   const plugins = usePluginStore((state) => state.plugins)
   const goToTaskOwner = (owner?: string, source?: string) => {
+    if (owner === 'assistant' && useAppStore.getState().aiEnabled) {
+      useAppStore.getState().setCurrentPage('assistant')
+      return
+    }
     if (source === 'marketplace') {
       useAppStore.getState().setCurrentPage('marketplace')
       return
@@ -66,7 +86,7 @@ export default function TaskCenter() {
       accepted = await tauriApi.hostTasks.cancel(id)
       if (!accepted) {
         const snapshots = await tauriApi.hostTasks.list()
-        for (const snapshot of snapshots) useTaskStore.getState().mergeSnapshot(snapshot)
+        useTaskStore.getState().mergeSnapshots(snapshots)
         message.info('任务已结束或无法取消，请检查最新状态')
       }
     } catch (error) {
@@ -81,12 +101,37 @@ export default function TaskCenter() {
     }
   }
 
+  const [status, setStatus] = useState<string>()
+  const [owner, setOwner] = useState<string>()
+  const [project, setProject] = useState<string>()
+  const [projectNames, setProjectNames] = useState<Record<string, string>>({})
+  const [details, setDetails] = useState<{ id: string; plan: AssistantPlan }>()
+  async function showPlan(id: string) {
+    if (details?.id === id) {
+      setDetails(undefined)
+      return
+    }
+    try {
+      const plan = await invoke<AssistantPlan>('assistant_review', { id })
+      setDetails({ id, plan })
+    } catch (error) {
+      message.error(String(error))
+    }
+  }
+  const visible = tasks.filter(
+    (t) =>
+      (!status || t.status === status) &&
+      (!owner || t.owner === owner) &&
+      (!project || t.projectId === project)
+  )
+  const page = visible.slice(0, limit)
+  const variants = cardVariants(page.map((t) => t.id))
   const taskList =
-    tasks.length === 0 ? (
+    visible.length === 0 ? (
       <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="当前没有后台任务" />
     ) : (
-      <Space direction="vertical" size={12} style={{ width: '100%' }}>
-        {tasks.map((task) => {
+      <Space direction="vertical" size={16} style={{ width: '100%' }}>
+        {page.map((task) => {
           const meta = STATUS_META[task.status]
           return (
             <article
@@ -100,7 +145,7 @@ export default function TaskCenter() {
                 background: token.colorBgContainer
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 {task.status === 'completed' ? (
                   <CheckCircleOutlined style={{ color: token.colorSuccess }} />
                 ) : (
@@ -108,15 +153,33 @@ export default function TaskCenter() {
                 )}
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div className="ob-card-heading" style={{ fontWeight: 600 }}>
+                    {task.parentTaskId && (
+                      <span title={task.parentTaskId}>
+                        ↳ {tasks.find((t) => t.id === task.parentTaskId)?.title} /{' '}
+                      </span>
+                    )}
                     {task.title}
                   </div>
                   {task.detail && (
-                    <div style={{ color: token.colorTextSecondary, fontSize: 12, marginTop: 3 }}>
+                    <div style={{ color: token.colorTextSecondary, fontSize: 12, marginTop: 4 }}>
                       {task.detail}
                     </div>
                   )}
                 </div>
                 <Tag color={meta.color}>{meta.label}</Tag>
+                {task.owner === 'assistant' &&
+                  ['completed', 'failed', 'cancelled'].includes(task.status) && (
+                    <Button size="small" onClick={() => void showPlan(task.id)}>
+                      {details?.id === task.id ? '收起' : '计划详情'}
+                    </Button>
+                  )}
+                {aiEnabled &&
+                  task.owner === 'assistant' &&
+                  ['completed', 'failed', 'cancelled'].includes(task.status) && (
+                    <Button size="small" onClick={() => void review(task.id)}>
+                      重新审核并执行
+                    </Button>
+                  )}
                 {['failed', 'paused', 'waiting-user'].includes(task.status) &&
                   (task.source === 'marketplace' ||
                     (task.owner &&
@@ -145,6 +208,24 @@ export default function TaskCenter() {
                     </Button>
                   )}
               </div>
+              {details?.id === task.id && (
+                <div style={{ overflowWrap: 'anywhere' }}>
+                  {details.plan.inputs.map((path, i) => (
+                    <div key={i}>输入 · {path}</div>
+                  ))}
+                  <ol>
+                    {details.plan.tools.map((tool, i) => (
+                      <li key={i}>
+                        {tool.plugin} · {tool.description} ·{' '}
+                        {details.plan.sources[i]
+                          .map((n) => (n ? '步骤 ' + n : '输入文件'))
+                          .join('、')}{' '}
+                        → {tool.output}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
               {typeof task.progress === 'number' && (
                 <Progress
                   percent={Math.max(0, Math.min(100, task.progress))}
@@ -161,26 +242,33 @@ export default function TaskCenter() {
               {!!task.resultRefs?.length && (
                 <Space wrap style={{ marginTop: 8 }}>
                   {task.resultRefs.map((path) => (
-                    <Button
-                      key={path}
-                      size="small"
-                      title={path}
-                      onClick={() =>
-                        void tauriApi.hostTasks
-                          .revealResult(task.id, path)
-                          .catch((error: unknown) =>
-                            message.error(error instanceof Error ? error.message : String(error))
-                          )
-                      }
-                    >
-                      查看结果位置
-                    </Button>
+                    <Space key={path}>
+                      <SendTo path={path} projectId={task.projectId ?? undefined} />
+                      <Button
+                        size="small"
+                        title={path}
+                        onClick={() =>
+                          void tauriApi.hostTasks
+                            .revealResult(task.id, path)
+                            .catch((error: unknown) =>
+                              message.error(error instanceof Error ? error.message : String(error))
+                            )
+                        }
+                      >
+                        查看结果位置
+                      </Button>
+                    </Space>
                   ))}
                 </Space>
               )}
             </article>
           )
         })}
+        {visible.length > limit && (
+          <Button onClick={() => setLimit(limit + 30)}>
+            显示更多（剩余 {visible.length - limit} 项）
+          </Button>
+        )}
       </Space>
     )
 
@@ -194,16 +282,71 @@ export default function TaskCenter() {
         </div>
         <Button
           icon={<ClearOutlined />}
-          onClick={() => (activityTab === 'logs' ? logsRef.current?.clear() : clearCompleted())}
+          onClick={() => (activityTab === 'logs' ? logsRef.current?.clear() : removeTask())}
           disabled={
             activityTab === 'tasks' &&
             !tasks.some((task) => ['completed', 'failed', 'cancelled'].includes(task.status))
           }
         >
-          清理
+          {activityTab === 'logs' ? '清空日志' : '清除已结束任务'}
         </Button>
       </div>
 
+      {activityTab === 'tasks' && (
+        <Space wrap>
+          <Select
+            allowClear
+            style={{ width: 130 }}
+            placeholder="全部状态"
+            value={status}
+            onChange={(value) => {
+              setStatus(value)
+              setLimit(30)
+            }}
+            options={Object.entries(STATUS_META).map(([value, m]) => ({ value, label: m.label }))}
+          />
+          <Select
+            allowClear
+            style={{ width: 180 }}
+            placeholder="全部来源"
+            value={owner}
+            onChange={(value) => {
+              setOwner(value)
+              setLimit(30)
+            }}
+            options={[...new Set(tasks.flatMap((t) => (t.owner ? [t.owner] : [])))].map(
+              (value) => ({
+                value,
+                label: plugins.find((p) => p.id === value || p.name === value)?.displayName ?? value
+              })
+            )}
+          />
+          <Select
+            allowClear
+            style={{ width: 180 }}
+            placeholder="全部项目"
+            onOpenChange={(open) => {
+              if (open)
+                void invoke<Record<string, string>>('project_action', {
+                  action: 'names',
+                  folder: '',
+                  name: '',
+                  paths: []
+                })
+                  .then(setProjectNames)
+                  .catch((error) => message.error(String(error)))
+            }}
+            value={project}
+            onChange={(value) => {
+              setProject(value)
+              setLimit(30)
+            }}
+            options={[...new Set(tasks.flatMap((t) => (t.projectId ? [t.projectId] : [])))].map(
+              (value) => ({ value, label: projectNames[value] ?? value })
+            )}
+          />
+        </Space>
+      )}
       <Tabs
         activeKey={activityTab}
         onChange={(key) => setActivityTab(key as 'tasks' | 'logs')}

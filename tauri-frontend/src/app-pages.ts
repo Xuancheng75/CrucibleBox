@@ -2,6 +2,8 @@ import type { ComponentType } from 'react'
 
 export const APP_PAGE_IDS = [
   'home',
+  'assistant',
+  'projects',
   'marketplace',
   'tasks',
   'logs',
@@ -12,6 +14,8 @@ export const APP_PAGE_IDS = [
 export type AppPage = (typeof APP_PAGE_IDS)[number]
 
 const NAV_ORDER: Record<AppPage, number> = {
+  assistant: 2,
+  projects: 1,
   home: 0,
   marketplace: 1,
   tasks: 2,
@@ -36,6 +40,8 @@ export function pageTransitionDirection(
 type PageModule = { default: ComponentType }
 
 export const APP_PAGE_LOADERS: Record<AppPage, () => Promise<PageModule>> = {
+  assistant: () => import('./pages/Assistant'),
+  projects: () => import('./pages/Projects'),
   home: () => import('./pages/HomeFocus'),
   marketplace: () => import('./pages/Marketplace'),
   tasks: () => import('./pages/TaskCenter'),

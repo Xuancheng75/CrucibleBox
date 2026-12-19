@@ -11,6 +11,8 @@ import { pageTransitionDirection, type AppPage } from '../app-pages'
 const { Header, Sider, Content } = Layout
 
 const PAGE_META: Record<AppPage, { title: string; hud: string }> = {
+  assistant: { title: '本地 AI', hud: 'ASSISTANT' },
+  projects: { title: '项目', hud: 'PROJECTS' },
   home: { title: '工作台', hud: 'WORKBENCH' },
   marketplace: { title: '插件市场', hud: 'MARKET' },
   tasks: { title: '任务中心', hud: 'TASKS' },
@@ -26,6 +28,7 @@ interface MainLayoutProps {
 
 export default function MainLayout({ children, appVersion }: MainLayoutProps) {
   const { token } = theme.useToken()
+  const aiEnabled = useAppStore((s) => s.aiEnabled)
   const currentPage = useAppStore((state) => state.currentPage)
   const previousPage = useAppStore((state) => state.previousPage)
   const activePluginId = useAppStore((state) => state.activePluginId)
@@ -87,6 +90,7 @@ export default function MainLayout({ children, appVersion }: MainLayoutProps) {
           collapsedWidth={56}
           style={{
             position: 'fixed',
+            transition: 'none',
             left: 0,
             top: 0,
             zIndex: 20,
@@ -99,6 +103,7 @@ export default function MainLayout({ children, appVersion }: MainLayoutProps) {
           }}
         >
           <IconRail
+            aiEnabled={aiEnabled}
             appVersion={appVersion}
             selectedKey={selectedNavigationPage}
             onChange={setCurrentPage}
@@ -121,6 +126,7 @@ export default function MainLayout({ children, appVersion }: MainLayoutProps) {
         {horizontal && (
           <div className="ob-top-navigation">
             <IconRail
+              aiEnabled={aiEnabled}
               appVersion={appVersion}
               selectedKey={selectedNavigationPage}
               onChange={setCurrentPage}
@@ -135,10 +141,10 @@ export default function MainLayout({ children, appVersion }: MainLayoutProps) {
           style={{
             height: 48,
             minHeight: 48,
-            padding: '0 22px',
+            padding: '0 24px',
             display: 'flex',
             alignItems: 'center',
-            gap: 18,
+            gap: 16,
             background: token.colorBgContainer,
             borderBottom: `1px solid ${token.colorBorderSecondary}`,
             position: 'relative',
@@ -174,7 +180,7 @@ export default function MainLayout({ children, appVersion }: MainLayoutProps) {
             style={{
               minHeight: 0,
               flex: 1,
-              padding: '20px 22px 22px',
+              padding: '20px 24px 24px',
               overflow: currentPage === 'home' || currentPage === 'pluginView' ? 'hidden' : 'auto',
               overscrollBehavior: 'contain'
             }}

@@ -47,6 +47,7 @@ pub struct PreparedInstall {
     pub transaction_id: String,
     pub stage_dir: PathBuf,
     pub previous_metadata: Option<serde_json::Value>,
+    missing_target: bool,
     /// 持有事务对象：commit/discard 直接操作（source_dir 在 preview 后可能已清理，
     /// 无法重建事务；stage/swap/rollback 均不依赖 source_dir）
     transaction: DirectoryTransaction,
@@ -305,6 +306,27 @@ impl InstallManager {
         self.commit_approved_with_runtime(runtime, token, task_id, None)
     }
 
+    pub fn require_official(&self, token: &str) -> Result<(), String> {
+        let keys = crate::next2_install::keys(&lock(&self.db))?;
+        let prepared = lock(&self.prepared);
+        if let Some(cruciblebox_next2_runtime::package::Provenance::Verified {
+            publisher_id,
+            key_id,
+        }) = prepared
+            .get(token)
+            .and_then(|p| p.next2_inspection.as_ref())
+            .map(|p| p.provenance())
+        {
+            if keys
+                .iter()
+                .any(|k| k.official && k.publisher_id == *publisher_id && k.key_id == *key_id)
+            {
+                return Ok(());
+            }
+        }
+        Err("无法验证官方插件签名".into())
+    }
+
     pub fn commit_approved_with_runtime(
         &self,
         runtime: &Arc<crate::task_runtime::TaskRuntime>,
@@ -524,32 +546,27 @@ impl InstallManager {
             ));
         }
 
-        let mut existing = lock(&self.db)
+        // Missing files do not imply that the user uninstalled the plugin.
+        // Keep its ID, preferences and grants even if the preview is discarded.
+        let existing = lock(&self.db)
             .plugin_find_by_name(&manifest.name)
             .map_err(|e| e.to_string())?;
-        // A completed uninstall can leave a stale row when an older build was
-        // terminated between quarantine and the DB commit.  Do not present
-        // that ghost row as an upgrade (for example v0.1.1 -> v0.1.2): when
-        // its recorded directory is gone or no longer contains the same
-        // manifest, remove only the stale record and continue as a fresh
-        // install.  The normal orphan isolation below protects any leftover
-        // directory from being overwritten.
-        if let Some(row) = &existing {
-            let installed_path = Path::new(&row.installed_path);
-            let manifest_matches = installed_path.is_dir()
-                && read_manifest(installed_path)
-                    .map(|installed| {
-                        installed.name == manifest.name && installed.version == row.version
-                    })
-                    .unwrap_or(false);
-            if !manifest_matches {
-                lock(&self.db).plugin_delete(&row.id)?;
-                existing = None;
-            }
-        }
         let is_upgrade = existing.is_some();
+        let target_dir = self.plugins_dir.join(&manifest.name);
+        let missing_target = is_upgrade && !crate::transaction::path_entry_exists(&target_dir)?;
         if let Some(row) = &existing {
-            assert_upgrade_allowed(&manifest.name, &manifest.version, &row.version)?;
+            let repair = manifest.version == row.version
+                && next2_source.is_some()
+                && !Path::new(&row.installed_path)
+                    .join("plugin.json")
+                    .try_exists()
+                    .map_err(|e| e.to_string())?;
+            if repair {
+                crate::next2_install::load(&lock(&self.db), &root)
+                    .map_err(|e| format!("同版本修复需要原先批准的安装包：{e}"))?;
+            } else {
+                assert_upgrade_allowed(&manifest.name, &manifest.version, &row.version)?;
+            }
         }
 
         // 1.9.14：若 DB 无记录但目标目录已存在（旧版本卸载残留 / 双根错乱的孤儿目录），
@@ -561,13 +578,8 @@ impl InstallManager {
                 let orphans = self.plugins_dir.join(".orphans");
                 let _ = std::fs::create_dir_all(&orphans);
                 let stamped = orphans.join(format!("{}-{}", manifest.name, now_ms()));
-                if let Err(e) = std::fs::rename(&target_dir, &stamped) {
-                    eprintln!(
-                        "[preview] isolate orphan {} failed ({e}); attempting delete",
-                        manifest.name
-                    );
-                    let _ = std::fs::remove_dir_all(&target_dir);
-                }
+                std::fs::rename(&target_dir, &stamped)
+                    .map_err(|e| format!("无法隔离已有插件目录，已保留原文件：{e}"))?;
             }
         }
 
@@ -577,7 +589,7 @@ impl InstallManager {
             plugin_name: manifest.name.clone(),
             transaction_id: transaction_id.clone(),
             source_dir: root.to_path_buf(),
-            expected_target_exists: is_upgrade,
+            expected_target_exists: is_upgrade && !missing_target,
             allowed_files: if let Some(inspected) = &next2_source {
                 let mut files: Vec<_> = inspected
                     .manifest()
@@ -641,6 +653,7 @@ impl InstallManager {
                 transaction_id,
                 stage_dir: txn.stage_dir().to_path_buf(),
                 previous_metadata,
+                missing_target,
                 transaction: txn,
                 next2_inspection,
             },
@@ -928,7 +941,12 @@ impl InstallManager {
             self.block(name);
             return Err(e);
         }
-        if let Err(e) = install.transaction.commit_retaining_backup() {
+        let commit = if install.missing_target {
+            install.transaction.commit()
+        } else {
+            install.transaction.commit_retaining_backup().map(|_| ())
+        };
+        if let Err(e) = commit {
             self.block(name);
             return Err(e);
         }
@@ -1412,6 +1430,22 @@ mod tests {
         lock(&mgr.db)
             .storage_set("acme-independent", "sentinel", r#"{"text":"原始数据"}"#)
             .unwrap();
+        // Reproduce a missing installation with its DB row and user data intact.
+        let installed = plugins.join("acme-independent");
+        std::fs::rename(&installed, root.join("detached")).unwrap();
+        let repair = mgr.preview(directory_source(&source)).unwrap();
+        mgr.discard(repair["installToken"].as_str().unwrap().into())
+            .unwrap();
+        assert!(lock(&mgr.db)
+            .plugin_find_by_name("acme-independent")
+            .unwrap()
+            .is_some());
+        let repair = mgr.preview(directory_source(&source)).unwrap();
+        mgr.commit_approved(
+            repair["installToken"].as_str().unwrap().into(),
+            Some(next2_approval(&repair)),
+        )
+        .unwrap();
         lock(&mgr.db)
             .set_plugin_enabled("acme-independent", true)
             .unwrap();

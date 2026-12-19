@@ -29,7 +29,11 @@ fn main() -> Result<(), Box<dyn Error>> {
     let configuration: serde_json::Value =
         serde_json::from_slice(&fs::read("src-tauri/tauri.conf.json")?)?;
     let mut context = mock_context(noop_assets());
-    context.package_info_mut().version = "2.1.1".parse()?;
+    let baseline = env::var("CRUCIBLEBOX_UPDATER_BASELINE")?;
+    if !matches!(baseline.as_str(), "2.1.1" | "2.2.0") {
+        return Err("unsupported baseline".into());
+    }
+    context.package_info_mut().version = baseline.parse()?;
     context.package_info_mut().name = "CrucibleBox".into();
     context.config_mut().plugins.0.insert(
         "updater".into(),

@@ -222,6 +222,7 @@ export const contract = {
         name: { $ref: '#/$defs/LegacyServiceMethod' },
         params: { $ref: '#/$defs/CapabilitySchema' },
         result: { $ref: '#/$defs/CapabilitySchema' },
+        aiDescription: { type: 'string', minLength: 1, maxLength: 256 },
         contexts: {
           type: 'array',
           items: { enum: ['renderer', 'backend'] },
@@ -577,7 +578,10 @@ export const contract = {
         target: { $ref: '#/$defs/Target' },
         method: { type: 'string', minLength: 1, maxLength: 128 },
         params: {},
-        timeoutMs: { type: 'integer', minimum: 100, maximum: 86400000 }
+        timeoutMs: { type: 'integer', minimum: 100, maximum: 86400000 },
+        queue: { type: 'boolean' },
+        parentTaskId: { type: 'string', minLength: 1, maxLength: 128 },
+        projectId: { type: 'string', minLength: 1, maxLength: 128 }
       }
     },
     TaskProgressParams: {

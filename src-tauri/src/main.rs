@@ -21,6 +21,7 @@ mod install_cleanup;
 #[cfg(windows)]
 mod instance_lock;
 mod journal;
+mod local_ai;
 mod manifest;
 mod marketplace_download;
 mod marketplace_transport;
@@ -32,6 +33,8 @@ mod next2_resources;
 mod next_backend;
 mod next_renderer;
 mod platform_storage;
+mod portable;
+mod projects;
 
 mod output_transaction;
 mod plugin_protocol;
@@ -106,6 +109,9 @@ fn show_fatal_error(message: &str) -> ! {
 }
 
 fn main() {
+    if let Err(error) = portable::initialize() {
+        show_fatal_error(&error);
+    }
     #[cfg(windows)]
     let _profile_owner = {
         let (_, target) = data_dir::resolve_paths(None);
@@ -236,13 +242,19 @@ fn main() {
 
             // 3) 打开 DB；失败则安全退出（对等 electron main.ts 行为，含用户提示）
             let db_path = db_path_in(&data_dir);
-            let db = match db::Db::open(&db_path) {
+            let mut db = match db::Db::open(&db_path) {
                 Ok(db) => db,
                 Err(err) => show_fatal_error(&format!(
                     "数据库打开失败：{}\n\n数据库未被修改，应用将安全退出。",
                     err
                 )),
             };
+            if portable::portable_mode() {
+                db.set_portable_root(&portable::root().unwrap_or_else(|e| show_fatal_error(&e)));
+            }
+            if let Err(error) = portable::relocate_plugins(&db, &data_dir) {
+                show_fatal_error(&error);
+            }
             if let Err(error) = host_task::recover(&db) {
                 show_fatal_error(&format!("恢复任务记录失败：{error}"));
             }
@@ -350,6 +362,14 @@ fn main() {
             commands::network_diagnose,
             commands::network_settings_set,
             commands::app_get_version,
+            portable::portable_mode,
+            portable::picker_directory,
+            portable::storage_overview,
+            projects::project_action,
+            local_ai::local_ai,
+            next2_host::assistant::assistant_tools,
+            next2_host::assistant::assistant_review,
+            next2_host::assistant::assistant_start,
             commands::app_get_platform,
             commands::app_fault_history,
             commands::app_check_update,
@@ -372,6 +392,7 @@ fn main() {
             commands::plugin_uninstall,
             commands::plugin_install_preview,
             commands::marketplace_download_plugin,
+            commands::plugin_collection::collection_import,
             commands::marketplace_cancel_task,
             commands::marketplace_catalog,
             commands::marketplace_catalog_import,
@@ -398,6 +419,7 @@ fn main() {
             next_renderer::create_next_renderer_session,
             next_renderer::renew_next_renderer_session,
             next_renderer::next_renderer_request,
+            next_renderer::grant_drop,
             commands::dispose_renderer_session,
             commands::plugin_execute_command,
         ])
