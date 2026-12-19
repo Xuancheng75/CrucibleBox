@@ -57,13 +57,16 @@ export function validateManifest(raw) {
     manifest.contributes.commands.some(
       (command) => command.placements !== undefined || command.keywords !== undefined
     )
-  const minimum =
-    manifest.runtimeCapabilities !== undefined ||
-    manifest.runtimeRequirements !== undefined ||
-    manifest.permissions.some((permission) =>
-      ['runtime:execute', 'native:publish', 'files:write'].includes(permission)
-    ) ||
-    manifest.dependencies.some((item) => item.id.startsWith('host-'))
+  const minimum = manifest.exports.some((entry) =>
+    entry.methods.some((method) => method.aiDescription !== undefined)
+  )
+    ? '2.3.0'
+    : manifest.runtimeCapabilities !== undefined ||
+        manifest.runtimeRequirements !== undefined ||
+        manifest.permissions.some((permission) =>
+          ['runtime:execute', 'native:publish', 'files:write'].includes(permission)
+        ) ||
+        manifest.dependencies.some((item) => item.id.startsWith('host-'))
       ? contract.versions.completionHostVersion
       : features
         ? contract.versions.featuresHostVersion

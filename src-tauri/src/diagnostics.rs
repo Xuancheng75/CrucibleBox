@@ -7,7 +7,17 @@ use std::sync::OnceLock;
 static LOG_PATH: OnceLock<PathBuf> = OnceLock::new();
 
 pub fn initialize(data_dir: &Path) {
-    let path = data_dir.join("logs").join("fault-history.log");
+    let logs = if crate::portable::portable_mode() {
+        data_dir.join("../../Logs")
+    } else {
+        data_dir.join("logs")
+    };
+    let path = logs.join("fault-history.log");
+    if path.metadata().is_ok_and(|m| m.len() >= 1024 * 1024) {
+        if let Err(err) = std::fs::rename(&path, logs.join("fault-history.previous.log")) {
+            eprintln!("日志轮转失败: {err}");
+        }
+    }
     if let Some(parent) = path.parent() {
         let _ = std::fs::create_dir_all(parent);
     }

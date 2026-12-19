@@ -203,9 +203,17 @@ export default function PluginInstallPreviewModal() {
 }
 
 export function InstallPreviewDetail({ preview }: { preview: PluginInstallPreview }) {
+  const repair = preview.isUpgrade && preview.previousVersion === preview.version
   return (
     <div style={{ padding: '8px 0' }}>
-      {preview.isUpgrade ? (
+      {repair ? (
+        <Alert
+          type="info"
+          showIcon
+          message={`修复 v${preview.version} 的缺失文件，保留配置和数据`}
+          style={{ marginBottom: 16 }}
+        />
+      ) : preview.isUpgrade ? (
         <Alert
           type="warning"
           showIcon

@@ -2,13 +2,7 @@ import { create } from 'zustand'
 import { tauriApi, type HostTaskEventPayload, type HostTaskMutation } from '../api/tauriApi'
 
 export type HostTaskStatus =
-  | 'queued'
-  | 'running'
-  | 'paused'
-  | 'waiting-user'
-  | 'completed'
-  | 'failed'
-  | 'cancelled'
+  'queued' | 'running' | 'paused' | 'waiting-user' | 'completed' | 'failed' | 'cancelled'
 
 export interface HostTask {
   id: string
@@ -21,6 +15,8 @@ export interface HostTask {
   stage?: string
   owner?: string
   kind?: string
+  parentTaskId?: string | null
+  projectId?: string | null
   resultRefs?: string[]
   createdAt: number
   updatedAt: number
@@ -33,8 +29,8 @@ interface TaskState {
   patchTask: (id: string, patch: Partial<Omit<HostTask, 'id' | 'createdAt'>>) => void
   mergeSnapshot: (task: HostTaskEventPayload) => void
   applyEvent: (task: HostTaskEventPayload) => void
-  clearCompleted: () => void
-  removeTask: (id: string) => void
+  removeTerminal: (id?: string) => Promise<void>
+  mergeSnapshots: (tasks: HostTaskEventPayload[]) => void
 }
 
 const pendingWrites = new Map<string, Promise<void>>()
@@ -77,10 +73,23 @@ function toTask(snapshot: HostTaskEventPayload): HostTask {
     owner: snapshot.owner,
     kind: snapshot.kind,
     resultRefs: snapshot.resultRefs,
+    projectId: snapshot.projectId,
+    parentTaskId: snapshot.parentTaskId,
     error: snapshot.error,
     createdAt: snapshot.createdAt ?? Date.now(),
     updatedAt: snapshot.updatedAt ?? Date.now()
   }
+}
+
+function terminal(task: HostTask) {
+  return task.status === 'completed' || task.status === 'cancelled' || task.status === 'failed'
+}
+
+function recent(tasks: HostTask[]) {
+  let finished = 0
+  return tasks
+    .sort((a, b) => b.updatedAt - a.updatedAt)
+    .filter((task) => !terminal(task) || ++finished <= 200)
 }
 
 function merge(state: TaskState, task: HostTaskEventPayload): HostTask[] {
@@ -106,11 +115,13 @@ function merge(state: TaskState, task: HostTaskEventPayload): HostTask[] {
     owner: task.owner ?? existing?.owner,
     kind: task.kind ?? existing?.kind,
     resultRefs: task.resultRefs ?? existing?.resultRefs,
+    projectId: task.projectId ?? existing?.projectId,
+    parentTaskId: task.parentTaskId ?? existing?.parentTaskId,
     error: task.error ?? existing?.error,
     createdAt: task.createdAt ?? existing?.createdAt ?? now,
     updatedAt: task.updatedAt ?? now
   }
-  return [next, ...state.tasks.filter((item) => item.id !== task.id)].slice(0, 200)
+  return recent([next, ...state.tasks.filter((item) => item.id !== task.id)])
 }
 
 export const useTaskStore = create<TaskState>((set) => ({
@@ -136,20 +147,22 @@ export const useTaskStore = create<TaskState>((set) => ({
       persist(task)
     }
   },
-  clearCompleted: () => {
+  mergeSnapshots: (snapshots) =>
+    set((state) => {
+      const byId = new Map(state.tasks.map((task) => [task.id, task]))
+      for (const snapshot of snapshots) {
+        const old = byId.get(snapshot.id)
+        if (!old || (snapshot.sequence ?? 0) > (old.sequence ?? -1)) {
+          byId.set(snapshot.id, toTask(snapshot))
+        }
+      }
+      return { tasks: recent([...byId.values()]) }
+    }),
+  removeTerminal: async (id) => {
+    await Promise.all(id ? [pendingWrites.get(id)] : [...pendingWrites.values()])
+    await tauriApi.hostTasks.removeTerminal(id)
     set((state) => ({
-      tasks: state.tasks.filter(
-        (task) => !['completed', 'cancelled', 'failed'].includes(task.status)
-      )
+      tasks: state.tasks.filter((task) => !terminal(task) || (id !== undefined && id !== task.id))
     }))
-    void Promise.allSettled([...pendingWrites.values()]).then(() =>
-      tauriApi.hostTasks.removeTerminal()
-    )
-  },
-  removeTask: (id) => {
-    set((state) => ({ tasks: state.tasks.filter((task) => task.id !== id) }))
-    void (pendingWrites.get(id) ?? Promise.resolve()).then(() =>
-      tauriApi.hostTasks.removeTerminal(id)
-    )
   }
 }))

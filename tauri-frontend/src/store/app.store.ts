@@ -2,7 +2,26 @@ import { create } from 'zustand'
 import type { AppPage } from '../app-pages'
 import { changePage, discardPageChange } from '../theme/page-handoff'
 
+export type PlanTool = {
+  plugin: string
+  version: string
+  method: string
+  description: string
+  input: string
+  output: string
+}
+export type AssistantPlan = {
+  sources: number[][]
+  tools: PlanTool[]
+  inputs: string[]
+  run: string
+  project?: string
+}
 interface AppState {
+  reviewPlan?: AssistantPlan
+  assistantFiles: string[]
+  aiEnabled: boolean
+  setAI: (enabled: boolean) => void
   sidebarCollapsed: boolean
   toggleSidebar: () => void
   setSidebarCollapsed: (collapsed: boolean) => void
@@ -93,6 +112,20 @@ export const useAppStore = create<AppState>((set, get) => ({
   commandOpen: false,
   setCommandOpen: (open) => set({ commandOpen: open }),
 
+  assistantFiles: [],
+  aiEnabled: typeof localStorage !== 'undefined' && localStorage.getItem('cb.aiEnabled') === '1',
+  setAI: (enabled) => {
+    localStorage.setItem('cb.aiEnabled', enabled ? '1' : '0')
+    set(
+      enabled
+        ? { aiEnabled: true }
+        : {
+            aiEnabled: false,
+            assistantFiles: [],
+            reviewPlan: undefined
+          }
+    )
+  },
   loading: false,
   setLoading: (loading) => set({ loading })
 }))

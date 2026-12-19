@@ -26,7 +26,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
       const matches = entries.filter((entry) => entry.isFile() && entry.name === name)
       assert.equal(matches.length, 1, 'Expected one installer payload: ' + name)
       const actual = await readFile(join(matches[0].parentPath, name))
-      const portable = await readFile(join(root, 'new/portable/CrucibleBox', name))
+      const portable = await readFile(
+        join(root, 'new/portable/CrucibleBox', name === 'cruciblebox.exe' ? '' : 'App', name)
+      )
       const expected = name === 'cruciblebox.exe' ? nsisHost(portable) : portable
       const hash = (bytes) => createHash('sha256').update(bytes).digest('hex')
       report.files.push({

@@ -412,6 +412,9 @@ impl Registry {
         context: &str,
     ) -> Result<Route, String> {
         let caller = self.enabled(caller_id)?;
+        if context != "approved-plan" && request.method.starts_with("assistant.") && caller.manifest.exports.iter().flat_map(|entry| &entry.methods).any(|m|matches!(m,ServiceMethod::CapabilityMethod(method) if method.name == request.method && method.ai_description.is_some())) {
+            return Err("PLAN_APPROVAL_REQUIRED".into());
+        }
         if request.method == crate::BACKGROUND_METHOD {
             return Err("METHOD_UNAVAILABLE".into());
         }
@@ -478,6 +481,10 @@ impl Registry {
                 let result = match method {
                     ServiceMethod::LegacyServiceMethod(_) => None,
                     ServiceMethod::CapabilityMethod(method) => {
+                        if method.ai_description.is_some() && method.name.starts_with("assistant.")
+                        {
+                            return Err("PLAN_APPROVAL_REQUIRED".into());
+                        }
                         if method
                             .contexts
                             .as_ref()

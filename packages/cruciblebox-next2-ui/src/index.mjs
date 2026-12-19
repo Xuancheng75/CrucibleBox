@@ -176,7 +176,10 @@ export function createClient(context) {
           target,
           method,
           params,
-          ...(options?.timeoutMs === undefined ? {} : { timeoutMs: options.timeoutMs })
+          ...(options?.timeoutMs === undefined ? {} : { timeoutMs: options.timeoutMs }),
+          ...(options?.queue === true ? { queue: true } : {}),
+          ...(options?.parentTaskId === undefined ? {} : { parentTaskId: options.parentTaskId }),
+          ...(options?.projectId === undefined ? {} : { projectId: options.projectId })
         }),
       get: (taskId) => call('tasks.get', { taskId }),
       cancel: (taskId) => call('tasks.cancel', { taskId }),

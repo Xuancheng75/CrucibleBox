@@ -84,6 +84,9 @@ impl ServiceMethod {
     }
 }
 
+pub fn matches_capability(schema: &Value, value: &Value) -> bool {
+    schema::matches(schema, value)
+}
 fn validate_capability_schema(rule: &Value) -> Result<(), String> {
     for (min, max) in [
         ("minimum", "maximum"),
@@ -135,7 +138,9 @@ pub fn validate_manifest(raw: &str) -> Result<Manifest, String> {
             .commands
             .iter()
             .any(|command| command.placements.is_some() || command.keywords.is_some());
-    let required = if manifest.runtime_capabilities.is_some()
+    let required = if manifest.exports.iter().flat_map(|entry| &entry.methods).any(|m| matches!(m, ServiceMethod::CapabilityMethod(method) if method.ai_description.is_some())) {
+        "2.3.0"
+    } else if manifest.runtime_capabilities.is_some()
         || manifest.runtime_requirements.is_some()
         || manifest.permissions.iter().any(|permission| {
             matches!(

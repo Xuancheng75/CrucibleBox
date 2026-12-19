@@ -154,7 +154,7 @@ async function runBatchLifecycle(
     await get().fetchPlugins()
     if (failures.length > 0) {
       set({
-        error: `${enabled ? '批量启用' : '批量停用'}失败 ${failures.length} 项`,
+        error: `${enabled ? '批量启用' : '批量停用'}失败 ${failures.length} 项。首项原因：${failures[0].error}`,
         failedOperation: {
           kind: enabled ? 'batch-enable' : 'batch-disable',
           ids: failures.map(({ id }) => id)

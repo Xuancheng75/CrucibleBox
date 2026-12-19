@@ -1,6 +1,8 @@
+import { RobotOutlined } from '@ant-design/icons'
 import { Tooltip } from 'antd'
 import type { KeyboardEvent, ReactNode } from 'react'
 import {
+  FolderOpenOutlined,
   AppstoreOutlined,
   ClockCircleOutlined,
   MenuFoldOutlined,
@@ -13,11 +15,13 @@ import crucibleboxIcon from '../assets/cruciblebox-icon.svg?no-inline'
 
 const NAV_ITEMS: Array<{ key: AppPage; icon: ReactNode; label: string }> = [
   { key: 'home', icon: <AppstoreOutlined />, label: '工作台' },
+  { key: 'projects', icon: <FolderOpenOutlined />, label: '项目' },
   { key: 'marketplace', icon: <ShopOutlined />, label: '插件市场' },
   { key: 'tasks', icon: <ClockCircleOutlined />, label: '任务中心' }
 ]
 
 interface IconRailProps {
+  aiEnabled?: boolean
   appVersion: string
   selectedKey: AppPage
   onChange: (key: AppPage) => void
@@ -27,6 +31,7 @@ interface IconRailProps {
 }
 
 export default function IconRail({
+  aiEnabled = false,
   appVersion,
   selectedKey,
   onChange,
@@ -99,6 +104,7 @@ export default function IconRail({
       </button>
       <div className="cbx-side-links" id="app-sidebar-links">
         {NAV_ITEMS.map((item) => navButton(item.key, item.label, item.icon))}
+        {aiEnabled && navButton('assistant', '本地 AI', <RobotOutlined />)}
       </div>
       <div className="cbx-side-bottom">
         <small aria-hidden={compact}>{compact ? '\u00a0' : appVersion}</small>

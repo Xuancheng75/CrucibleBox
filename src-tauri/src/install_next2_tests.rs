@@ -424,6 +424,10 @@ module.exports.background = async ctx => {
             std::thread::sleep(std::time::Duration::from_millis(25));
         }
     };
+    restarted.next2.enable("on-demand").unwrap();
+    assert!(restarted.next2.has_backend_slot("on-demand"));
+    wait(&|| !restarted.next2.has_backend_slot("on-demand"));
+    assert!(restarted.next2.has_backend_slot("z-dependency"));
     wait(&|| db.storage_get("healthy", "heartbeat").unwrap().is_some());
     db.storage_set("healthy", "fail-tick", "true").unwrap();
     wait(&|| {
@@ -1336,6 +1340,28 @@ fn next2_native_installed_backend_runs_cancels_crashes_and_upgrades() {
     }
     let waiting = runtime.get("acme-independent", task_id).unwrap();
     assert_eq!(waiting["progress"]["percent"], 25, "{waiting}");
+    let sum_task =
+        json!({"target":{"kind":"backend"},"method":"sum","params":{"numbers":[11,7,-3]}});
+    let busy = call(
+        "busy",
+        json!({"kind":"platform"}),
+        "tasks.start",
+        sum_task.clone(),
+    );
+    assert_eq!(busy["ok"], false, "{busy}");
+    let mut queued_params = sum_task;
+    queued_params["queue"] = json!(true);
+    let queued = call(
+        "enqueue",
+        json!({"kind":"platform"}),
+        "tasks.start",
+        queued_params,
+    );
+    let queued_id = queued["result"]["taskId"].as_str().expect("queued task ID");
+    assert_eq!(
+        runtime.get("acme-independent", queued_id).unwrap()["status"],
+        "queued"
+    );
     call(
         "cancel",
         json!({"kind":"platform"}),
@@ -1352,6 +1378,17 @@ fn next2_native_installed_backend_runs_cancels_crashes_and_upgrades() {
         runtime.get("acme-independent", task_id).unwrap()["status"],
         "cancelled"
     );
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(10);
+    let completed = loop {
+        let task = runtime.get("acme-independent", queued_id).unwrap();
+        if task["completedAt"].is_number() {
+            break task;
+        }
+        assert!(std::time::Instant::now() < deadline, "{task}");
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    };
+    assert_eq!(completed["status"], "succeeded", "{completed}");
+    assert_eq!(completed["result"], 15);
     assert_eq!(
         call("crash", json!({"kind":"backend"}), "crash", json!({}))["ok"],
         false

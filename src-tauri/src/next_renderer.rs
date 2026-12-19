@@ -191,6 +191,34 @@ mod tests {
     }
 }
 
+#[tauri::command]
+pub fn grant_drop(
+    window: WebviewWindow,
+    caller: tauri::ipc::Request<'_>,
+    protocol: State<'_, Arc<crate::plugin_protocol::ProtocolContext>>,
+    backend: State<'_, Arc<crate::next_backend::Manager>>,
+    token: String,
+    paths: Vec<std::path::PathBuf>,
+) -> Result<Value, String> {
+    if !trusted_origin(
+        window.label(),
+        &window.url().map_err(|_| "SESSION_DENIED")?,
+        caller.headers().get("Origin").and_then(|o| o.to_str().ok()),
+    ) {
+        return Err("SESSION_DENIED".into());
+    }
+    let access = protocol
+        .registry
+        .lock()
+        .map_err(|_| "INTERNAL_ERROR")?
+        .get_active(&token, "main");
+    let session = access
+        .session
+        .filter(|_| access.ok)
+        .ok_or("SESSION_DENIED")?;
+    backend.next2.grant_drop(&session, &paths)
+}
+
 #[tauri::command(async)]
 pub async fn next_renderer_request(
     window: WebviewWindow,

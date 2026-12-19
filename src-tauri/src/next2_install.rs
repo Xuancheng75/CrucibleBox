@@ -46,13 +46,24 @@ pub fn data_root(installed: &Path) -> Result<&Path, String> {
 }
 
 pub fn keys(db: &Db) -> Result<Vec<PublisherKey>, String> {
-    match db
+    let mut keys: Vec<PublisherKey> = match db
         .setting_get("next2.publisherKeys")
         .map_err(|e| e.to_string())?
     {
         Some(raw) => serde_json::from_str(&raw).map_err(|e| format!("INVALID_PUBLISHER_KEYS: {e}")),
         None => Ok(Vec::new()),
+    }?;
+    // Only the release key can grant official provenance.
+    for key in &mut keys {
+        key.official = false;
     }
+    if let Some(raw) = option_env!("CRUCIBLEBOX_OFFICIAL_PLUGIN_KEY").filter(|s| !s.is_empty()) {
+        let mut key: PublisherKey =
+            serde_json::from_str(raw).map_err(|e| format!("INVALID_OFFICIAL_KEY: {e}"))?;
+        key.official = true;
+        keys.insert(0, key);
+    }
+    Ok(keys)
 }
 pub fn inspect(db: &Db, root: &Path) -> Result<InspectedPlugin, String> {
     package::inspect_plugin(root, &keys(db)?, env!("CARGO_PKG_VERSION"))

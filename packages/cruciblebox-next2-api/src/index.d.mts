@@ -33,9 +33,14 @@ import type {
 export interface RendererContext {
   root: HTMLElement
   session: string
+  readonly taskQueue?: true
+  readonly taskContext?: true
   appearance: RendererAppearance
   exchange(request: Request, signal?: AbortSignal): Promise<Response>
   onAppearanceChanged(listener: (appearance: RendererAppearance) => void): () => void
+  onFilesReceived?(
+    listener: (files: Generated.FileReference[], context?: { projectId: string }) => void
+  ): () => void
   onFilesDropped(listener: (refs: string[]) => void): () => void
   onVisibilityChanged?(listener: (visible: boolean) => void): () => void
   enableThemeStyle?(version: 2): boolean

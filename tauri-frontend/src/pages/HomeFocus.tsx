@@ -136,6 +136,11 @@ export default function HomeFocus() {
 
   const openPlugin = useCallback(
     (plugin: PluginMeta) => {
+      if (!plugin.enabled) {
+        setPreviewId(plugin.id)
+        message.info('请先启用插件')
+        return
+      }
       if (!plugin.entryRenderer) {
         setConfigPlugin(plugin)
         return
@@ -149,7 +154,7 @@ export default function HomeFocus() {
       setActivePluginId(plugin.id)
       setCurrentPage('pluginView')
     },
-    [setActivePluginId, setCurrentPage]
+    [message, setActivePluginId, setCurrentPage]
   )
 
   const toggleSelected = (id: string) => {
@@ -214,7 +219,6 @@ export default function HomeFocus() {
     if (!preview || busy) return
     const ok = preview.enabled ? await disablePlugin(preview.id) : await enablePlugin(preview.id)
     if (ok) message.success(preview.enabled ? '插件已停用' : '插件已启用')
-    else message.error('操作失败')
   }
 
   const movePreview = async (direction: -1 | 1) => {
@@ -294,6 +298,8 @@ export default function HomeFocus() {
           className="cbx-workbench-error"
           type="error"
           showIcon
+          closable
+          onClose={() => usePluginStore.setState({ error: null, failedOperation: null })}
           message="插件操作失败"
           description={error}
           action={
@@ -335,7 +341,7 @@ export default function HomeFocus() {
               <>
                 <div className="cbx-focus-summary">
                   <h2>{preview.displayName}</h2>
-                  <p>{preview.description || '该插件尚未提供简介。'}</p>
+                  <p>{preview.description || '暂无简介'}</p>
                 </div>
                 <div className="cbx-focus-facts">
                   <div>
@@ -352,15 +358,17 @@ export default function HomeFocus() {
                 <div className="cbx-focus-activity">
                   <strong>任务动态</strong>
                   <span>
-                    {activeTaskCount > 0
-                      ? `${activeTaskCount} 个任务进行中`
-                      : '当前没有进行中的任务'}
+                    {activeTaskCount > 0 ? `${activeTaskCount} 个任务进行中` : '暂无进行中任务'}
                   </span>
                 </div>
                 <div className="cbx-focus-actions">
                   {preview.entryRenderer && (
-                    <Button type="primary" onClick={() => openPlugin(preview)}>
-                      打开插件 ↗
+                    <Button
+                      type="primary"
+                      disabled={!preview.enabled || busy}
+                      onClick={() => openPlugin(preview)}
+                    >
+                      打开插件
                     </Button>
                   )}
                   <Button
@@ -411,7 +419,7 @@ export default function HomeFocus() {
                 prefix={<SearchOutlined />}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="搜索插件名称…"
+                placeholder="搜索插件"
                 aria-label="搜索插件"
                 allowClear
               />
@@ -425,7 +433,6 @@ export default function HomeFocus() {
                 >
                   {allVisibleSelected ? '取消全选' : '全选'}
                 </Checkbox>
-                <span>已选 {selectedIds.length}</span>
               </div>
             )}
             <DndContext

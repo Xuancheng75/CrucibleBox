@@ -5,6 +5,7 @@ import type {
   createClient as createApiClient,
   RendererContext,
   TaskSnapshot,
+  TaskStartParams,
   Target,
   StorageKeysResult,
   StorageListResult,
@@ -68,7 +69,7 @@ export declare function createClient(
       target: Target,
       method: string,
       params?: Json,
-      options?: { timeoutMs?: number }
+      options?: Pick<TaskStartParams, 'timeoutMs' | 'queue' | 'parentTaskId' | 'projectId'>
     ): Promise<{ taskId: string }>
     get(taskId: string): Promise<TaskSnapshot | null>
     cancel(taskId: string): Promise<{ accepted: boolean; task: TaskSnapshot | null }>

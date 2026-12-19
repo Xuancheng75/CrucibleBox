@@ -35,6 +35,7 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
+  CRUCIBLEBOX_OFFICIAL_PLUGIN_KEY: ${{ vars.CRUCIBLEBOX_OFFICIAL_PLUGIN_KEY }}
 
 jobs:
   tauri-release:
@@ -277,6 +278,14 @@ jobs:
           "
           echo "artifact verification passed"
 
+      - name: Generate npm SBOM
+        shell: bash
+        run: |
+          set -eu
+          npm run generate:sbom
+          mv artifacts/sbom/cruciblebox.cdx.json artifacts/sbom/cruciblebox-npm.cdx.json
+          mv artifacts/sbom/cruciblebox-frontend.cdx.json artifacts/sbom/cruciblebox-frontend-npm.cdx.json
+
       # M2: SBOM 作为硬门禁生成并落地（不吞错）
       # 注（lib-2）：cargo-cyclonedx v0.5.x 无 --output-dir/-o 参数——在 crate 根
       # `-f json` 生成 `<crate>.cdx.json`（此处 cruciblebox.cdx.json）后移动到 sbom 目录。
@@ -301,8 +310,6 @@ jobs:
           cp src-tauri/target/release/bundle/nsis/latest.json artifacts/tauri/
           cp src-tauri/target/release/bundle/nsis/*.sig artifacts/tauri/ 2>/dev/null || true
           cp artifacts/sbom/*.cdx.json artifacts/tauri/
-          # 1.9.13：官方插件包随 release 附带（供已装用户导入升级）
-          # 1.9.24：发布可消费的官方插件更新目录，避免宿主升级后插件版本漂移。
           ls -la artifacts/tauri/
 
       - name: Package portable host
@@ -310,13 +317,60 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $portable = 'artifacts/portable/CrucibleBox'
-          New-Item -ItemType Directory -Force -Path $portable | Out-Null
-          Copy-Item 'src-tauri/target/release/cruciblebox.exe' "$portable/cruciblebox.exe"
-          Copy-Item 'src-tauri/binaries/cruciblebox-plugin-host-x86_64-pc-windows-msvc.exe' "$portable/cruciblebox-plugin-host.exe"
-          '在插件市场或本地导入独立发布的插件 ZIP。插件和可选运行资源独立安装与升级；用户数据按安装恢复契约保留。' | Set-Content "$portable/README.txt" -Encoding utf8
-          node scripts/verify-tauri-runtime-assets.mjs --packaged $portable
+          New-Item -ItemType Directory -Force -Path "$portable/App" | Out-Null
+          Copy-Item 'src-tauri/target/release/cruciblebox.exe' "$portable/CrucibleBox.exe"
+          Copy-Item 'src-tauri/binaries/cruciblebox-plugin-host-x86_64-pc-windows-msvc.exe' "$portable/App/cruciblebox-plugin-host.exe"
+          $loader = Get-ChildItem 'src-tauri/target/release/build/webview2-com-sys-*/out/x64/WebView2Loader.dll' -File | Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1
+          Copy-Item -LiteralPath $loader.FullName "$portable/App/WebView2Loader.dll"
+          '解压至可写目录，双击 CrucibleBox.exe。更新前退出，仅替换程序和 App，保留数据。插件和可选运行资源独立安装与升级；用户数据按安装恢复契约保留。' | Set-Content "$portable/使用手册.md" -Encoding utf8
+          node scripts/verify-tauri-runtime-assets.mjs --packaged --portable $portable
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Compress-Archive -Path $portable -DestinationPath 'artifacts/tauri/CrucibleBox_${{ steps.release.outputs.version }}_win-x64-portable.zip' -CompressionLevel Optimal
+
+      - name: Fetch verified independent plugins
+        if: ${{ !inputs.stage_only }}
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p artifacts/plugins
+          curl -fsSL "https://github.com/Xuancheng75/CrucibleBox/releases/download/official-plugins/plugins-${{ steps.release.outputs.version }}.json" -o artifacts/plugins/plugins.json
+          node scripts/plugin-collection.mjs fetch artifacts/plugins
+
+      - name: Sign offline catalog
+        if: ${{ !inputs.stage_only }}
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
+        run: cargo tauri signer sign artifacts/plugins/plugins.json
+
+      - name: Package offline snapshot
+        if: ${{ !inputs.stage_only }}
+        run: node scripts/plugin-collection.mjs pack artifacts/plugins artifacts/tauri/CrucibleBox_${{ steps.release.outputs.version }}_plugins.zip
+
+      - name: Record build and download checksums
+        shell: pwsh
+        run: |
+          $version = '${{ steps.release.outputs.version }}'
+          $root = 'artifacts/tauri'
+          @("version=$version", "commit=$(git rev-parse HEAD)", "rust=$(rustc -V)", "node=$(node -v)") | Set-Content "$root/BUILDINFO" -Encoding utf8
+          node scripts/generate-release-checksums.mjs $root
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (Test-Path 'artifacts/plugins/plugins.json') {
+            $plugins = (Get-Content 'artifacts/plugins/plugins.json' -Raw | ConvertFrom-Json).plugins
+            $repo = "https://github.com/$env:GITHUB_REPOSITORY/releases/tag"
+            @(
+              '## 轻量便携'
+              '便携版支持直接启动、迁移与插件修复。新增项目、跨插件传递、任务排队和可选本机 AI。'
+              '推荐下载 Portable，解压到可写目录后双击启动。已安装用户可选 Setup。'
+              '更新 Portable 前先退出，只替换主程序和 App。保留 Data、Projects、Outputs、Plugins 和 Runtime。'
+              '离线合集从插件导入窗口选择，运行资源单独获取。沿用 Manifest 7、API 7 和 wire 5。'
+              "[单插件下载]($repo/official-plugins) · [开发者资源及校验]($repo/developer-v$version)"
+              '## 合集版本'
+              $plugins | ForEach-Object { "- $($_.id) $($_.version) · 最低宿主 $($_.minHostVersion)" }
+              '## SHA-256'
+              Get-Content "$root/SHA256SUMS" | Where-Object { $_ -match '(_x64-setup.exe|_win-x64-portable.zip|_plugins.zip)$' } | ForEach-Object { "    $_" }
+            ) | Set-Content artifacts/downloads.md -Encoding utf8
+          }
 
       - name: Attest artifacts
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
@@ -332,11 +386,30 @@ jobs:
         with:
           tag_name: ${{ steps.release.outputs.tag }}
           name: CrucibleBox-v${{ steps.release.outputs.version }}
-          files: artifacts/tauri/*
+          body_path: artifacts/downloads.md
+          files: |
+            artifacts/tauri/*_x64-setup.exe
+            artifacts/tauri/*_win-x64-portable.zip
+            artifacts/tauri/*_plugins.zip
           prerelease: ${{ steps.release.outputs.prerelease }}
           draft: true
-          overwrite_files: true
+          overwrite_files: false
           fail_on_unmatched_files: true
+
+      - name: Stage verification assets separately
+        if: ${{ !inputs.stage_only }}
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65
+        with:
+          tag_name: developer-v${{ steps.release.outputs.version }}
+          draft: true
+          make_latest: false
+          overwrite_files: false
+          fail_on_unmatched_files: true
+          files: |
+            artifacts/tauri/*.sig
+            artifacts/tauri/*.json
+            artifacts/tauri/BUILDINFO
+            artifacts/tauri/SHA256SUMS
 
       - name: Save signed host artifacts for review
         if: ${{ inputs.stage_only }}
@@ -346,5 +419,5 @@ jobs:
           path: artifacts/tauri/*
           if-no-files-found: error
 
-      # The release executor attaches independent plugin packages and notes,
+      # The release executor checks the three downloads and adds notes,
       # then publishes the draft and updates the matching rolling channel.
