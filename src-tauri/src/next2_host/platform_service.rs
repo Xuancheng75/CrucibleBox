@@ -157,20 +157,15 @@ impl Manager {
                     return Err(error("NESTED_TASK_DENIED".into()));
                 }
                 let parent = params["parentTaskId"].as_str();
-                let project = params["projectId"].as_str();
-                let context_db = (parent.is_some() || project.is_some())
-                    .then(|| self.db.lock().unwrap().clone());
-                let project = if let Some(db) = &context_db {
-                    cruciblebox_repository::task_projection::plugin_task_project(
+                if let Some(parent) = parent {
+                    let db = self.db.lock().unwrap().clone();
+                    cruciblebox_repository::task_projection::validate_parent(
                         db.repository(),
                         &row.id,
                         parent,
-                        project,
                     )
-                    .map_err(error)?
-                } else {
-                    None
-                };
+                    .map_err(error)?;
+                }
                 let mut execution = request.clone();
                 execution.target = serde_json::from_value(params["target"].clone())
                     .map_err(|e| error(e.to_string()))?;
@@ -268,13 +263,12 @@ impl Manager {
                     runtime.start(&row.id, &resource, execute)
                 }
                 .map_err(error)?;
-                if let Some(db) = context_db {
-                    if let Err(reason) = cruciblebox_repository::task_projection::link_plan(
+                if let Some(parent) = parent {
+                    let db = self.db.lock().unwrap().clone();
+                    if let Err(reason) = cruciblebox_repository::task_projection::link_parent(
                         db.repository(),
                         &id,
                         parent,
-                        project.as_deref(),
-                        None,
                     ) {
                         runtime.cancel(&row.id, &id);
                         return Err(error(reason));

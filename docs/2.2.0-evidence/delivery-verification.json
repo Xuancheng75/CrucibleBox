@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "at": "2026-11-17T05:47:27.230Z",
+  "release": "https://github.com/Xuancheng75/CrucibleBox/releases/tag/tauri-v2.2.0",
+  "publicAssets": 21,
+  "stableManifests": 2,
+  "cloudSignedTransition": true,
+  "formalVersion": "2.2.0",
+  "adaptedPlugins": [
+    {
+      "id": "diary",
+      "version": "0.9.2",
+      "enabled": false,
+      "installedFiles": 3,
+      "payloadVerified": true
+    },
+    {
+      "id": "archive-extractor",
+      "version": "0.6.1",
+      "enabled": true,
+      "installedFiles": 3,
+      "payloadVerified": true
+    }
+  ],
+  "oldPluginsRetainedAndDisabled": 5,
+  "existingSettingsUnchanged": 30,
+  "existingKV": 7,
+  "existingUserFilesUnchanged": 1939,
+  "existingOutputsAndManualResourcesUnchanged": 2,
+  "removedStoppedTestPrograms": 419,
+  "recoveryPairRetained": true
+}

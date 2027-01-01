@@ -30,6 +30,45 @@ fn shared_contract_fixtures() {
         );
     }
 }
+#[test]
+fn legacy_manifest_keeps_normal_services_and_cannot_call_retired_methods() {
+    let mut raw = fixtures()["native"].clone();
+    raw["contributes"]["fileHandlers"] = json!([{"extensions":["csv"]}]);
+    raw["exports"] = json!([
+        {
+            "id":"assistant-legacy","version":"1.0.0","interchangeable":false,
+            "methods":[{
+                "name":"assistant.csv.md","aiDescription":"Legacy CSV conversion",
+                "params":{"type":"string"},"result":{"type":"string"}
+            }]
+        },
+        {
+            "id":"normal-service","version":"1.0.0","interchangeable":false,
+            "methods":["probe"]
+        }
+    ]);
+    let manifest = validate_manifest(&raw.to_string()).unwrap();
+    assert_eq!(manifest.exports.len(), 1);
+    assert_eq!(manifest.exports[0].id, "normal-service");
+    let registry = Registry::new([installed(manifest.clone())]).unwrap();
+    let call = validate_request(&request(
+        1,
+        json!({"kind":"backend"}),
+        "assistant.csv.md",
+        json!({}),
+    ))
+    .unwrap();
+    assert_eq!(
+        registry
+            .resolve(&manifest.id, &call, "renderer")
+            .unwrap_err(),
+        "METHOD_UNAVAILABLE"
+    );
+    assert!(registry
+        .capability(&manifest.id, "assistant-legacy")
+        .is_err());
+}
+
 fn request(id: usize, target: Value, method: &str, params: Value) -> String {
     json!({"wireVersion":cruciblebox_next2_protocol::WIRE_VERSION,"requestId":format!("r-{id}"),"session":"a".repeat(64),"target":target,"method":method,"params":params}).to_string()
 }

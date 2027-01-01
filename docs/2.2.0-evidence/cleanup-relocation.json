@@ -1,0 +1,10 @@
+{
+  "nonJsonEvidencePreserved": true,
+  "completed": true,
+  "publicAssets": 21,
+  "sourceWorkbenchAbsent": true,
+  "operation": "Move all retained acceptance state without deleting its contents",
+  "productionRecovery": "E:\\CrucibleBox_Plugins\\.local-evidence\\host-workspace-cleanup-20261117\\preupdate-pair",
+  "formalDistribution": "E:\\CrucibleBox_Portable\\distribution\\2.2.0",
+  "archive": "E:\\CrucibleBox_Plugins\\.local-evidence\\host-workspace-cleanup-20261117\\acceptance-state"
+}

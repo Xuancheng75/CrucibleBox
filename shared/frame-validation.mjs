@@ -114,14 +114,6 @@ const contract = {
     required: ['mode', 'cssVars'],
     additionalProperties: false
   },
-  rendererEvents: {
-    filesDropped: {
-      type: 'array',
-      minItems: 1,
-      maxItems: 256,
-      items: { type: 'string', minLength: 1, maxLength: 2048 }
-    }
-  },
   rendererThemeStyle: {
     type: 'object',
     properties: {
@@ -252,12 +244,6 @@ function validatePayload(raw, maxBytes = contract.budget.bytes) {
 export function validateAppearance(raw) {
   const value = validatePayload(raw)
   if (!shape(contract.rendererAppearance, value)) throw new Error('INVALID_APPEARANCE')
-  return value
-}
-
-export function validateFilesDropped(raw) {
-  const value = validatePayload(raw)
-  if (!shape(contract.rendererEvents.filesDropped, value)) throw new Error('INVALID_EVENT')
   return value
 }
 

@@ -859,7 +859,7 @@ fn next2_user_selected_resource_download_verifies_failure_and_cancellation() {
             Some(next2_approval(&preview)),
         )
         .unwrap();
-    let options = manager.resources.list("acme-independent").unwrap()[0]["available"]
+    let options = manager.resources.list("acme-independent", false).unwrap()[0]["available"]
         .as_array()
         .unwrap()
         .clone();
@@ -919,7 +919,7 @@ fn next2_user_selected_resource_download_verifies_failure_and_cancellation() {
                 .contains("RESOURCE_INTEGRITY_MISMATCH"));
         }
     }
-    let installed = manager.resources.list("acme-independent").unwrap()[0]["installed"]
+    let installed = manager.resources.list("acme-independent", false).unwrap()[0]["installed"]
         .as_array()
         .unwrap()
         .clone();
@@ -1027,6 +1027,9 @@ module.exports.activate = ctx => ({ identity: async (params, execution) => {
     fs::write(client.join("plugin.json"), caller.to_string()).unwrap();
     manager.remember_trusted_path(client.clone());
     install(&client).unwrap();
+    let report = manager.resources.list("acme-independent", true).unwrap();
+    assert_eq!(report["services"][0]["id"], "sample-service");
+    assert_eq!(report["services"][0]["enabled"], true);
     lock(&manager.db)
         .set_plugin_enabled("acme-independent", true)
         .unwrap();
@@ -1512,7 +1515,7 @@ fn next2_resource_zip_review_import_and_remove_preserves_code_and_data() {
         data
     );
     assert_eq!(
-        manager.resources.list("acme-independent").unwrap()[0]["installed"][0]["version"],
+        manager.resources.list("acme-independent", false).unwrap()[0]["installed"][0]["version"],
         "1.0.0"
     );
     manager
@@ -1520,7 +1523,7 @@ fn next2_resource_zip_review_import_and_remove_preserves_code_and_data() {
         .remove("acme-independent", "translation-model", "1.0.0")
         .unwrap();
     assert_eq!(
-        manager.resources.list("acme-independent").unwrap()[0]["installed"],
+        manager.resources.list("acme-independent", false).unwrap()[0]["installed"],
         json!([])
     );
     assert_eq!(

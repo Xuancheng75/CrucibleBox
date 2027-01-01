@@ -67,6 +67,7 @@ const ALLOWED_SETTINGS_KEYS: &[&str] = &[
     "marketplaceChannel",
     "downloadProxyMode",
     "downloadProxyUrl",
+    crate::window_lifecycle::CLOSE_TO_TRAY,
 ];
 
 fn lock<'a>(db: &'a Arc<Mutex<Db>>) -> std::sync::MutexGuard<'a, Db> {
@@ -109,6 +110,10 @@ pub fn settings_set(
     }
     if !ALLOWED_SETTINGS_KEYS.contains(&key.as_str()) {
         return Err(format!("setting key not allowed: {key}"));
+    }
+    if key == crate::window_lifecycle::CLOSE_TO_TRAY && !matches!(value.as_str(), "true" | "false")
+    {
+        return Err("invalid close-to-tray setting".into());
     }
     if key == "downloadProxyMode" {
         crate::network_policy::validate(
@@ -293,25 +298,27 @@ fn verified_plugin_metadata(db: &Db, meta: PluginMetaDto) -> Result<serde_json::
     let mut value = serde_json::to_value(&meta).map_err(|error| error.to_string())?;
     value["publisherVerified"] = serde_json::json!(false);
     value["officialPublisher"] = serde_json::json!(false);
-    if let Ok(plugin) =
-        crate::next2_install::inspect(db, std::path::Path::new(&meta.installed_path))
+    let plugin = match crate::next2_install::inspect(db, std::path::Path::new(&meta.installed_path))
     {
-        if let Some(navigation) = &plugin.manifest().contributes.navigation {
-            value["navigationTitle"] = serde_json::json!(navigation.title);
+        Ok(plugin) => plugin,
+        Err(error) => {
+            value["packageError"] = Value::String(error);
+            return Ok(value);
         }
-        if let cruciblebox_next2_runtime::package::Provenance::Verified {
-            publisher_id,
-            key_id,
-        } = plugin.provenance()
-        {
-            value["publisherId"] = serde_json::json!(publisher_id);
-            value["publisherVerified"] = serde_json::json!(true);
-            value["officialPublisher"] = serde_json::json!(crate::next2_install::keys(db)?
-                .iter()
-                .any(|key| key.publisher_id == *publisher_id
-                    && key.key_id == *key_id
-                    && key.official));
-        }
+    };
+    if let Some(navigation) = &plugin.manifest().contributes.navigation {
+        value["navigationTitle"] = serde_json::json!(navigation.title);
+    }
+    if let cruciblebox_next2_runtime::package::Provenance::Verified {
+        publisher_id,
+        key_id,
+    } = plugin.provenance()
+    {
+        value["publisherId"] = serde_json::json!(publisher_id);
+        value["publisherVerified"] = serde_json::json!(true);
+        value["officialPublisher"] = serde_json::json!(crate::next2_install::keys(db)?
+            .iter()
+            .any(|key| key.publisher_id == *publisher_id && key.key_id == *key_id && key.official));
     }
     Ok(value)
 }
@@ -324,62 +331,6 @@ pub struct PluginCommandContributionDto {
     title: String,
     keywords: Vec<String>,
     placements: Vec<String>,
-}
-
-#[derive(Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct PluginFileHandlerDto {
-    plugin_id: String,
-    extensions: Vec<String>,
-}
-
-#[tauri::command(async)]
-pub fn plugin_file_handlers_list(
-    window: WebviewWindow,
-    db: State<'_, Arc<Mutex<Db>>>,
-) -> Result<Vec<PluginFileHandlerDto>, String> {
-    if !is_main_window(&window) {
-        return Err("unauthorized".into());
-    }
-    let installations = lock(&db).enabled_plugin_installations()?;
-    let mut handlers = Vec::new();
-    for (plugin_id, installed_path) in installations {
-        let Ok(manifest) = crate::manifest::read_manifest(std::path::Path::new(&installed_path))
-        else {
-            continue;
-        };
-        if manifest.manifest_version != Some(cruciblebox_next2_protocol::MANIFEST_VERSION) {
-            continue;
-        }
-        let Some(items) = manifest
-            .contributes
-            .get("fileHandlers")
-            .and_then(serde_json::Value::as_array)
-        else {
-            continue;
-        };
-        let extensions = items
-            .iter()
-            .flat_map(|item| {
-                item.get("extensions")
-                    .and_then(serde_json::Value::as_array)
-                    .into_iter()
-                    .flatten()
-            })
-            .filter_map(serde_json::Value::as_str)
-            .map(|value| value.trim_start_matches('.').to_ascii_lowercase())
-            .filter(|value| {
-                !value.is_empty() && value.bytes().all(|byte| byte.is_ascii_alphanumeric())
-            })
-            .collect::<Vec<_>>();
-        if !extensions.is_empty() {
-            handlers.push(PluginFileHandlerDto {
-                plugin_id,
-                extensions,
-            });
-        }
-    }
-    Ok(handlers)
 }
 
 #[tauri::command(async)]
@@ -1911,17 +1862,19 @@ pub fn plugin_install_discard(
     Ok(serde_json::json!({ "success": true }))
 }
 
-/// 登记可信导入路径（对等 PluginInstaller 的 trustedPaths 登记；容量 50）。
 #[tauri::command(async)]
 pub fn plugin_resources_list(
     window: WebviewWindow,
     install: State<'_, Arc<crate::install::InstallManager>>,
     id: String,
+    with_services: Option<bool>,
 ) -> Result<Value, String> {
     if !is_main_window(&window) {
         return Err("unauthorized".into());
     }
-    install.resources.list(&id)
+    install
+        .resources
+        .list(&id, with_services.unwrap_or_default())
 }
 #[tauri::command(async)]
 pub fn plugin_resource_preview(

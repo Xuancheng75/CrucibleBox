@@ -1,16 +1,18 @@
 # CrucibleBox
 
-2.2.0 已正式发布，架构名称为 Next 3.0。当前交付状态与实际证据见 [交付记录](docs/2.2.0-delivery.md)，原任务书逐项对应及失败历史见 [补完记录](docs/2.2.0-completion-audit.md)。
+Windows 10/11 x64 可扩展工具箱，基于 Tauri 2、Rust、React 与 SQLite。当前源码为 [2.3.3](docs/2.3.3-update-notes.md)，沿用 Manifest 7、API 7、wire 5 和数据 schema 1。
 
-Windows 10/11 x64 可扩展工具箱底座，基于 Tauri 2、Rust、React 与 SQLite。2.2.0 执行 Manifest 7、API 7、wire 5，数据 schema 为 1。公开正式版为 [2.2.0](https://github.com/Xuancheng75/CrucibleBox/releases/tag/tauri-v2.2.0)，配套日记 0.9.2、压缩与解压 0.6.1；其他旧 API 6 插件保留数据并停用，不宣称已适配。
+[下载最新正式版](https://github.com/Xuancheng75/CrucibleBox/releases/latest) · [历史交付记录](docs/2.2.0-update-notes.md#v2-2-0-delivery)
 
 底座提供插件安装与管理、隔离界面、JS/原生 backend 生命周期、通用存储与配置、任务、文件引用、网络、主题和资源包。业务功能通过独立插件补充；宿主不包含业务插件源码、业务 worker、模型或按插件名称分支的执行规则。
 
+关闭主窗口默认完全退出。可在设置的「常规」中启用关闭主窗口后留在系统托盘，并从托盘菜单恢复或完全退出。具体产品取舍见 [开发方向](docs/product-direction.md)。
+
 - [架构](docs/architecture.md)
-- [Next 3.0 版本策略与 P0–P3 复核](docs/2.2.0-p0-p3-recheck.md)
-- [P4 公共能力与 P5 开发工具](docs/2.2.0-p4-p5.md)
-- [P5/P6 固定宿主验收](docs/2.2.0-p5-p6.md)
-- [当前 P7/P8 状态](docs/2.2.0-p7-p8.md)
+- [Next 3.0 版本策略与 P0–P3 复核](docs/2.2.0-test-notes.md#v2-2-0-p0-p3-recheck)
+- [P4 公共能力与 P5 开发工具](docs/2.2.0-plan-and-progress.md#v2-2-0-p4-p5)
+- [P5/P6 固定宿主验收](docs/2.2.0-test-notes.md#v2-2-0-p5-p6)
+- [当前 P7/P8 状态](docs/2.2.0-plan-and-progress.md#v2-2-0-p7-p8)
 - [支持的插件与公共能力](docs/plugin-sdk.md)
 - [API 索引](docs/plugin-api-reference.md) · [Provider 指南](docs/provider-guide.md)
 - [维护交接](docs/ai-maintenance.md) · [测试指南](docs/testing.md) · [数据迁移](docs/next3-migration.md)

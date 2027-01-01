@@ -23,6 +23,33 @@ const validators = {
   response: (raw) => validateResponse(raw, 'r-1'),
   frame: validateBackendFrame
 }
+test('legacy manifest metadata loads without advertising retired operations', () => {
+  const raw = {
+    ...fixtures.native,
+    contributes: { ...fixtures.native.contributes, fileHandlers: [{ extensions: ['csv'] }] },
+    exports: [
+      {
+        id: 'assistant-legacy',
+        version: '1.0.0',
+        interchangeable: false,
+        methods: [
+          {
+            name: 'assistant.csv.md',
+            aiDescription: 'Legacy CSV conversion',
+            params: { type: 'string' },
+            result: { type: 'string' }
+          }
+        ]
+      },
+      { id: 'normal-service', version: '1.0.0', interchangeable: false, methods: ['probe'] }
+    ]
+  }
+  const manifest = validateManifest(JSON.stringify(raw))
+  assert.deepEqual(manifest.exports, [raw.exports[1]])
+  assert.equal(manifest.contributes.fileHandlers, undefined)
+  assert.equal(raw.exports[0].methods[0].aiDescription, 'Legacy CSV conversion')
+})
+
 test('process tool declarations require approval, a resource dependency and the feature host', () => {
   const manifest = {
     ...fixtures.native,

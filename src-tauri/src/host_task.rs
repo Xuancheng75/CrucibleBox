@@ -98,9 +98,7 @@ pub fn executor_observer(
             } else {
                 "plugin".into()
             }),
-            title: Some(if owner == "assistant" {
-                "AI 任务".into()
-            } else if owner == "marketplace" {
+            title: Some(if owner == "marketplace" {
                 "下载插件".into()
             } else if owner == "plugin-install" {
                 if kind.starts_with("resource-download:") {
@@ -139,7 +137,6 @@ pub fn executor_observer(
             executor_key: Some(format!("{owner}.{kind}")),
             checkpoint_ref: None,
             parent_task_id: None,
-            project_id: None,
         };
         let result = {
             let db = db.lock().unwrap();
@@ -315,7 +312,6 @@ mod tests {
             executor_key: None,
             checkpoint_ref: None,
             parent_task_id: None,
-            project_id: None,
         }
     }
 

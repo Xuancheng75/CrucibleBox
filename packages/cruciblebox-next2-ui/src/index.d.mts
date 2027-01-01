@@ -69,7 +69,7 @@ export declare function createClient(
       target: Target,
       method: string,
       params?: Json,
-      options?: Pick<TaskStartParams, 'timeoutMs' | 'queue' | 'parentTaskId' | 'projectId'>
+      options?: Pick<TaskStartParams, 'timeoutMs' | 'queue' | 'parentTaskId'>
     ): Promise<{ taskId: string }>
     get(taskId: string): Promise<TaskSnapshot | null>
     cancel(taskId: string): Promise<{ accepted: boolean; task: TaskSnapshot | null }>

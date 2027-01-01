@@ -10,12 +10,12 @@ pub fn portable_mode() -> bool {
 }
 
 #[tauri::command]
-pub fn picker_directory(projects: bool) -> Result<Option<PathBuf>, String> {
+pub fn picker_directory() -> Result<Option<PathBuf>, String> {
     if !portable_mode() {
         return Ok(None);
     }
     let base = root()?;
-    let folder = base.join(if projects { "Projects" } else { "Plugins" });
+    let folder = base.join("Plugins");
     Ok(Some(if folder.is_dir() { folder } else { base }))
 }
 
@@ -193,11 +193,12 @@ pub fn storage_overview(
     let plugins = size(profile.join("plugins"))?;
     let runtime = size(profile.join("plugin-resources"))?;
     let cache_bytes = size(cache)? + size(temp)?;
-    let projects = size(base.join("Projects"))?;
-    let mut user = size(data.clone())?.saturating_sub(plugins + runtime + cache_bytes);
-    if !portable_mode() {
-        user = user.saturating_sub(projects + size(base.join("Outputs"))?);
-    }
+    let legacy_user = if portable_mode() {
+        size(base.join("Projects"))? + size(base.join("Outputs"))?
+    } else {
+        0
+    };
+    let user = size(data.clone())?.saturating_sub(plugins + runtime + cache_bytes) + legacy_user;
     let app = root()?;
     let program = size(env::current_exe().map_err(|e| e.to_string())?)?
         + if portable_mode() {
@@ -208,7 +209,7 @@ pub fn storage_overview(
     Ok(serde_json::json!({"path":data,"sizes":{
         "程序":program,"插件":plugins+if portable_mode(){size(base.join("Plugins"))?}else{0},
         "运行资源":runtime+size(base.join("Runtime"))?,"缓存及临时文件":cache_bytes,
-        "项目与输出":projects+size(base.join("Outputs"))?,"其他数据":user
+        "其他数据":user
     }}))
 }
 #[cfg(test)]

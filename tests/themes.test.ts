@@ -48,10 +48,16 @@ describe('Preset themes', () => {
     }
   })
 
+  it('uses the bundled HarmonyOS Sans face in both presets', () => {
+    expect(globalCss).toContain('HarmonyOS_Sans_SC_Regular.ttf')
+    for (const theme of PRESET_THEMES)
+      expect(theme.tokens.fontFamily.startsWith("'HarmonyOS Sans SC'")).toBe(true)
+  })
+
   it('dark preset uses dark backgrounds', () => {
     const dark = PRESET_THEMES.find((t) => t.mode === 'dark')
     expect(dark).toBeDefined()
-    expect(dark!.tokens.colorBgContainer).toBe('#171a21')
+    expect(dark!.tokens.colorBgContainer).toBe('#1c202b')
   })
 
   it('isPresetTheme distinguishes preset ids', () => {
@@ -83,7 +89,7 @@ describe('Preset themes', () => {
       tokens: { colorPrimary: '#123456', borderRadius: 99, unknown: 'ignored' }
     })
     expect(normalized?.tokens.colorPrimary).toBe('#123456')
-    expect(normalized?.tokens.colorBgContainer).toBe('#171a21')
+    expect(normalized?.tokens.colorBgContainer).toBe('#202020')
     expect(normalized?.tokens.borderRadius).toBe(32)
     expect(normalized?.tokens).not.toHaveProperty('unknown')
   })
@@ -176,7 +182,7 @@ describe('themeToCssVars', () => {
 
   it('renders numeric tokens as pixels', () => {
     const vars = themeToCssVars(normalizeTheme(PRESET_THEMES[0])!)
-    expect(vars['--ob-radius']).toBe('10px')
+    expect(vars['--ob-radius']).toBe('16px')
   })
 
   it('renders color tokens verbatim', () => {

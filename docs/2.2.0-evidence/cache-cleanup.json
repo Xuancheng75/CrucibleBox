@@ -1,0 +1,18 @@
+{
+  "scope": "Inspected reproducible caches only; acceptance trees not deleted",
+  "removed": [
+    "E:\\CrucibleBox_Sourses\\.workbench\\2.2.0-target",
+    "E:\\CrucibleBox_Sourses\\.workbench\\updater-transition-target",
+    "E:\\CrucibleBox_Sourses\\.workbench\\2.2.0-native-sdk-package-target",
+    "E:\\CrucibleBox_Sourses\\.workbench\\cyclonedx-target",
+    "E:\\CrucibleBox_Sourses\\.workbench\\npm-cache",
+    "E:\\CrucibleBox_Sourses\\.workbench\\cyclonedx-cargo-home",
+    "E:\\CrucibleBox_Sourses\\node_modules",
+    "E:\\CrucibleBox_Sourses\\tauri-frontend\\node_modules",
+    "E:\\CrucibleBox_Sourses\\tauri-frontend\\dist",
+    "E:\\CrucibleBox_Sourses\\src-tauri\\binaries",
+    "E:\\CrucibleBox_Sourses\\artifacts\\sbom",
+    "E:\\CrucibleBox_Sourses\\tsconfig.node.tsbuildinfo"
+  ],
+  "completed": true
+}

@@ -10,6 +10,7 @@ import {
   Modal,
   Progress,
   Select,
+  Segmented,
   Space,
   Tag,
   Typography,
@@ -41,6 +42,7 @@ export default function Marketplace() {
   const [downloadingId, setDownloadingId] = useState<string | null>(null)
   const [downloadError, setDownloadError] = useState<string | null>(null)
   const [catalogError, setCatalogError] = useState<string | null>(null)
+  const [filter, setFilter] = useState('全部')
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState<MarketplacePlugin | null>(null)
   const [remoteCatalog, setRemoteCatalog] = useState<MarketplacePlugin[] | null>(null)
@@ -120,17 +122,6 @@ export default function Marketplace() {
     () => cardVariants(marketplaceItems.map((plugin) => plugin.id)),
     [marketplaceItems]
   )
-  const catalog = useMemo(
-    () =>
-      searchPlugins(marketplaceItems, query, (plugin) => ({
-        name: plugin.name,
-        id: plugin.id,
-        keywords: [...plugin.highlights, ...(plugin.keywords ?? [])],
-        description: plugin.description
-      })),
-    [marketplaceItems, query]
-  )
-
   const updatePlugins = useMemo(
     () =>
       marketplaceItems.filter((plugin) => {
@@ -138,6 +129,25 @@ export default function Marketplace() {
         return Boolean(installedVersion && compareVersions(plugin.version, installedVersion) > 0)
       }),
     [installedByName, marketplaceItems]
+  )
+
+  const catalog = useMemo(
+    () =>
+      searchPlugins(
+        filter === '可更新'
+          ? updatePlugins
+          : filter === '已安装'
+            ? marketplaceItems.filter((plugin) => installedByName.has(plugin.id))
+            : marketplaceItems,
+        query,
+        (plugin) => ({
+          name: plugin.name,
+          id: plugin.id,
+          keywords: [...plugin.highlights, ...(plugin.keywords ?? [])],
+          description: plugin.description
+        })
+      ),
+    [marketplaceItems, query, filter, installedByName, updatePlugins]
   )
 
   const selectedPlugins = useMemo(
@@ -374,15 +384,32 @@ export default function Marketplace() {
           style={{ marginBottom: 16 }}
         />
       )}
-      <Input
-        prefix={<SearchOutlined />}
-        allowClear
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
-        placeholder="搜索插件名称或功能…"
-        aria-label="搜索插件市场"
-        style={{ marginBottom: 16 }}
-      />
+      <div className="cbx-market-actions" style={{ marginBottom: 16 }}>
+        <Segmented
+          aria-label="按安装状态筛选"
+          size="large"
+          value={filter}
+          options={[
+            '全部',
+            '已安装',
+            { value: '可更新', label: '可更新 · ' + updatePlugins.length }
+          ]}
+          onChange={(value) => {
+            setFilter(value)
+            setSelectedIds(new Set())
+          }}
+        />
+        <Input
+          size="large"
+          prefix={<SearchOutlined />}
+          allowClear
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="搜索插件名称或功能…"
+          aria-label="搜索插件市场"
+          style={{ flex: '1 1 220px', borderRadius: 24 }}
+        />
+      </div>
       {selectionMode && (
         <div className="cbx-market-selection">
           <Checkbox

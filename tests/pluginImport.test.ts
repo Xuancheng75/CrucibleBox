@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const mocks = vi.hoisted(() => ({
   buttons: new Map<string, () => void>(),
-  openFile: vi.fn(),
+  importKind: vi.fn(),
   openDirectory: vi.fn(),
   openFiles: vi.fn(),
   installPlugin: vi.fn(),
@@ -14,7 +14,9 @@ const mocks = vi.hoisted(() => ({
   warning: vi.fn()
 }))
 
-vi.mock('../tauri-frontend/src/api/tauriApi', () => ({ tauriApi: { dialog: mocks } }))
+vi.mock('../tauri-frontend/src/api/tauriApi', () => ({
+  tauriApi: { dialog: mocks, plugin: mocks }
+}))
 vi.mock('../tauri-frontend/src/store/plugin.store', () => {
   const state = {
     installPlugin: mocks.installPlugin,
@@ -49,13 +51,13 @@ describe('plugin import dialog', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     mocks.buttons.clear()
-    mocks.openFile.mockResolvedValue(null)
+    mocks.importKind.mockResolvedValue('zip')
     mocks.openDirectory.mockResolvedValue(null)
     mocks.openFiles.mockResolvedValue([])
     renderToStaticMarkup(createElement(PluginImport, { open: true, onClose }))
   })
 
-  it.each(['选择 .zip 插件包', '选择插件目录'])(
+  it.each(['选择插件包或官方合集', '选择插件目录'])(
     'treats cancelling %s as a normal exit',
     async (label) => {
       mocks.buttons.get(label)!()
@@ -66,17 +68,28 @@ describe('plugin import dialog', () => {
     }
   )
 
+  it('queues multiple selected packages together without a second dialog', async () => {
+    mocks.openFiles.mockResolvedValue(['a.zip', 'b.zip'])
+    mocks.buttons.get('选择插件包或官方合集')!()
+    await new Promise<void>((resolve) => setImmediate(resolve))
+    expect(mocks.enqueueInstalls).toHaveBeenCalledWith([
+      { source: 'zip', path: 'a.zip' },
+      { source: 'zip', path: 'b.zip' }
+    ])
+    expect(onClose).toHaveBeenCalledOnce()
+  })
+
   it('reports an actual dialog failure once', async () => {
-    mocks.openFile.mockRejectedValue(new Error('对话框不可用'))
-    mocks.buttons.get('选择 .zip 插件包')!()
+    mocks.openFiles.mockRejectedValue(new Error('对话框不可用'))
+    mocks.buttons.get('选择插件包或官方合集')!()
     await new Promise<void>((resolve) => setImmediate(resolve))
     expect(mocks.error).toHaveBeenCalledExactlyOnceWith('导入失败：对话框不可用')
   })
 
   it('reports a failed package preview without closing the import dialog', async () => {
-    mocks.openFile.mockResolvedValue('sample.zip')
+    mocks.openFiles.mockResolvedValue(['sample.zip'])
     mocks.installPlugin.mockResolvedValue(false)
-    mocks.buttons.get('选择 .zip 插件包')!()
+    mocks.buttons.get('选择插件包或官方合集')!()
     await new Promise<void>((resolve) => setImmediate(resolve))
     expect(mocks.error).toHaveBeenCalledExactlyOnceWith('插件导入失败：包清单错误')
     expect(onClose).not.toHaveBeenCalled()

@@ -8,9 +8,6 @@
   let port
   let unmount
   let appearance
-  let validateFilesDropped
-  const fileListeners = new Set()
-  const receivers = new Set()
   const visibilityListeners = new Set()
   let visible = true
   let validateAppearance
@@ -80,8 +77,6 @@
     pending.clear()
     activeClientIds.clear()
     appearanceListeners.clear()
-    fileListeners.clear()
-    receivers.clear()
     visibilityListeners.clear()
     styleElement?.remove()
     decorations?.remove()
@@ -209,25 +204,6 @@
         }
         return
       }
-      if (data?.kind === 'next-file-refs') {
-        for (const receive of receivers) receive(data.files, data.context)
-        return
-      }
-      if (data?.kind === 'next-files-dropped') {
-        try {
-          const paths = validateFilesDropped(JSON.stringify(data.paths))
-          for (const listener of fileListeners) {
-            try {
-              listener(paths.slice())
-            } catch (error) {
-              console.error(error)
-            }
-          }
-        } catch {
-          close('INVALID_EVENT')
-        }
-        return
-      }
       if (data?.kind === 'next-appearance') {
         try {
           applyAppearance(data.appearance)
@@ -243,7 +219,7 @@
       receiveResponse(data.response)
     }
     try {
-      ;({ validateAppearance, validateFilesDropped, validateThemeStyle } = await import(
+      ;({ validateAppearance, validateThemeStyle } = await import(
         new URL('./frame-validation.mjs', location.href).href
       ))
       if (disposed) return
@@ -268,14 +244,9 @@
           }
           return true
         },
-        onFilesReceived(listener) {
-          receivers.add(listener)
-          return () => receivers.delete(listener)
-        },
-        onFilesDropped(listener) {
-          if (typeof listener !== 'function') throw new Error('INVALID_EVENT')
-          fileListeners.add(listener)
-          return () => fileListeners.delete(listener)
+        // Older installed renderers may still register this removed event.
+        onFilesDropped() {
+          return () => {}
         },
         onVisibilityChanged(listener) {
           if (typeof listener !== 'function') throw new Error('INVALID_EVENT')
@@ -293,7 +264,7 @@
         if (disposed) cleanup()
         else unmount = cleanup
       }
-      if (!disposed) port.postMessage({ kind: 'next-mounted',fileReferences: receivers.size>0 })
+      if (!disposed) port.postMessage({ kind: 'next-mounted' })
     } catch (error) {
       root.textContent = String(error)
       close('INTERNAL_ERROR')

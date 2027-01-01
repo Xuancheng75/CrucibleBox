@@ -1,0 +1,106 @@
+{
+  "files": [
+    {
+      "name": "cruciblebox.exe",
+      "source": "installer",
+      "bytes": 21914112,
+      "sha256": "047b3dca7e3713e2645b181f7b92ec4bc9ab69844c9d78a763a537e70fff5631",
+      "peOffset": 256,
+      "timestamp": 1794585582,
+      "checksum": 0,
+      "sections": [
+        {
+          "name": ".text",
+          "bytes": 15942656,
+          "offset": 1024,
+          "sha256": "b398d408ffdcb80ee53b1e34f6093c9acbce57d289f5bb07d94c1478830fd1ee"
+        },
+        {
+          "name": ".rdata",
+          "bytes": 5215744,
+          "offset": 15943680,
+          "sha256": "477daecb63ed01089cad8fb33ad3a304e860c0518734630d2c54298c04449f90"
+        },
+        {
+          "name": ".data",
+          "bytes": 26112,
+          "offset": 21159424,
+          "sha256": "41b5246927699fb5ad0452dfa3c1a7ca37612797f26d3512ea68fc5b6a8808ab"
+        },
+        {
+          "name": ".pdata",
+          "bytes": 660480,
+          "offset": 21185536,
+          "sha256": "35b2aebd1fdb1f108d825664c445b96863a59de527fe39ee21a0f5f9fb2847db"
+        },
+        {
+          "name": ".rsrc",
+          "bytes": 24064,
+          "offset": 21846016,
+          "sha256": "bab05e73ca078899a6a6aab3c62d267fb9fea8890a701923e52fd8cd2758e66e"
+        },
+        {
+          "name": ".reloc",
+          "bytes": 44032,
+          "offset": 21870080,
+          "sha256": "61d98193b5250b2b04e90eef211d1172535b4c8179ebee5aa57eb6f0d981a0ef"
+        }
+      ]
+    },
+    {
+      "name": "cruciblebox.exe",
+      "source": "portable",
+      "bytes": 21914112,
+      "sha256": "8f6f8448b814070649cb1342efca4ef1df220c9608a33067e8fd1359c88300ea",
+      "peOffset": 256,
+      "timestamp": 1794585582,
+      "checksum": 0,
+      "sections": [
+        {
+          "name": ".text",
+          "bytes": 15942656,
+          "offset": 1024,
+          "sha256": "b398d408ffdcb80ee53b1e34f6093c9acbce57d289f5bb07d94c1478830fd1ee"
+        },
+        {
+          "name": ".rdata",
+          "bytes": 5215744,
+          "offset": 15943680,
+          "sha256": "2ef6d2ff339d3113a499a02153790a829192e40ddde3ccf96b59018a27362838"
+        },
+        {
+          "name": ".data",
+          "bytes": 26112,
+          "offset": 21159424,
+          "sha256": "41b5246927699fb5ad0452dfa3c1a7ca37612797f26d3512ea68fc5b6a8808ab"
+        },
+        {
+          "name": ".pdata",
+          "bytes": 660480,
+          "offset": 21185536,
+          "sha256": "35b2aebd1fdb1f108d825664c445b96863a59de527fe39ee21a0f5f9fb2847db"
+        },
+        {
+          "name": ".rsrc",
+          "bytes": 24064,
+          "offset": 21846016,
+          "sha256": "bab05e73ca078899a6a6aab3c62d267fb9fea8890a701923e52fd8cd2758e66e"
+        },
+        {
+          "name": ".reloc",
+          "bytes": 44032,
+          "offset": 21870080,
+          "sha256": "61d98193b5250b2b04e90eef211d1172535b4c8179ebee5aa57eb6f0d981a0ef"
+        }
+      ]
+    }
+  ],
+  "changedBytes": 3,
+  "changedRanges": [
+    [
+      18036567,
+      18036569
+    ]
+  ],
+  "totalChangedRanges": 1
+}

@@ -416,24 +416,6 @@
       "schema": "catalog",
       "valid": false,
       "raw": "{\"resourceCatalogVersion\":1,\"releases\":[{\"id\":\"fixture\",\"title\":\"Contract fixture\",\"description\":\"Schema fixture only; no download or inference result\",\"manifest\":{\"resourceManifestVersion\":1,\"id\":\"translation-model\",\"pluginId\":\"acme-independent\",\"version\":\"1.0.0\",\"kind\":\"model\",\"containsNativeCode\":false,\"source\":\"local-offline-import\",\"license\":\"Personal non-commercial fixture\",\"pluginVersion\":{\"min\":\"1.0.0\",\"maxExclusive\":\"2.0.0\"},\"os\":\"windows\",\"arch\":\"x86_64\",\"files\":[{\"path\":\"model/model.bin\",\"bytes\":1,\"sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\"}],\"publisher\":{\"id\":\"acme\",\"displayName\":\"Acme\"}},\"downloads\":[{\"path\":\"other.bin\",\"url\":\"https://example.invalid/model.bin\"}]}]}"
-    },
-    {
-      "name": "generic-file-handler",
-      "schema": "manifest",
-      "raw": "{\"manifestVersion\":7,\"sdkApiVersion\":7,\"id\":\"acme-independent\",\"version\":\"1.0.0\",\"displayName\":\"Independent sample\",\"description\":\"Contract fixture, not a runnable package.\",\"publisher\":{\"id\":\"acme\",\"displayName\":\"Acme\"},\"minHostVersion\":\"2.2.0-beta.1\",\"sdk\":{\"min\":7,\"maxExclusive\":8},\"renderer\":\"dist/renderer.js\",\"permissions\":[\"storage:read\",\"storage:write\",\"tasks:control\",\"tasks:read\"],\"background\":false,\"contributes\":{\"navigation\":{\"title\":\"Sample\"},\"commands\":[],\"fileHandlers\":[{\"extensions\":[\"zip\",\"mrpack\"]}]},\"exports\":[],\"dependencies\":[],\"resources\":[],\"files\":[{\"path\":\"dist/renderer.js\",\"bytes\":1,\"sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\"}]}",
-      "valid": true
-    },
-    {
-      "name": "file-handler-path-rejected",
-      "schema": "manifest",
-      "raw": "{\"manifestVersion\":7,\"sdkApiVersion\":7,\"id\":\"acme-independent\",\"version\":\"1.0.0\",\"displayName\":\"Independent sample\",\"description\":\"Contract fixture, not a runnable package.\",\"publisher\":{\"id\":\"acme\",\"displayName\":\"Acme\"},\"minHostVersion\":\"2.2.0-beta.1\",\"sdk\":{\"min\":7,\"maxExclusive\":8},\"renderer\":\"dist/renderer.js\",\"permissions\":[\"storage:read\",\"storage:write\",\"tasks:control\",\"tasks:read\"],\"background\":false,\"contributes\":{\"navigation\":{\"title\":\"Sample\"},\"commands\":[],\"fileHandlers\":[{\"extensions\":[\"../zip\"]}]},\"exports\":[],\"dependencies\":[],\"resources\":[],\"files\":[{\"path\":\"dist/renderer.js\",\"bytes\":1,\"sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\"}]}",
-      "valid": false
-    },
-    {
-      "name": "file-handler-duplicate-extension-rejected",
-      "schema": "manifest",
-      "raw": "{\"manifestVersion\":7,\"sdkApiVersion\":7,\"id\":\"acme-independent\",\"version\":\"1.0.0\",\"displayName\":\"Independent sample\",\"description\":\"Contract fixture, not a runnable package.\",\"publisher\":{\"id\":\"acme\",\"displayName\":\"Acme\"},\"minHostVersion\":\"2.2.0-beta.1\",\"sdk\":{\"min\":7,\"maxExclusive\":8},\"renderer\":\"dist/renderer.js\",\"permissions\":[\"storage:read\",\"storage:write\",\"tasks:control\",\"tasks:read\"],\"background\":false,\"contributes\":{\"navigation\":{\"title\":\"Sample\"},\"commands\":[],\"fileHandlers\":[{\"extensions\":[\"zip\",\"zip\"]}]},\"exports\":[],\"dependencies\":[],\"resources\":[],\"files\":[{\"path\":\"dist/renderer.js\",\"bytes\":1,\"sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\"}]}",
-      "valid": false
     }
   ]
 }

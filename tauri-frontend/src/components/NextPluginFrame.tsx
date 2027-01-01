@@ -1,9 +1,8 @@
-import { deliverPending } from './SendTo'
 import { createNextUiController } from '../features/plugins/runtime/NextUiController'
 import { useThemeStore } from '../store/theme.store'
 import { useAppStore } from '../store/app.store'
 import { themeToCssVars } from '../../../shared/themes/css-vars'
-import { validateAppearance, validateFilesDropped } from '../../../shared/frame-validation.mjs'
+import { validateAppearance } from '../../../shared/frame-validation.mjs'
 import { useEffect, useRef, useState } from 'react'
 import {
   contract,
@@ -31,13 +30,12 @@ export function NextPluginFrame({
 }) {
   const frameRef = useRef<HTMLIFrameElement>(null)
   const [ready, setReady] = useState(false)
+  const visible = useAppStore(
+    (s) => s.currentPage === 'pluginView' && s.activePluginId === pluginId
+  )
   useEffect(() => {
-    if (!ready || !session.permissions?.includes('dialog')) return
-    const deliver = () => deliverPending(pluginId)
-    window.addEventListener('cb-send-ready', deliver)
-    deliver()
-    return () => window.removeEventListener('cb-send-ready', deliver)
-  }, [ready, pluginId, session])
+    if (ready && visible) useAppStore.getState().rememberPlugin(pluginId)
+  }, [ready, visible, pluginId])
   const [error, setError] = useState<string | null>(null)
   const [leaseError, setLeaseError] = useState(false)
   const reconnectRef = useRef<(() => Promise<void>) | null>(null)
@@ -47,7 +45,6 @@ export function NextPluginFrame({
     let port: MessagePort | undefined
     let dispatcher: ReturnType<typeof createNextDispatcher> | undefined
     let connected = false
-    let fileReferences = false
     let active = true
     let themeStyleEnabled = false
     const themeController = createNextUiController()
@@ -63,7 +60,6 @@ export function NextPluginFrame({
       unsubscribe()
       unsubscribeVisibility()
       window.removeEventListener('message', listener)
-      dropEvents.forEach((name) => window.removeEventListener(name, drop))
       dispatcher?.dispose()
       port?.close()
       frame!.setAttribute('sandbox', 'allow-scripts')
@@ -72,43 +68,6 @@ export function NextPluginFrame({
       setError(message)
       void invoke('dispose_renderer_session', { token: session.token }).catch(() => {})
     }
-    const drop = (event: Event) => {
-      if (!active || !port || !session.permissions?.includes('dialog')) return
-      const detail = (
-        event as CustomEvent<{ pluginId?: unknown; paths?: unknown; projectId?: string }>
-      ).detail
-      if (detail?.pluginId !== pluginId) return
-      try {
-        if (fileReferences) {
-          const paths = validateFilesDropped(JSON.stringify(detail.paths))
-          void invoke(
-            'grant_drop',
-            { token: session.token, paths },
-            { headers: { Origin: window.location.origin } }
-          )
-            .then((files) => {
-              if (active)
-                port?.postMessage({
-                  kind: 'next-file-refs',
-                  files,
-                  context: detail.projectId ? { projectId: detail.projectId } : undefined
-                })
-            })
-            .catch((e) => {
-              if (active) setError(String(e))
-            })
-          return
-        }
-        port.postMessage({
-          kind: 'next-files-dropped',
-          paths: validateFilesDropped(JSON.stringify(detail.paths))
-        })
-      } catch {
-        /* Invalid or oversized OS drop leaves the session usable. */
-      }
-    }
-    const dropEvents = ['cruciblebox:plugin-files-dropped']
-    dropEvents.forEach((name) => window.addEventListener(name, drop))
     const lease = createNextLease(
       session,
       () =>
@@ -223,7 +182,7 @@ export function NextPluginFrame({
         if (!active) return
         if (data?.kind === 'next-mounted') {
           clearTimeout(timer)
-          fileReferences = data.fileReferences === true
+
           setReady(true)
           sendVisibility()
         } else if (data?.kind === 'next-theme-style-subscribe' && data.version === 2) {
@@ -261,7 +220,6 @@ export function NextPluginFrame({
       document.removeEventListener('visibilitychange', resumeLease)
       clearTimeout(timer)
       window.removeEventListener('message', listener)
-      dropEvents.forEach((name) => window.removeEventListener(name, drop))
       dispatcher?.dispose()
       port?.close()
     }
@@ -274,7 +232,9 @@ export function NextPluginFrame({
           <span>正在打开插件…</span>
         </div>
       )}
-      {error && <Alert type="error" message={error} />}
+      {error && (
+        <Alert type="error" message={error} closable={ready} onClose={() => setError(null)} />
+      )}
       {leaseError && !error && (
         <Alert
           type="warning"

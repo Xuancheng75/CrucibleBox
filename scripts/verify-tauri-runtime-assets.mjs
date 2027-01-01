@@ -55,6 +55,18 @@ if (args.includes('--portable')) {
     throw Error('Portable 目录缺少运行文件或使用手册')
   const exe = readFileSync(join(target, 'CrucibleBox.exe'))
   if (!exe.includes('__TAURI_BUNDLE_TYPE_VAR_UNK')) throw Error('Portable 程序缺少未安装标识')
+  const raw = process.env.CRUCIBLEBOX_OFFICIAL_PLUGIN_KEY
+  if (!raw) throw Error('校验便携版需要与构建时相同的 CRUCIBLEBOX_OFFICIAL_PLUGIN_KEY')
+  const key = JSON.parse(raw)
+  if (
+    !key.publisherId ||
+    !key.keyId ||
+    !Array.isArray(key.publicKey) ||
+    key.publicKey.length !== 32 ||
+    !key.publicKey.every((n) => Number.isInteger(n) && n >= 0 && n <= 255)
+  )
+    throw Error('官方插件公钥格式错误')
+  if (!exe.includes(raw)) throw Error('便携版未嵌入指定的官方插件公钥，请设置构建变量后重新编译')
 }
 // Installed host binaries are fixed; plugin executables belong in installed plugin directories.
 if (!staged) {

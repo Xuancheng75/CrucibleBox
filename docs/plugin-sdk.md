@@ -1,10 +1,10 @@
 # 插件能力与开发边界
 
-Next 3.0 开发分支的 Capability Descriptor、授权和 SDK 使用见 [P0/P1 验收](2.2.0-p0-p1.md)。事件订阅、请求取消、任务超时与文件分块见 [P3 IPC、事件与任务](2.2.0-p3.md)。
+Next 3.0 开发分支的 Capability Descriptor、授权和 SDK 使用见 [P0/P1 验收](2.2.0-test-notes.md#v2-2-0-p0-p1)。事件订阅、请求取消、任务超时与文件分块见 [P3 IPC、事件与任务](2.2.0-plan-and-progress.md#v2-2-0-p3)。
 
 公共方法的权限、上下文与参数/返回类型见自动生成的 [API 索引](plugin-api-reference.md)，Provider 实现与消费示例见 [Provider 指南](provider-guide.md)。
 
-Next 3.0 执行 Manifest 7、API 7、wire 5。当前正式版为 2.2.0，JS API/UI 7.0.0、CLI 3.0.0、Rust SDK 0.2.0，发布形态 SDK 的独立消费及固定 CI 宿主真实调用已通过，见 [交付记录](2.2.0-delivery.md)。原有清单最低宿主 beta.1；工具、下载权限或命令位置/关键词至少 beta.2；Runtime Capability 及内建能力依赖声明至少 beta.7。各方法最低宿主以契约及 API 索引为准。契约来源是 contracts/next2/contract.json，逐项证据见 [补完记录](2.2.0-completion-audit.md)。
+Next 3.0 执行 Manifest 7、API 7、wire 5。当前正式版为 2.2.0，JS API/UI 7.0.0、CLI 3.0.0、Rust SDK 0.2.0，发布形态 SDK 的独立消费及固定 CI 宿主真实调用已通过，见 [交付记录](2.2.0-update-notes.md#v2-2-0-delivery)。原有清单最低宿主 beta.1；工具、下载权限或命令位置/关键词至少 beta.2；Runtime Capability 及内建能力依赖声明至少 beta.7。各方法最低宿主以契约及 API 索引为准。契约来源是 contracts/next2/contract.json，逐项证据见 [补完记录](2.2.0-plan-and-progress.md#v2-2-0-completion-audit)。
 
 | 插件形态 | 执行环境                     | 适用范围                                                       |
 | -------- | ---------------------------- | -------------------------------------------------------------- |
@@ -16,11 +16,11 @@ Next 3.0 执行 Manifest 7、API 7、wire 5。当前正式版为 2.2.0，JS API/
 
 2.2.0-beta.2 增加文件元数据与单层目录枚举、受管二进制结果写入、任务内校验下载、已获批运行时工具执行与状态查询、32 MiB KV 配额/用量，以及结构化日志和筛选结果导出。命令可声明工具栏、侧栏、菜单和状态栏位置。各 API 的上下文、权限、大小上限与错误返回以公开契约为准。
 
-beta.7 补完源码新增同一 Registry 下的内建/插件能力发现与状态目录、共享 Runtime Provider、文件复制/移动/删除/递归目录/监听/临时资源/流式写入、二进制 HTTP、上传、持久检查点续传、WebSocket，以及进程工作目录和环境变量。文件发布等长操作使用统一任务；流式写入的多个调用必须位于同一后端任务内，任务结束清理未提交流。纯前端可直接提交契约允许的内建任务。下载检查点显式保留至 discard，失败不自动重试；WebSocket poll 推进有界缓冲，连接随会话释放。当前实现与实际验证分开记录，见 [补完记录](2.2.0-completion-audit.md)。
+beta.7 补完源码新增同一 Registry 下的内建/插件能力发现与状态目录、共享 Runtime Provider、文件复制/移动/删除/递归目录/监听/临时资源/流式写入、二进制 HTTP、上传、持久检查点续传、WebSocket，以及进程工作目录和环境变量。文件发布等长操作使用统一任务；流式写入的多个调用必须位于同一后端任务内，任务结束清理未提交流。纯前端可直接提交契约允许的内建任务。下载检查点显式保留至 discard，失败不自动重试；WebSocket poll 推进有界缓冲，连接随会话释放。当前实现与实际验证分开记录，见 [补完记录](2.2.0-plan-and-progress.md#v2-2-0-completion-audit)。
 
-2.1.1 的通用任务恢复补修保存最近 200 条执行结果、起止时间与归属，不保存任务请求参数；重启后仍以核心任务状态和 owner 为准，不自动重跑。补修前未保存的完整结果无法追补：列表带 `resultUnavailable`，成功任务的 `tasks.get` 明确报错，已有输出仍可在任务中心核对。输出已提交而执行收尾失败也明确报错，不能将此类失败当作正常结果。详见 [补修与验证边界](2.1.1-task-result-fix.md)。
+2.1.1 的通用任务恢复补修保存最近 200 条执行结果、起止时间与归属，不保存任务请求参数；重启后仍以核心任务状态和 owner 为准，不自动重跑。补修前未保存的完整结果无法追补：列表带 `resultUnavailable`，成功任务的 `tasks.get` 明确报错，已有输出仍可在任务中心核对。输出已提交而执行收尾失败也明确报错，不能将此类失败当作正常结果。详见 [补修与验证边界](2.1.1-update-notes.md#v2-1-1-task-result-fix)。
 
-2.2.0-beta.3 统一 tasks.get/list 的完成时间来源：已保存的执行结果记录在当前进程及重启后均提供同一个 completedAt。输出提交可能早于结果持久化；completedAt 为 0 时执行收尾仍在进行，轮询方应等待其大于 0。执行收尾失败继续明确报告，不把输出已提交当成完整执行成功。见 [P6 修复与复验](2.2.0-p5-p6.md)。
+2.2.0-beta.3 统一 tasks.get/list 的完成时间来源：已保存的执行结果记录在当前进程及重启后均提供同一个 completedAt。输出提交可能早于结果持久化；completedAt 为 0 时执行收尾仍在进行，轮询方应等待其大于 0。执行收尾失败继续明确报告，不把输出已提交当成完整执行成功。见 [P6 修复与复验](2.2.0-test-notes.md#v2-2-0-p5-p6)。
 
 插件可声明导航、命令和文件处理扩展名；命令面板执行 manifest 映射的后端方法。安装、升级、停用、卸载及退出均经通用生命周期；代码与资源版本化，用户数据位置稳定。签名/发布者、原生代码和权限扩张在安装阶段确认。
 
@@ -57,3 +57,11 @@ JS runner 为公共 SDK 分块存储提供 UTF-8 `TextEncoder`/`TextDecoder` 和
 通用卡片可使用 `data-card-variant="1|2|3|4"` 和 `.ob-card-heading`。设置的四个区域分别提供四个变体；市场与任务按完整条目集合均衡混排，条目顺序不变，同一集合排序或筛选时样式保持。插件目录按钮的 `aria-pressed` 表示当前预览选择。
 
 主题 v2 首次随 2.1.1 交付。Next 3.0 插件使用本页所列的候选最低宿主。界面可使用 `.ob-button`、`.ob-surface-card`、`.ob-input`、`.ob-select` 等公共样式钩子；自定义 CSS 可以补充其他选择器。设置页“恢复默认主题”及 `Ctrl+Alt+Shift+R` 为恢复入口，原生快捷键不受网页 CSS 影响。窗口、字体、装饰及动画的真实显示在最后统一人工验收。
+
+## 2.3 可选接口
+
+保持 Manifest/API 7、wire 5。使用下列接口时声明 `minHostVersion: "2.3.0"`。
+
+- `context.taskQueue` 为真时，UI SDK 的 `client.tasks.start(target, method, params, {queue: true})` 可排队。队列按任务所有者和资源键串行。省略选项保留原冲突行为。
+- 插件通过 `files.choose` 选择所需文件和目录，使用所属会话的文件引用调用读写接口。`dialog` 及相应文件权限仍由安装清单声明。
+- 检测到 `context.taskContext` 后，UI SDK 可用 `client.tasks.start(target, method, params, { parentTaskId })` 关联父任务。父任务须属于同一所有者且仍在执行。关联不授予额外权限。

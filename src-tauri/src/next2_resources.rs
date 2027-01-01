@@ -162,15 +162,19 @@ impl Manager {
             .remove(token);
         Ok(())
     }
-    pub fn list(&self, id: &str) -> Result<Value, String> {
+    pub fn list(&self, id: &str, with_services: bool) -> Result<Value, String> {
         let db = self.db.lock().map_err(|_| "STORAGE_UNAVAILABLE")?.clone();
         let row = db.plugin_find_by_id(id)?.ok_or("PLUGIN_NOT_FOUND")?;
         if crate::manifest::read_manifest(Path::new(&row.installed_path))?.manifest_version
             != Some(cruciblebox_next2_protocol::MANIFEST_VERSION)
         {
-            return Ok(json!([]));
+            return Ok(if with_services {
+                json!({"groups":[],"services":[]})
+            } else {
+                json!([])
+            });
         }
-        let plugin = self.plugin(id)?;
+        let plugin = next2_install::load(&db, Path::new(&row.installed_path))?;
         let mut result = Vec::new();
         for dependency in &plugin.manifest().resources {
             let directory = self.store.join(&plugin.manifest().id).join(&dependency.id);
@@ -207,7 +211,12 @@ impl Manager {
                 .collect();
             result.push(json!({"id":dependency.id,"version":dependency.version,"optional":dependency.optional == Some(true),"installed":installed,"available":available}));
         }
-        Ok(json!(result))
+        if with_services {
+            let services = self.next.next2.service_status(plugin.manifest())?;
+            Ok(json!({"groups":result,"services":services}))
+        } else {
+            Ok(json!(result))
+        }
     }
     pub fn remove(&self, plugin_id: &str, id: &str, version: &str) -> Result<(), String> {
         let _lifecycle = self.backend.begin_lifecycle_operation(plugin_id)?;

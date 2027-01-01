@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Badge, Button, Layout, theme } from 'antd'
-import { ClockCircleOutlined } from '@ant-design/icons'
+import { ClockCircleOutlined, SearchOutlined } from '@ant-design/icons'
+import WorkbenchActions from './WorkbenchActions'
 import IconRail from '../components/IconRail'
 import CommandPalette from '../components/CommandPalette'
 import { useAppStore } from '../store/app.store'
@@ -11,8 +12,6 @@ import { pageTransitionDirection, type AppPage } from '../app-pages'
 const { Header, Sider, Content } = Layout
 
 const PAGE_META: Record<AppPage, { title: string; hud: string }> = {
-  assistant: { title: '本地 AI', hud: 'ASSISTANT' },
-  projects: { title: '项目', hud: 'PROJECTS' },
   home: { title: '工作台', hud: 'WORKBENCH' },
   marketplace: { title: '插件市场', hud: 'MARKET' },
   tasks: { title: '任务中心', hud: 'TASKS' },
@@ -28,7 +27,6 @@ interface MainLayoutProps {
 
 export default function MainLayout({ children, appVersion }: MainLayoutProps) {
   const { token } = theme.useToken()
-  const aiEnabled = useAppStore((s) => s.aiEnabled)
   const currentPage = useAppStore((state) => state.currentPage)
   const previousPage = useAppStore((state) => state.previousPage)
   const activePluginId = useAppStore((state) => state.activePluginId)
@@ -97,13 +95,11 @@ export default function MainLayout({ children, appVersion }: MainLayoutProps) {
             height: '100dvh',
             minHeight: 0,
             flexShrink: 0,
-            background: token.colorPrimaryBg,
-            borderRight: `1px solid ${token.colorBorder}`,
+            background: token.colorBgLayout,
             overflow: 'hidden'
           }}
         >
           <IconRail
-            aiEnabled={aiEnabled}
             appVersion={appVersion}
             selectedKey={selectedNavigationPage}
             onChange={setCurrentPage}
@@ -126,7 +122,6 @@ export default function MainLayout({ children, appVersion }: MainLayoutProps) {
         {horizontal && (
           <div className="ob-top-navigation">
             <IconRail
-              aiEnabled={aiEnabled}
               appVersion={appVersion}
               selectedKey={selectedNavigationPage}
               onChange={setCurrentPage}
@@ -139,33 +134,48 @@ export default function MainLayout({ children, appVersion }: MainLayoutProps) {
         <Header
           className="ob-app-header"
           style={{
-            height: 48,
-            minHeight: 48,
+            height: currentPage === 'home' ? 76 : 56,
+            minHeight: currentPage === 'home' ? 76 : 56,
             padding: '0 24px',
             display: 'flex',
             alignItems: 'center',
             gap: 16,
-            background: token.colorBgContainer,
-            borderBottom: `1px solid ${token.colorBorderSecondary}`,
+            background: token.colorBgLayout,
             position: 'relative',
             zIndex: 10
           }}
         >
-          <div style={{ flex: 1 }} />
-          <Badge count={activeTaskCount} size="small">
-            <Button
-              type="text"
-              icon={<ClockCircleOutlined />}
-              aria-label="打开任务中心"
-              onClick={() => setCurrentPage('tasks')}
-            >
-              任务
-            </Button>
-          </Badge>
-          <span className="cbx-header-theme">
-            <span aria-hidden="true" />
-            {themeName}
-          </span>
+          <div style={{ flex: 1 }}>
+            {currentPage === 'home' && <h1 style={{ fontSize: 24, margin: 0 }}>工作台</h1>}
+          </div>
+          <Button
+            type="text"
+            icon={<SearchOutlined />}
+            aria-keyshortcuts="Control+k"
+            onClick={() => useAppStore.getState().setCommandOpen(true)}
+          >
+            快速搜索 <span className="cbx-key-hint">Ctrl K</span>
+          </Button>
+          {activeTaskCount > 0 && (
+            <Badge count={activeTaskCount} size="small">
+              <Button
+                type="text"
+                icon={<ClockCircleOutlined />}
+                aria-label="打开任务中心"
+                onClick={() => setCurrentPage('tasks')}
+              >
+                任务
+              </Button>
+            </Badge>
+          )}
+          {currentPage === 'home' ? (
+            <WorkbenchActions />
+          ) : (
+            <span className="cbx-header-theme">
+              <span aria-hidden="true" />
+              {themeName}
+            </span>
+          )}
         </Header>
         <div
           className="cbx-page-stage"
@@ -180,7 +190,7 @@ export default function MainLayout({ children, appVersion }: MainLayoutProps) {
             style={{
               minHeight: 0,
               flex: 1,
-              padding: '20px 24px 24px',
+              padding: currentPage === 'home' ? '8px 24px 24px' : '14px 24px 24px',
               overflow: currentPage === 'home' || currentPage === 'pluginView' ? 'hidden' : 'auto',
               overscrollBehavior: 'contain'
             }}

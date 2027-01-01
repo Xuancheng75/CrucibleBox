@@ -1,5 +1,4 @@
 //! Next 3.0 admission and generic backend routing.
-pub(crate) mod assistant;
 mod capability_service;
 mod download_service;
 mod event_service;
@@ -94,7 +93,6 @@ struct BackendCall<'a> {
 }
 #[derive(Clone, Copy, Default)]
 struct Execution<'a> {
-    approved_output: Option<&'a Path>,
     caller: Option<&'a str>,
     task: Option<(&'a crate::task_runtime::Context, &'a str)>,
     cancel: Option<&'a AtomicBool>,
@@ -209,6 +207,28 @@ impl Manager {
         }
         Ok(())
     }
+    pub(crate) fn service_status(
+        &self,
+        manifest: &protocol::Manifest,
+    ) -> Result<Vec<serde_json::Value>, String> {
+        if manifest.dependencies.is_empty() {
+            return Ok(Vec::new());
+        }
+        let registry = self.registry_with(Some(manifest))?;
+        Ok(manifest.dependencies.iter().map(|dep| {
+            let binding = registry.capability(&manifest.id, &dep.id);
+            let mut status = serde_json::json!({"id":dep.id,"optional":dep.optional.unwrap_or(false),"version":dep.version});
+            match binding {
+                Ok(provider) => {
+                    status["provider"] = serde_json::json!(provider.provider_id);
+                    status["enabled"] = serde_json::json!(registry.provider_enabled(&provider.provider_id));
+                }
+                Err(reason) => status["error"] = serde_json::Value::String(reason),
+            }
+            status
+        }).collect())
+    }
+
     fn registry(&self) -> Result<Registry, String> {
         self.registry_with(None)
     }
@@ -828,15 +848,6 @@ impl Manager {
         request: &Request,
         mut call: BackendCall<'_>,
     ) -> Result<Value, RpcError> {
-        if call.execution.approved_output.is_some()
-            && (!matches!(request.target, protocol::Target::PlatformTarget(_))
-                || !matches!(
-                    request.method.as_str(),
-                    "tasks.beginCommit" | "tasks.progress" | "tasks.publishNative"
-                ))
-        {
-            return Err(error("PLAN_APPROVAL_REQUIRED".into()));
-        }
         let row = self.record(call.provider).map_err(error)?;
         self.check(&row).map_err(error)?;
         let registry = if matches!(request.target, protocol::Target::ServiceTarget(_)) {
@@ -1006,46 +1017,6 @@ impl Manager {
                 result
             }
         }
-    }
-    pub(crate) fn grant_drop(
-        &self,
-        session: &RendererSession,
-        paths: &[PathBuf],
-    ) -> Result<Value, String> {
-        let row = self.record(&session.plugin_name)?;
-        let plugin = self.installed(&row)?;
-        let manifest = plugin.manifest();
-        if row.id != session.plugin_id
-            || row.version != session.plugin_version
-            || row.installed_path != session.plugin_directory
-            || paths.len() > 128
-            || !["dialog", "files:read"]
-                .iter()
-                .all(|perm| manifest.permissions.iter().any(|p| p == perm))
-        {
-            return Err("SESSION_DENIED".into());
-        }
-        let mut refs = Vec::new();
-        for path in paths {
-            let ext = path
-                .extension()
-                .and_then(|e| e.to_str())
-                .ok_or("FILE_FORMAT_UNSUPPORTED")?;
-            if !path.is_absolute()
-                || !path.is_file()
-                || !manifest
-                    .contributes
-                    .file_handlers
-                    .iter()
-                    .flatten()
-                    .flat_map(|f| &f.extensions)
-                    .any(|e| e.trim_start_matches('.').eq_ignore_ascii_case(ext))
-            {
-                return Err("FILE_FORMAT_UNSUPPORTED".into());
-            }
-            refs.push(self.files.grant(&row.name, path)?);
-        }
-        Ok(json!(refs))
     }
     fn choose_files(
         &self,

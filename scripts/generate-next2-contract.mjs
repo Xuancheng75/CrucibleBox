@@ -227,14 +227,6 @@ const outputs = {
         JSON.stringify({
           budget: { bytes: contract.budget.bytes, depth: 16, nodes: 4096 },
           rendererAppearance: defs.RendererAppearance,
-          rendererEvents: {
-            filesDropped: {
-              type: 'array',
-              minItems: 1,
-              maxItems: 256,
-              items: { type: 'string', minLength: 1, maxLength: 2048 }
-            }
-          },
           rendererThemeStyle: defs.RendererThemeStyle
         })
     ),

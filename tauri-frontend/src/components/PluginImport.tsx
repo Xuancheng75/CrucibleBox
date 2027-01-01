@@ -1,8 +1,7 @@
 import { invoke } from '@tauri-apps/api/core'
-import { Checkbox } from 'antd'
 import { useState } from 'react'
-import { App, Modal, Button, Space, Typography } from 'antd'
-import { AppstoreAddOutlined, FolderOpenOutlined, UploadOutlined } from '@ant-design/icons'
+import { App, Modal, Button, Checkbox, Space, Typography } from 'antd'
+import { FolderOpenOutlined, UploadOutlined } from '@ant-design/icons'
 import { usePluginStore } from '../store/plugin.store'
 import { tauriApi } from '../api/tauriApi'
 
@@ -19,36 +18,62 @@ type BundleRow = {
 interface PluginImportProps {
   open: boolean
   onClose: () => void
+  initial?: { path: string; rows: BundleRow[] }
+}
+export async function previewCollection(path: string) {
+  const rows = await invoke<BundleRow[]>('collection_import', { path, selected: null })
+  return { path, rows }
 }
 
-/**
- * 导入插件弹窗（1.9.12 重构）：
- * - 移除装饰性 Dragger 与弹窗内拖拽监听（全局窗口级拖拽见 useGlobalPluginDrop）
- * - 安装确认预览提升为全局组件 PluginInstallPreviewModal（App 根渲染）
- * - 新增批量导入入口（多选 .zip → 逐个预览确认）
- */
-export default function PluginImport({ open, onClose }: PluginImportProps) {
+export default function PluginImport({ open, onClose, initial }: PluginImportProps) {
   const { message } = App.useApp()
-  const installPlugin = usePluginStore((s) => s.installPlugin)
   const enqueueInstalls = usePluginStore((s) => s.enqueueInstalls)
   const [importing, setImporting] = useState(false)
 
-  const [collection, setCollection] = useState<{ path: string; rows: BundleRow[] }>()
+  const [collection, setCollection] = useState(initial)
   const [selected, setSelected] = useState<string[]>([])
-  async function importCollection(install: boolean) {
+  const close = () => {
+    setCollection(undefined)
+    setSelected([])
+    onClose()
+  }
+  async function select(source: 'zip' | 'directory') {
     setImporting(true)
     try {
-      const path = install ? collection?.path : await tauriApi.dialog.openFile()
-      if (!path) return
-      const rows = await invoke<BundleRow[]>('collection_import', {
-        path,
-        selected: install ? selected : null
-      })
-      if (!install) {
-        setCollection({ path, rows })
-        setSelected(rows.filter((r) => !r.skip && !r.error).map((r) => r.id))
+      const paths =
+        source === 'zip'
+          ? await tauriApi.dialog.openFiles()
+          : [await tauriApi.dialog.openDirectory('plugins')].filter((p): p is string => !!p)
+      if (!paths.length) return
+      if (
+        source === 'zip' &&
+        paths.length === 1 &&
+        (await tauriApi.plugin.importKind(paths[0])) === 'collection'
+      ) {
+        setCollection(await previewCollection(paths[0]))
         return
       }
+      if (paths.length === 1) {
+        if (!(await usePluginStore.getState().installPlugin(source, paths[0]))) {
+          message.error('插件导入失败：' + (usePluginStore.getState().error ?? '请检查插件包'))
+          return
+        }
+      } else enqueueInstalls(paths.map((path) => ({ source, path })))
+      close()
+    } catch (e) {
+      message.error('导入失败：' + (e instanceof Error ? e.message : String(e)))
+    } finally {
+      setImporting(false)
+    }
+  }
+  async function importCollection() {
+    if (!collection) return
+    setImporting(true)
+    try {
+      const rows = await invoke<BundleRow[]>('collection_import', {
+        path: collection.path,
+        selected
+      })
       for (const row of rows) if (row.error) message.error(row.name + ' · ' + row.error)
       const queue = rows.flatMap((r) =>
         r.path
@@ -64,8 +89,7 @@ export default function PluginImport({ open, onClose }: PluginImportProps) {
       )
       if (queue.length) {
         enqueueInstalls(queue)
-        setCollection(undefined)
-        onClose()
+        close()
       }
     } catch (e) {
       message.error(String(e))
@@ -73,102 +97,54 @@ export default function PluginImport({ open, onClose }: PluginImportProps) {
       setImporting(false)
     }
   }
-  const errorText = (err: unknown): string =>
-    err instanceof Error ? err.message : typeof err === 'string' ? err : String(err)
-
-  const showInstallError = () => {
-    const detail = usePluginStore.getState().error
-    message.error(detail ? `插件导入失败：${detail}` : '插件导入失败，请检查包内容后重试')
-  }
-
-  const handleSelect = async (source: 'zip' | 'directory') => {
-    setImporting(true)
-    try {
-      const path =
-        source === 'zip'
-          ? await tauriApi.dialog.openFile()
-          : await tauriApi.dialog.openDirectory('plugins')
-      if (!path) return
-      if (source === 'zip' && !path.toLowerCase().endsWith('.zip')) {
-        message.warning('请选择 .zip 插件包')
-        return
-      }
-      if (await installPlugin(source, path)) onClose()
-      else showInstallError()
-    } catch (error) {
-      message.error(`导入失败：${errorText(error)}`)
-    } finally {
-      setImporting(false)
-    }
-  }
-
-  const handleSelectBatch = async () => {
-    setImporting(true)
-    try {
-      const paths = await tauriApi.dialog.openFiles()
-      const zips = paths.filter((path) => path.toLowerCase().endsWith('.zip'))
-      if (zips.length === 0) {
-        if (paths.length > 0) message.warning('请选择 .zip 插件包')
-        return
-      }
-      enqueueInstalls(zips.map((path) => ({ source: 'zip' as const, path })))
-      onClose()
-    } catch (error) {
-      message.error(`批量导入失败：${errorText(error)}`)
-    } finally {
-      setImporting(false)
-    }
-  }
-
+  const available =
+    collection?.rows.filter((row) => !row.error && !row.skip).map((row) => row.id) ?? []
   return (
     <Modal
-      title="导入插件"
+      title={collection ? '选择插件' : '导入插件'}
       open={open}
-      onCancel={() => {
-        setCollection(undefined)
-        onClose()
-      }}
+      onCancel={close}
+      closable={!importing}
+      maskClosable={!importing}
+      keyboard={!importing}
       footer={null}
       width={420}
       centered
     >
-      <div style={{ padding: '12px 0', display: 'flex', flexDirection: 'column', gap: 12 }}>
-        <Button
-          block
-          size="large"
-          icon={<UploadOutlined />}
-          loading={importing}
-          style={{ height: 48, borderRadius: 8 }}
-          onClick={() => void handleSelect('zip')}
-        >
-          选择 .zip 插件包
-        </Button>
-        <Button
-          block
-          size="large"
-          icon={<FolderOpenOutlined />}
-          loading={importing}
-          style={{ height: 48, borderRadius: 8 }}
-          onClick={() => void handleSelect('directory')}
-        >
-          选择插件目录
-        </Button>
-        <Button
-          block
-          size="large"
-          icon={<AppstoreAddOutlined />}
-          loading={importing}
-          style={{ height: 48, borderRadius: 8 }}
-          onClick={() => void handleSelectBatch()}
-        >
-          批量导入（多选 .zip）
-        </Button>
-
-        <Button loading={importing} onClick={() => void importCollection(false)}>
-          选择官方插件合集 ZIP
-        </Button>
+      <div style={{ padding: '8px 0', display: 'flex', flexDirection: 'column', gap: 8 }}>
+        {!collection && (
+          <>
+            <Button
+              block
+              icon={<UploadOutlined />}
+              loading={importing}
+              onClick={() => void select('zip')}
+            >
+              选择插件包或官方合集
+            </Button>
+            <Button
+              block
+              icon={<FolderOpenOutlined />}
+              disabled={importing}
+              onClick={() => void select('directory')}
+            >
+              选择插件目录
+            </Button>
+            <Text type="secondary">可多选独立 ZIP，官方合集请单独选择。</Text>
+          </>
+        )}
         {collection && (
           <Space direction="vertical">
+            {!!available.length && (
+              <Checkbox
+                checked={selected.length === available.length}
+                indeterminate={!!selected.length && selected.length < available.length}
+                onChange={(e) => setSelected(e.target.checked ? available : [])}
+                disabled={importing}
+              >
+                全选可安装项
+              </Checkbox>
+            )}
             {collection.rows.map((row) => (
               <Checkbox
                 key={row.id}
@@ -189,17 +165,12 @@ export default function PluginImport({ open, onClose }: PluginImportProps) {
               type="primary"
               disabled={!selected.length}
               loading={importing}
-              onClick={() => void importCollection(true)}
+              onClick={() => void importCollection()}
             >
               逐项确认安装 ({selected.length})
             </Button>
           </Space>
         )}
-        <Space direction="vertical" size={2} style={{ marginTop: 4 }}>
-          <Text type="secondary" style={{ fontSize: 12 }}>
-            提示：也可以把 .zip 压缩包直接拖入工具箱窗口任意位置完成导入。
-          </Text>
-        </Space>
       </div>
     </Modal>
   )

@@ -1,12 +1,12 @@
 # Next 3.0 测试指南
 
-本页区分开发检查、固定宿主验收和原生人工操作。当前补完结果见 [补完记录](2.2.0-completion-audit.md)，历史 beta.6 结果见 [P7/P8](2.2.0-p7-p8.md)，原安全告警与用户授权的替代实现见 [事件记录](2.2.0-security-incident-20261107.md)。不能据验证规格推断未执行的项目已通过。
+本页区分开发检查、固定宿主验收和原生人工操作。当前补完结果见 [补完记录](2.2.0-plan-and-progress.md#v2-2-0-completion-audit)，历史 beta.6 结果见 [P7/P8](2.2.0-plan-and-progress.md#v2-2-0-p7-p8)，原安全告警与用户授权的替代实现见 [事件记录](2.2.0-test-notes.md#v2-2-0-security-incident-20261107)。不能据验证规格推断未执行的项目已通过。
 
 ## 开发检查
 
 按 development.md 设工作区 TEMP/TMP/TMPDIR、npm cache 和 CARGO_TARGET_DIR。运行 npm run check、npm run build；宿主与 runner 执行 fmt --check、Clippy --all-targets -D warnings、锁定依赖 test。独立 crates 按现有 CI 清单执行，native runtime 使用 test-backend feature。不运行系统安装器测试。
 
-2026-11-13 用户批准的唯一安装器测试例外限 GitHub 托管的一次性 Windows 虚拟机，手动工作流默认关闭，不在本机执行；方案及真实状态见 [签名切换验收](2.2.0-updater-transition.md)。
+2026-11-13 用户批准的唯一安装器测试例外限 GitHub 托管的一次性 Windows 虚拟机，手动工作流默认关闭，不在本机执行；方案及真实状态见 [签名切换验收](2.2.0-test-notes.md#v2-2-0-updater-transition)。
 
 先构建 runner 并暂存到与 MSVC/GNU 目标匹配的 binaries 文件，再运行宿主集成。不要让旧 sidecar 覆盖新 runner。源码门禁、进程集成、打包和原生人工验收分别记录。
 
@@ -14,7 +14,7 @@
 
 程序目录、两个 EXE 摘要、profile、源码提交与版本写入固定清单。插件在外部独立构建，只经公开安装、资源、renderer/backend/service/任务 API 交互。需要测试观察者直接读取测试库时注明只读诊断用途，不能把这种入口放入插件 SDK。
 
-P5/P6 已验证四类诊断插件、两个真实业务负载、生命周期与数据保留。复跑工具保存在独立插件仓库，见 [范围与证据](2.2.0-p5-p6.md)。真实 WebView/iframe 挂载不等于已人工确认窗口布局；业务域模块加真实存储也不能冒称编辑器界面已操作。
+P5/P6 已验证四类诊断插件、两个真实业务负载、生命周期与数据保留。复跑工具保存在独立插件仓库，见 [范围与证据](2.2.0-test-notes.md#v2-2-0-p5-p6)。真实 WebView/iframe 挂载不等于已人工确认窗口布局；业务域模块加真实存储也不能冒称编辑器界面已操作。
 
 ## P7 执行清单
 
@@ -39,4 +39,4 @@ P5/P6 已验证四类诊断插件、两个真实业务负载、生命周期与�
 
 对完成扫描的固定候选，由用户确认：启动时不再闪现“外观”菜单栏；设置页与 Ctrl+Alt+Shift+R 恢复主题；浅/深主题、缩放、键盘焦点；插件导航与命令位置；长任务取消提示；日志导出；正常窗口关闭和重开。逐项填写通过、问题或未测，记录实际版本和样本，不默认同意或替用户补写通过。
 
-2026-11-08 用户以隔离 beta.6 启动入口确认菜单栏移除、主题恢复和重开。后续正式候选的 Next3-0验收.docx 覆盖主题、缩放焦点导航、编辑保存/重开和日志导出；r4 六项补修复验收到“全部通过”。具体版本、问题历史及复验范围见 [补完记录](2.2.0-completion-audit.md)，不将自动 iframe/IPC 结果当作人工操作。历史 beta.6 归档保留在 [P7/P8](2.2.0-p7-p8.md)。
+2026-11-08 用户以隔离 beta.6 启动入口确认菜单栏移除、主题恢复和重开。后续正式候选的 Next3-0验收.docx 覆盖主题、缩放焦点导航、编辑保存/重开和日志导出；r4 六项补修复验收到“全部通过”。具体版本、问题历史及复验范围见 [补完记录](2.2.0-plan-and-progress.md#v2-2-0-completion-audit)，不将自动 iframe/IPC 结果当作人工操作。历史 beta.6 归档保留在 [P7/P8](2.2.0-plan-and-progress.md#v2-2-0-p7-p8)。

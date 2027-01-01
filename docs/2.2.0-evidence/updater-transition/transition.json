@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "from": "2.1.1",
+  "to": "2.2.0",
+  "profile": "disposable runner account default Windows profile",
+  "checks": [
+    "official-2.1.1-installed-and-started",
+    "old-plugin-import-and-real-public-storage-write",
+    "tampered-update-rejected-by-minisign",
+    "valid-update-download-signature-and-NSIS-install",
+    "installed-executables-match-signed-NSIS-payload",
+    "NSIS-payload-matches-portable-except-exact-Tauri-bundle-marker",
+    "updated-2.2.0-startup",
+    "settings-records-config-KV-migration-marks-user-files-retained",
+    "old-API6-disabled-with-data-retained"
+  ],
+  "installerSha256": "38826d67bd2b883a7792759502aa4f5389caebb4324df322b627b92d70fa56e5",
+  "executableSha256": "047b3dca7e3713e2645b181f7b92ec4bc9ab69844c9d78a763a537e70fff5631",
+  "portableExecutableSha256": "8f6f8448b814070649cb1342efca4ef1df220c9608a33067e8fd1359c88300ea"
+}

@@ -37,6 +37,7 @@ export interface PluginMetaDto {
   version: string
   displayName: string
   navigationTitle?: string
+  packageError?: string
   description: string
   author: string
   icon: string
@@ -69,11 +70,6 @@ export interface PluginCommandContribution {
   placements: CommandPlacement[]
 }
 
-export interface PluginFileHandler {
-  pluginId: string
-  extensions: string[]
-}
-
 /** plugin_get_logs 返回的日志条目（Rust 侧 snake_case 字段） */
 export interface PluginLogEntryDto {
   id: number
@@ -90,6 +86,7 @@ function toPluginMeta(dto: PluginMetaDto): PluginMeta {
     version: dto.version,
     displayName: dto.displayName,
     navigationTitle: dto.navigationTitle,
+    packageError: dto.packageError,
     description: dto.description,
     author: dto.author,
     icon: dto.icon || undefined,
@@ -231,6 +228,14 @@ export interface ResourceReleasePreview {
   manifestSha256: number[]
   unsignedLocal: boolean
 }
+export interface ServiceStatus {
+  id: string
+  optional: boolean
+  provider?: string
+  enabled?: boolean
+  error?: string
+  version: { min: string; maxExclusive: string }
+}
 export interface PluginResourceGroup {
   id: string
   version: { min: string; maxExclusive: string }
@@ -296,7 +301,6 @@ export interface HostTaskEventPayload {
   executorKey?: string | null
   checkpointRef?: string | null
   parentTaskId?: string | null
-  projectId?: string | null
 }
 
 export type HostTaskMutation = Partial<HostTaskEventPayload> & Pick<HostTaskEventPayload, 'id'>
@@ -305,8 +309,8 @@ export type HostTaskMutation = Partial<HostTaskEventPayload> & Pick<HostTaskEven
 // API 封装
 // ---------------------------------------------------------------------------
 
-async function pickerDirectory(projects = false) {
-  return (await invoke<string | null>('picker_directory', { projects })) ?? undefined
+async function pickerDirectory() {
+  return (await invoke<string | null>('picker_directory')) ?? undefined
 }
 
 export const tauriApi = {
@@ -346,7 +350,8 @@ export const tauriApi = {
   plugin: {
     commandContributions: (pluginId?: string): Promise<PluginCommandContribution[]> =>
       invoke('plugin_command_contributions_list', { pluginId }),
-    fileHandlers: (): Promise<PluginFileHandler[]> => invoke('plugin_file_handlers_list'),
+    importKind: (path: string) =>
+      invoke<'zip' | 'directory' | 'collection' | null>('plugin_import_kind', { path }),
     tags: {
       list: (): Promise<UserPluginTag[]> => invoke<UserPluginTag[]>('plugin_tags_list'),
       create: (name: string): Promise<number> => invoke<number>('plugin_tags_create', { name }),
@@ -463,7 +468,11 @@ export const tauriApi = {
   },
 
   resources: {
-    list: (id: string) => invoke<PluginResourceGroup[]>('plugin_resources_list', { id }),
+    list: (id: string) =>
+      invoke<{ groups: PluginResourceGroup[]; services: ServiceStatus[] }>(
+        'plugin_resources_list',
+        { id, withServices: true }
+      ),
     preview: (id: string, source: InstallSource) =>
       invoke<ResourcePreview>('plugin_resource_preview', { id, source }),
     commit: (token: string, approval: PluginInstallApproval) =>
@@ -480,21 +489,6 @@ export const tauriApi = {
   },
 
   dialog: {
-    openSelection: async (options: {
-      directory: boolean
-      multiple?: boolean
-      extensions?: string[]
-    }): Promise<string[]> => {
-      const selected = await openDialog({
-        multiple: options.multiple ?? false,
-        directory: options.directory,
-        ...(options.extensions && options.extensions.length > 0
-          ? { filters: [{ name: '支持的文件', extensions: options.extensions }] }
-          : {})
-      })
-      if (!selected) return []
-      return Array.isArray(selected) ? selected : [selected]
-    },
     /** 选择 .zip 插件包（@tauri-apps/plugin-dialog，替代 Electron dialog:open-file） */
     openFile: async (): Promise<string | null> => {
       const selected = await openDialog({
@@ -519,11 +513,11 @@ export const tauriApi = {
     },
 
     /** 选择插件目录（@tauri-apps/plugin-dialog，替代 Electron dialog:open-directory） */
-    openDirectory: async (purpose?: 'plugins' | 'projects'): Promise<string | null> => {
+    openDirectory: async (purpose?: 'plugins'): Promise<string | null> => {
       const selected = await openDialog({
         multiple: false,
         directory: true,
-        defaultPath: purpose ? await pickerDirectory(purpose === 'projects') : undefined
+        defaultPath: purpose ? await pickerDirectory() : undefined
       })
       return typeof selected === 'string' ? selected : null
     }

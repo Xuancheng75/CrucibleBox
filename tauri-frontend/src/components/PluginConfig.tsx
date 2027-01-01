@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { App, Modal, Form, Input, InputNumber, Switch, Select, theme } from 'antd'
+import { App, Button, Modal, Form, Input, InputNumber, Switch, Select, theme } from 'antd'
 import type { PluginMeta, PluginConfig, ConfigField } from '../../../shared/types/plugin.types'
 import { usePluginStore } from '../store/plugin.store'
 import { tauriApi } from '../api/tauriApi'
@@ -40,6 +40,21 @@ export default function PluginConfig({ plugin, open, onClose }: PluginConfigProp
       const ok = enabled ? await enablePlugin(current.id) : await disablePlugin(current.id)
       if (ok) message.success(enabled ? '插件已启用' : '插件已停用')
       else message.error('操作失败')
+    } finally {
+      setToggleBusy(false)
+    }
+  }
+
+  const repair = async () => {
+    setToggleBusy(true)
+    try {
+      const path = await tauriApi.dialog.openFile()
+      if (!path) return
+      const store = usePluginStore.getState()
+      if (await store.installPlugin('zip', path, undefined, current)) onClose()
+      else message.error(usePluginStore.getState().error ?? '插件正在处理其他操作')
+    } catch (error) {
+      message.error(String(error))
     } finally {
       setToggleBusy(false)
     }
@@ -127,7 +142,7 @@ export default function PluginConfig({ plugin, open, onClose }: PluginConfigProp
       cancelText="取消"
       width={480}
     >
-      <div className="cbx-plugin-config-general" style={{ marginTop: 12, marginBottom: 18 }}>
+      <div className="cbx-plugin-config-general" style={{ marginTop: 16, marginBottom: 16 }}>
         <div
           style={{
             display: 'flex',
@@ -135,7 +150,7 @@ export default function PluginConfig({ plugin, open, onClose }: PluginConfigProp
             gap: 16,
             fontSize: 12,
             color: token.colorTextSecondary,
-            marginBottom: 14
+            marginBottom: 16
           }}
         >
           <span>版本 {current.version}</span>
@@ -147,13 +162,13 @@ export default function PluginConfig({ plugin, open, onClose }: PluginConfigProp
             justifyContent: 'space-between',
             alignItems: 'center',
             gap: 16,
-            padding: '12px 0',
+            padding: '8px 0',
             borderTop: `1px solid ${token.colorBorderSecondary}`
           }}
         >
           <div>
             <strong style={{ fontSize: 13 }}>启用插件</strong>
-            <div style={{ color: token.colorTextSecondary, fontSize: 11, marginTop: 4 }}>
+            <div style={{ color: token.colorTextSecondary, fontSize: 12, marginTop: 4 }}>
               停用后保留插件及其配置
             </div>
           </div>
@@ -169,12 +184,24 @@ export default function PluginConfig({ plugin, open, onClose }: PluginConfigProp
         <Form form={form} layout="vertical" style={{ marginTop: 16 }} initialValues={initialValues}>
           {schemaKeys.map((key) => renderField(key, schema[key]))}
         </Form>
-      ) : (
-        <div style={{ padding: '24px 0', textAlign: 'center', color: token.colorTextTertiary }}>
-          此插件未提供专属配置项
+      ) : null}
+      {current.packageError ? (
+        <div role="alert">
+          <strong>安装检查未通过</strong>
+          <p>
+            选择原先批准的 {current.name}-{current.version}.zip 修复，配置和用户数据保留。
+          </p>
+          <details>
+            <summary>查看原因</summary>
+            {current.packageError}
+          </details>
+          <Button loading={toggleBusy} onClick={() => void repair()}>
+            选择原包修复
+          </Button>
         </div>
+      ) : (
+        open && <PluginResources key={current.id + ':' + current.version} pluginId={current.id} />
       )}
-      {open && <PluginResources key={`${current.id}:${current.version}`} pluginId={current.id} />}
     </Modal>
   )
 }

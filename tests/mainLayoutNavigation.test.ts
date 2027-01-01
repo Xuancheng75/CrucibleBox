@@ -27,6 +27,7 @@ vi.mock('antd', () => ({
   Button: 'button',
   theme: { useToken: () => ({ token: {} }) }
 }))
+vi.mock('../tauri-frontend/src/layouts/WorkbenchActions', () => ({ default: () => null }))
 vi.mock('../tauri-frontend/src/components/IconRail', () => ({ default: () => null }))
 vi.mock('../tauri-frontend/src/components/CommandPalette', () => ({ default: () => null }))
 vi.mock('../tauri-frontend/src/store/app.store', () => ({

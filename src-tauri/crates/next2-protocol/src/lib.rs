@@ -118,8 +118,12 @@ fn validate_capability_schema(rule: &Value) -> Result<(), String> {
     Ok(())
 }
 
+pub(crate) fn retired_method(name: &str) -> bool {
+    name.starts_with("assistant.")
+}
+
 pub fn validate_manifest(raw: &str) -> Result<Manifest, String> {
-    let manifest: Manifest = schema::parse(raw, "Manifest", BUDGET_MANIFEST_BYTES)?;
+    let mut manifest: Manifest = schema::parse(raw, "Manifest", BUDGET_MANIFEST_BYTES)?;
     if manifest.id
         == contract()["capabilities"]["builtins"]["providerId"]
             .as_str()
@@ -138,9 +142,7 @@ pub fn validate_manifest(raw: &str) -> Result<Manifest, String> {
             .commands
             .iter()
             .any(|command| command.placements.is_some() || command.keywords.is_some());
-    let required = if manifest.exports.iter().flat_map(|entry| &entry.methods).any(|m| matches!(m, ServiceMethod::CapabilityMethod(method) if method.ai_description.is_some())) {
-        "2.3.0"
-    } else if manifest.runtime_capabilities.is_some()
+    let required = if manifest.runtime_capabilities.is_some()
         || manifest.runtime_requirements.is_some()
         || manifest.permissions.iter().any(|permission| {
             matches!(
@@ -267,14 +269,7 @@ pub fn validate_manifest(raw: &str) -> Result<Manifest, String> {
             return Err("INVALID_RENDERER_ENTRY".into());
         }
         entries.push(renderer.as_str());
-    } else if manifest.backend.is_none()
-        || manifest.contributes.navigation.is_some()
-        || manifest
-            .contributes
-            .file_handlers
-            .as_ref()
-            .is_some_and(|items| !items.is_empty())
-    {
+    } else if manifest.backend.is_none() || manifest.contributes.navigation.is_some() {
         return Err("RENDERER_REQUIRED".into());
     }
     entries.extend(
@@ -319,6 +314,16 @@ pub fn validate_manifest(raw: &str) -> Result<Manifest, String> {
     {
         return Err("UNDECLARED_ENTRY".into());
     }
+    manifest.exports.retain_mut(|export| {
+        export
+            .methods
+            .retain(|method| !retired_method(method.name()));
+        !export.methods.is_empty()
+            || export
+                .events
+                .as_ref()
+                .is_some_and(|events| !events.is_empty())
+    });
     Ok(manifest)
 }
 pub fn validate_resource_manifest(raw: &str) -> Result<ResourceManifest, String> {
