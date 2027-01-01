@@ -1,6 +1,6 @@
 [package]
 name = "cruciblebox"
-version = "2.3.1"
+version = "2.3.3"
 edition = "2021"
 description = "CrucibleBox - extensible Windows toolbox (Tauri 2)"
 authors = ["CrucibleBox"]
@@ -16,7 +16,7 @@ tauri-build = { version = "2", features = [] }
 [dependencies]
 minisign-verify = "=0.2.5"
 tempfile = "=3.27.0"
-tauri = { version = "2", features = ["protocol-asset"] }
+tauri = { version = "2", features = ["protocol-asset", "tray-icon"] }
 tauri-plugin-updater = "2"
 tauri-plugin-dialog = "2"
 tauri-plugin-global-shortcut = "2"

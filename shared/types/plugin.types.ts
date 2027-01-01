@@ -15,6 +15,7 @@ export interface PluginMeta {
   version: string
   displayName: string
   navigationTitle?: string
+  packageError?: string
   description: string
   author: string
   icon?: string

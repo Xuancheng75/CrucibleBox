@@ -5,8 +5,8 @@ import { useAppStore } from './store/app.store'
 import { usePluginStore } from './store/plugin.store'
 import { ThemeProvider } from './components/ThemeProvider'
 import { PageErrorBoundary } from './components/PageErrorBoundary'
-import PluginDropOverlay from './components/PluginDropOverlay'
 import PluginInstallPreviewModal from './components/PluginInstallPreviewModal'
+import PluginImport from './components/PluginImport'
 import { useGlobalPluginDrop } from './hooks/useGlobalPluginDrop'
 import { PluginLifecycleStatus } from '../../shared/types/plugin.types'
 import { APP_PAGE_LOADERS, type AppPage } from './app-pages'
@@ -14,8 +14,6 @@ import { tauriApi } from './api/tauriApi'
 import { useTaskStore } from './store/task.store'
 
 const PAGE_COMPONENTS: Record<AppPage, React.LazyExoticComponent<React.ComponentType>> = {
-  assistant: lazy(APP_PAGE_LOADERS.assistant),
-  projects: lazy(APP_PAGE_LOADERS.projects),
   home: lazy(APP_PAGE_LOADERS.home),
   marketplace: lazy(APP_PAGE_LOADERS.marketplace),
   tasks: lazy(APP_PAGE_LOADERS.tasks),
@@ -28,8 +26,6 @@ const StartupUpdatePrompt = lazy(() => import('./components/StartupUpdatePrompt'
 const PluginWorkspace = lazy(() => import('./components/PluginView'))
 
 const PAGE_NAMES: Record<AppPage, string> = {
-  assistant: '本地 AI',
-  projects: '项目',
   home: '主页',
   marketplace: '插件市场',
   tasks: '任务中心',
@@ -67,8 +63,7 @@ export default function App() {
   const plugins = usePluginStore((s) => s.plugins)
   const setActivityTab = useAppStore((s) => s.setActivityTab)
   const setPluginImportOpen = useAppStore((s) => s.setPluginImportOpen)
-  // 全窗口拖拽导入（插件包/目录及插件声明的文件类型）+ 全局安装确认弹窗
-  const { dragActive, dragTarget } = useGlobalPluginDrop()
+  const { collection, closeCollection } = useGlobalPluginDrop()
 
   useEffect(() => {
     void tauriApi.app
@@ -182,7 +177,7 @@ export default function App() {
       <Suspense fallback={null}>
         <StartupUpdatePrompt />
       </Suspense>
-      <PluginDropOverlay active={dragActive} target={dragTarget} />
+      {collection && <PluginImport open initial={collection} onClose={closeCollection} />}
       <PluginInstallPreviewModal />
     </ThemeProvider>
   )

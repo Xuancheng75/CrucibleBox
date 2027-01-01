@@ -34,11 +34,7 @@ export type Command = {
   placements?: CommandPlacement[]
   keywords?: string[]
 }
-export type Contributions = {
-  navigation?: Navigation
-  commands: Command[]
-  fileHandlers?: FileHandler[]
-}
+export type Contributions = { navigation?: Navigation; commands: Command[] }
 export type LegacyServiceMethod = string
 export type CapabilitySchema =
   | { type: 'null' | 'boolean' }
@@ -55,7 +51,6 @@ export type CapabilityMethod = {
   name: LegacyServiceMethod
   params: CapabilitySchema
   result: CapabilitySchema
-  aiDescription?: string
   contexts?: ('renderer' | 'backend')[]
 }
 export type ServiceMethod = LegacyServiceMethod | CapabilityMethod
@@ -146,7 +141,6 @@ export type TaskStartParams = {
   timeoutMs?: number
   queue?: boolean
   parentTaskId?: string
-  projectId?: string
 }
 export type TaskProgressParams = {
   taskId: string
@@ -410,7 +404,6 @@ export type NetworkFetchParams = {
   body?: string
 }
 export type NetworkFetchResult = { status: number; body: string; headers: Record<string, Json> }
-export type FileHandler = { extensions: string[] }
 export type ThemeLayout = {
   navigation?: 'rail' | 'top' | 'menu'
   density?: 'comfortable' | 'compact'

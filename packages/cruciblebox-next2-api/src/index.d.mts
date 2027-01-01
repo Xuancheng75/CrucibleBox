@@ -38,10 +38,6 @@ export interface RendererContext {
   appearance: RendererAppearance
   exchange(request: Request, signal?: AbortSignal): Promise<Response>
   onAppearanceChanged(listener: (appearance: RendererAppearance) => void): () => void
-  onFilesReceived?(
-    listener: (files: Generated.FileReference[], context?: { projectId: string }) => void
-  ): () => void
-  onFilesDropped(listener: (refs: string[]) => void): () => void
   onVisibilityChanged?(listener: (visible: boolean) => void): () => void
   enableThemeStyle?(version: 2): boolean
 }

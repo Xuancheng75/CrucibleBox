@@ -1,8 +1,10 @@
+import { compareVersions } from '../features/marketplace/selectors/compareVersions'
 import { useEffect, useRef, useState } from 'react'
 import { Alert, Button, Checkbox, Modal, Popconfirm, Space, Spin, Typography } from 'antd'
 import {
   tauriApi,
   type PluginResourceGroup,
+  type ServiceStatus,
   type ResourcePreview,
   type ResourceReleasePreview
 } from '../api/tauriApi'
@@ -20,6 +22,7 @@ const bytes = (manifest: ResourcePreview['manifest']) =>
   manifest.files.reduce((sum, file) => sum + file.bytes, 0)
 
 export default function PluginResources({ pluginId }: { pluginId: string }) {
+  const [services, setServices] = useState<ServiceStatus[]>([])
   const [groups, setGroups] = useState<PluginResourceGroup[]>([])
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
@@ -34,7 +37,10 @@ export default function PluginResources({ pluginId }: { pluginId: string }) {
     void tauriApi.resources
       .list(pluginId)
       .then((items) => {
-        if (active.current) setGroups(items)
+        if (active.current) {
+          setServices(items.services)
+          setGroups(items.groups)
+        }
       })
       .catch((reason) => {
         if (active.current) setError(String(reason))
@@ -49,7 +55,10 @@ export default function PluginResources({ pluginId }: { pluginId: string }) {
   }, [pluginId])
   const refresh = async () => {
     const items = await tauriApi.resources.list(pluginId)
-    if (active.current) setGroups(items)
+    if (active.current) {
+      setServices(items.services)
+      setGroups(items.groups)
+    }
   }
   const run = async (action: () => Promise<void>) => {
     setError(null)
@@ -119,30 +128,64 @@ export default function PluginResources({ pluginId }: { pluginId: string }) {
       await refresh()
     })
   if (loading) return <Spin size="small" />
-  if (!groups.length && !error) return null
+  const compatible = (group: PluginResourceGroup) =>
+    group.installed.some(
+      (item) =>
+        compareVersions(item.version, group.version.min) >= 0 &&
+        compareVersions(item.version, group.version.maxExclusive) < 0
+    )
+  const missing =
+    groups.filter((g) => !g.optional && !compatible(g)).length +
+    services.filter((s) => !s.optional && !s.enabled).length
+  if (!groups.length && !services.length && !error)
+    return <Typography.Text type="secondary">未声明额外服务或运行资源</Typography.Text>
   const ready =
     !!review &&
     (!review.unsignedLocal || consent.local) &&
     (!review.manifest.containsNativeCode || consent.native)
   return (
-    <section aria-label="插件资源" style={{ marginTop: 20 }}>
-      <Typography.Title level={5}>模型与运行资源</Typography.Title>
-      <Typography.Paragraph type="secondary">
-        按需下载或导入，安装后可离线使用。运行时加载最高兼容版本；卸载资源会先停止此插件的任务。
-      </Typography.Paragraph>
+    <details className="cbx-dependency-check" open={missing > 0 || !!error}>
+      <summary>
+        {error
+          ? '依赖检查失败'
+          : missing
+            ? '缺少 ' + missing + ' 项必需依赖'
+            : '服务与资源 · 无缺失的必需项'}
+      </summary>
+      {services.map((s) => (
+        <div key={s.id} className="cbx-dependency">
+          <strong>{s.id}</strong> · {s.optional ? '可选' : '必需'}
+          <div>
+            {s.provider
+              ? s.provider + (s.enabled ? ' · 已启用' : ' · 请先启用此插件')
+              : '请安装或启用兼容服务'}{' '}
+            · ≥ {s.version.min}，&lt; {s.version.maxExclusive}
+          </div>
+          {s.error && <Typography.Text type="secondary">{s.error}</Typography.Text>}
+        </div>
+      ))}
+      {!!groups.length && (
+        <Typography.Paragraph type="secondary">
+          选择下方资源下载或导入本地包。卸载资源会先停止插件任务。
+        </Typography.Paragraph>
+      )}
       {error && (
         <Alert role="alert" type="error" showIcon message={error} style={{ marginBottom: 12 }} />
       )}
       {notice && (
         <Alert role="status" type="info" showIcon message={notice} style={{ marginBottom: 12 }} />
       )}
-      <Space wrap style={{ marginBottom: 12 }}>
-        <Button disabled={busy} onClick={() => void importResource('zip')}>
-          导入资源 ZIP
-        </Button>
-        <Button disabled={busy} onClick={() => void importResource('directory')}>
-          导入资源目录
-        </Button>
+      <Space wrap style={{ marginBottom: 16 }}>
+        {!!groups.length && (
+          <>
+            <Button disabled={busy} onClick={() => void importResource('zip')}>
+              导入资源 ZIP
+            </Button>
+            <Button disabled={busy} onClick={() => void importResource('directory')}>
+              导入资源目录
+            </Button>
+          </>
+        )}
         <Button disabled={busy} onClick={() => void run(refresh)}>
           刷新
         </Button>
@@ -154,7 +197,12 @@ export default function PluginResources({ pluginId }: { pluginId: string }) {
             {group.optional ? '可选资源' : '必需资源'} · ≥ {group.version.min}，&lt;{' '}
             {group.version.maxExclusive}
           </Typography.Paragraph>
-          {group.installed.length === 0 && <Typography.Paragraph>尚未安装</Typography.Paragraph>}
+          {!compatible(group) && (
+            <Typography.Paragraph type={group.optional ? 'secondary' : 'warning'}>
+              {group.installed.length ? '已安装版本不兼容' : '尚未安装'} ·{' '}
+              {group.available.length ? '可下载或导入' : '请导入兼容的资源包'}
+            </Typography.Paragraph>
+          )}
           {group.installed.map((manifest) => (
             <div
               key={manifest.version}
@@ -262,6 +310,6 @@ export default function PluginResources({ pluginId }: { pluginId: string }) {
           </Space>
         )}
       </Modal>
-    </section>
+    </details>
   )
 }

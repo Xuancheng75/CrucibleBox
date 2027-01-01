@@ -187,6 +187,27 @@ pub fn parse<T: serde::de::DeserializeOwned>(
             crate::BUDGET_MANIFEST_NODES
         },
     )?;
+    if name == "Manifest" {
+        // Preserve signed manifest bytes. Strip retired metadata from the parsed copy.
+        if let Some(contributes) = value.get_mut("contributes").and_then(Value::as_object_mut) {
+            contributes.remove("fileHandlers");
+        }
+        if let Some(exports) = value.get_mut("exports").and_then(Value::as_array_mut) {
+            for export in exports {
+                if let Some(methods) = export.get_mut("methods").and_then(Value::as_array_mut) {
+                    for method in methods.iter_mut().filter_map(Value::as_object_mut) {
+                        if method
+                            .get("name")
+                            .and_then(Value::as_str)
+                            .is_some_and(crate::retired_method)
+                        {
+                            method.remove("aiDescription");
+                        }
+                    }
+                }
+            }
+        }
+    }
     let rule = &crate::contract()["$defs"][name];
     if !matches(rule, &value) {
         return Err(format!("INVALID_{}", name.to_uppercase()));

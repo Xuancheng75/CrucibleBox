@@ -100,3 +100,10 @@ export function restoreDefaultTheme() {
     return useThemeStore.getState().setTheme(DEFAULT_THEME)
   })
 }
+
+export function switchPreset(id: 'light' | 'dark') {
+  return enqueue(async () => {
+    if (holder) throw Error('请先结束主题预览')
+    return useThemeStore.getState().setTheme(PRESET_THEMES.find((item) => item.id === id)!)
+  })
+}

@@ -24,7 +24,13 @@ export function antdThemeConfig(toolboxTheme: ToolboxTheme): ThemeConfig {
       fontFamily: tokens.fontFamily
     },
     components: {
-      Button: { primaryShadow: 'none', defaultShadow: 'none' },
+      Button: {
+        borderRadius: 24,
+        borderRadiusSM: 16,
+        borderRadiusLG: 28,
+        primaryShadow: 'none',
+        defaultShadow: 'none'
+      },
       Modal: {
         // Modal 面板（header/content）与 .ob-modal-surface 内容面统一用
         // colorBgContainer：默认 headerBg/contentBg 是 colorBgElevated，与主题 CSS

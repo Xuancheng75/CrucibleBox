@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "files": [
+    {
+      "name": "cruciblebox.exe",
+      "installerPayloadSha256": "047b3dca7e3713e2645b181f7b92ec4bc9ab69844c9d78a763a537e70fff5631",
+      "portableSha256": "8f6f8448b814070649cb1342efca4ef1df220c9608a33067e8fd1359c88300ea",
+      "expectedInstallerSha256": "047b3dca7e3713e2645b181f7b92ec4bc9ab69844c9d78a763a537e70fff5631",
+      "transformation": "Tauri bundle marker UNK -> NSS (3 bytes)",
+      "equal": true
+    },
+    {
+      "name": "cruciblebox-plugin-host.exe",
+      "installerPayloadSha256": "f87506006db458b8f85e3d781ca7dbbf5c3e69281b3642c8e5f7837df7a3b788",
+      "portableSha256": "f87506006db458b8f85e3d781ca7dbbf5c3e69281b3642c8e5f7837df7a3b788",
+      "expectedInstallerSha256": "f87506006db458b8f85e3d781ca7dbbf5c3e69281b3642c8e5f7837df7a3b788",
+      "transformation": "none",
+      "equal": true
+    }
+  ]
+}

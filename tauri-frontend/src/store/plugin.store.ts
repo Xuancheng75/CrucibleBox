@@ -63,7 +63,8 @@ export interface PluginState {
   installPlugin: (
     source: 'zip' | 'directory',
     path: string,
-    task?: { id: string; title?: string; marketplaceSourceId?: number }
+    task?: { id: string; title?: string; marketplaceSourceId?: number },
+    repair?: Pick<PluginMeta, 'name' | 'version'>
   ) => Promise<boolean>
   commitInstall: (approval?: PluginInstallApproval) => Promise<boolean>
   discardInstall: () => Promise<void>
@@ -236,7 +237,7 @@ export const usePluginStore = create<PluginStore>((set, get) => ({
     }
   },
 
-  installPlugin: async (source, path, task) => {
+  installPlugin: async (source, path, task, repair) => {
     if (
       get().installPreview ||
       activeInstallTaskId ||
@@ -281,6 +282,15 @@ export const usePluginStore = create<PluginStore>((set, get) => ({
         return false
       }
       if (!result.success || !result.installToken) throw new Error(result.error ?? '安装预览失败')
+      if (
+        repair &&
+        (result.data?.name !== repair.name ||
+          result.data.version !== repair.version ||
+          result.data.previousVersion !== repair.version)
+      ) {
+        await tauriApi.plugin.installDiscard(result.installToken)
+        throw new Error('请选择原安装包 ' + repair.name + '-' + repair.version + '.zip')
+      }
       set({
         installPreview: result,
         activeInstallPath: path,

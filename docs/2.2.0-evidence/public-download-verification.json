@@ -1,0 +1,188 @@
+{
+  "stable": [
+    {
+      "name": "latest.json",
+      "sha256": "a0a06e61fd72d688d74e92daed9a645fc900a815f44054dea044db8572766757",
+      "passed": true,
+      "url": "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-stable/latest.json"
+    },
+    {
+      "name": "plugins.json",
+      "sha256": "e4b7fba5e91ff0d67d845bd19a43d669b04ba9ceea8827d2b27b0948b5fe7300",
+      "passed": true,
+      "url": "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-stable/plugins.json"
+    }
+  ],
+  "assets": [
+    {
+      "name": "7z2603-src.7z",
+      "bytes": 1539219,
+      "sha256": "41e2a7c0e9f838351c625e01f0f581a2188bb3dda10c8e0b4a852da26546ffe2",
+      "url": "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-v2.2.0/7z2603-src.7z",
+      "passed": true,
+      "authenticated": false
+    },
+    {
+      "name": "archive-extractor-0.6.1.zip",
+      "bytes": 455074,
+      "sha256": "95d4742ff787fa97793852bdca569f1d3e5cd35381d3e64de29da5e057a19df2",
+      "url": "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-v2.2.0/archive-extractor-0.6.1.zip",
+      "passed": true,
+      "authenticated": false
+    },
+    {
+      "name": "BUILDINFO.json",
+      "bytes": 3943,
+      "sha256": "ea095860eaee5769f4b7d0195a56a9545417db7ae291f1300af99db03584fccb",
+      "url": "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-v2.2.0/BUILDINFO.json",
+      "passed": true,
+      "authenticated": false
+    },
+    {
+      "name": "CrucibleBox_2.2.0_SDK_win-x64.zip",
+      "bytes": 4656024,
+      "sha256": "0323a7a4bf5c727453de001d4b222b3148f5f6846475e0fce1206a58ae6e502e",
+      "url": "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-v2.2.0/CrucibleBox_2.2.0_SDK_win-x64.zip",
+      "passed": true,
+      "authenticated": false
+    },
+    {
+      "name": "CrucibleBox_2.2.0_win-x64-portable.zip",
+      "bytes": 9958313,
+      "sha256": "19d99a09c73c3e9dd328b0d25ba2042b86f6aeb854545a157f00e54b2630d57c",
+      "url": "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-v2.2.0/CrucibleBox_2.2.0_win-x64-portable.zip",
+      "passed": true,
+      "authenticated": false
+    },
+    {
+      "name": "CrucibleBox_2.2.0_x64-setup.exe",
+      "bytes": 7228397,
+      "sha256": "38826d67bd2b883a7792759502aa4f5389caebb4324df322b627b92d70fa56e5",
+      "url": "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-v2.2.0/CrucibleBox_2.2.0_x64-setup.exe",
+      "passed": true,
+      "authenticated": false
+    },
+    {
+      "name": "CrucibleBox_2.2.0_x64-setup.exe.sig",
+      "bytes": 440,
+      "sha256": "1609a3af0ab1e694dd2af48dbbef9fae0c9cdc655037b70dec4be160f84ac913",
+      "url": "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-v2.2.0/CrucibleBox_2.2.0_x64-setup.exe.sig",
+      "passed": true,
+      "authenticated": false
+    },
+    {
+      "name": "cruciblebox-frontend-npm.cdx.json",
+      "bytes": 189982,
+      "sha256": "5d96fdc6d13701d2423313938b28226e107cb6ab40b82b6216be436eeb83711c",
+      "url": "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-v2.2.0/cruciblebox-frontend-npm.cdx.json",
+      "passed": true,
+      "authenticated": false
+    },
+    {
+      "name": "cruciblebox-npm.cdx.json",
+      "bytes": 383268,
+      "sha256": "b3411f412b8bcadf48f229d6732a5f29fba5ee8cf5f5ca04a6e9a7124e184a60",
+      "url": "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-v2.2.0/cruciblebox-npm.cdx.json",
+      "passed": true,
+      "authenticated": false
+    },
+    {
+      "name": "cruciblebox-plugin-host.cdx.json",
+      "bytes": 56554,
+      "sha256": "0384fa7183c2550b76c991769c392454fb14b3d5b6714009f716ae7b415e0bc6",
+      "url": "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-v2.2.0/cruciblebox-plugin-host.cdx.json",
+      "passed": true,
+      "authenticated": false
+    },
+    {
+      "name": "cruciblebox.cdx.json",
+      "bytes": 445008,
+      "sha256": "26bd3ab705802715c65295ce9774944056e164d68ab951bf33fea7aa9cba1951",
+      "url": "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-v2.2.0/cruciblebox.cdx.json",
+      "passed": true,
+      "authenticated": false
+    },
+    {
+      "name": "diary-0.9.2.zip",
+      "bytes": 1201252,
+      "sha256": "da4b071b4a58fbfdfc24780c27fcd13b049a186a2a7ec219c3b323b637700b79",
+      "url": "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-v2.2.0/diary-0.9.2.zip",
+      "passed": true,
+      "authenticated": false
+    },
+    {
+      "name": "HOST-LICENSE-SCOPE.md",
+      "bytes": 1895,
+      "sha256": "eb459062160d59074d4ae6d63c925c816458ecb76f0eea8957434d6740d37151",
+      "url": "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-v2.2.0/HOST-LICENSE-SCOPE.md",
+      "passed": true,
+      "authenticated": false
+    },
+    {
+      "name": "latest.json",
+      "bytes": 741,
+      "sha256": "a0a06e61fd72d688d74e92daed9a645fc900a815f44054dea044db8572766757",
+      "url": "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-v2.2.0/latest.json",
+      "passed": true,
+      "authenticated": false
+    },
+    {
+      "name": "LICENSE-AGPL-3.0.txt",
+      "bytes": 33946,
+      "sha256": "28f41f8211f3548c36842b6914ea8bc99871b9fc4b0d96aaa3d39ff727ef3e15",
+      "url": "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-v2.2.0/LICENSE-AGPL-3.0.txt",
+      "passed": true,
+      "authenticated": false
+    },
+    {
+      "name": "LICENSE-SDK-MIT.txt",
+      "bytes": 1068,
+      "sha256": "33e566434386c5930b5fafb2aa1858a998f0f00ba98c59ece2142ea8961db3c6",
+      "url": "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-v2.2.0/LICENSE-SDK-MIT.txt",
+      "passed": true,
+      "authenticated": false
+    },
+    {
+      "name": "PLUGIN-LIST.md",
+      "bytes": 817,
+      "sha256": "f4c1d43a76c517dfce0b366027c48019e517d616bc5ebd6dcc1bc348017cb525",
+      "url": "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-v2.2.0/PLUGIN-LIST.md",
+      "passed": true,
+      "authenticated": false
+    },
+    {
+      "name": "plugins.json",
+      "bytes": 1598,
+      "sha256": "e4b7fba5e91ff0d67d845bd19a43d669b04ba9ceea8827d2b27b0948b5fe7300",
+      "url": "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-v2.2.0/plugins.json",
+      "passed": true,
+      "authenticated": false
+    },
+    {
+      "name": "RELEASE-NOTES.md",
+      "bytes": 3314,
+      "sha256": "2912e6e02c8635216136bbb14d0b095da6a553865d935e798b8b60cd58835e7e",
+      "url": "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-v2.2.0/RELEASE-NOTES.md",
+      "passed": true,
+      "authenticated": false
+    },
+    {
+      "name": "sevenzip-runtime-26.3.0.zip",
+      "bytes": 853485,
+      "sha256": "6f609e38001abc67715000a9fb33b84af14956746b11d2a8e063bc3a63f3ec71",
+      "url": "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-v2.2.0/sevenzip-runtime-26.3.0.zip",
+      "passed": true,
+      "authenticated": false
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 1795,
+      "sha256": "bfa401adc3c3b0dbc16eddf3ed5e2923b668fb707675ec46faa5537b989279f8",
+      "url": "https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-v2.2.0/SHA256SUMS.txt",
+      "passed": true,
+      "authenticated": false
+    }
+  ],
+  "passed": true,
+  "verifiedAt": "2026-11-17T05:36:32.8682681Z"
+}

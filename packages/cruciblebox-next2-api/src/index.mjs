@@ -7,7 +7,8 @@ import {
   validRange,
   validateInventory,
   validateBudget,
-  normalize
+  normalize,
+  retiredMethod
 } from './schema.mjs'
 export { contract } from './generated.mjs'
 export { compatible } from './schema.mjs'
@@ -57,16 +58,13 @@ export function validateManifest(raw) {
     manifest.contributes.commands.some(
       (command) => command.placements !== undefined || command.keywords !== undefined
     )
-  const minimum = manifest.exports.some((entry) =>
-    entry.methods.some((method) => method.aiDescription !== undefined)
-  )
-    ? '2.3.0'
-    : manifest.runtimeCapabilities !== undefined ||
-        manifest.runtimeRequirements !== undefined ||
-        manifest.permissions.some((permission) =>
-          ['runtime:execute', 'native:publish', 'files:write'].includes(permission)
-        ) ||
-        manifest.dependencies.some((item) => item.id.startsWith('host-'))
+  const minimum =
+    manifest.runtimeCapabilities !== undefined ||
+    manifest.runtimeRequirements !== undefined ||
+    manifest.permissions.some((permission) =>
+      ['runtime:execute', 'native:publish', 'files:write'].includes(permission)
+    ) ||
+    manifest.dependencies.some((item) => item.id.startsWith('host-'))
       ? contract.versions.completionHostVersion
       : features
         ? contract.versions.featuresHostVersion
@@ -162,12 +160,7 @@ export function validateManifest(raw) {
   if (manifest.backend?.kind === 'js' && !manifest.backend.entry.endsWith('.js'))
     throw Error('INVALID_JS_ENTRY')
   if (manifest.renderer && !manifest.renderer.endsWith('.js')) throw Error('INVALID_RENDERER_ENTRY')
-  if (
-    !manifest.renderer &&
-    (!manifest.backend ||
-      manifest.contributes.navigation ||
-      manifest.contributes.fileHandlers?.length)
-  )
+  if (!manifest.renderer && (!manifest.backend || manifest.contributes.navigation))
     throw Error('RENDERER_REQUIRED')
   if (
     !manifest.backend &&
@@ -179,6 +172,12 @@ export function validateManifest(raw) {
     throw Error('BACKEND_REQUIRED')
   if (manifest.dependencies.some((item) => item.providerId === manifest.id))
     throw Error('SELF_DEPENDENCY')
+  manifest.exports = manifest.exports.filter((entry) => {
+    entry.methods = entry.methods.filter(
+      (method) => !retiredMethod(typeof method === 'string' ? method : method.name)
+    )
+    return entry.methods.length || entry.events?.length
+  })
   return manifest
 }
 export function validateResourceManifest(raw) {

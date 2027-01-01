@@ -110,6 +110,10 @@ export function normalize(rule, value) {
     }
   }
 }
+export function retiredMethod(name) {
+  return typeof name === 'string' && name.startsWith('assistant.')
+}
+
 export function parse(raw, name, maxBytes = contract.budget.bytes) {
   if (typeof raw !== 'string' || new TextEncoder().encode(raw).length > maxBytes)
     throw Error('BUDGET_EXCEEDED')
@@ -118,6 +122,18 @@ export function parse(raw, name, maxBytes = contract.budget.bytes) {
     value,
     maxBytes === contract.budget.bytes ? contract.budget.nodes : contract.budget.manifestNodes
   )
+  if (name === 'Manifest') {
+    // Preserve signed manifest bytes. Strip retired metadata from the parsed copy.
+    if (value?.contributes && typeof value.contributes === 'object')
+      delete value.contributes.fileHandlers
+    if (Array.isArray(value?.exports)) {
+      for (const entry of value.exports) {
+        if (!Array.isArray(entry?.methods)) continue
+        for (const method of entry.methods)
+          if (retiredMethod(method?.name)) delete method.aiDescription
+      }
+    }
+  }
   if (!matches(contract.$defs[name], value)) throw Error('INVALID_' + name.toUpperCase())
   return value
 }

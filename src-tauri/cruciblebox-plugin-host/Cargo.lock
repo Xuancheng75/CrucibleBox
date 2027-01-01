@@ -95,7 +95,7 @@ dependencies = [
 
 [[package]]
 name = "cruciblebox-plugin-host"
-version = "2.3.1"
+version = "2.3.3"
 dependencies = [
  "base64",
  "cruciblebox-next2-protocol",

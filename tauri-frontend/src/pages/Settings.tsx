@@ -1,5 +1,4 @@
-import { Switch } from 'antd'
-import { useAppStore } from '../store/app.store'
+import { Switch, Segmented } from 'antd'
 import { invoke } from '@tauri-apps/api/core'
 import Storage from './Storage'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -10,6 +9,7 @@ import {
   Card,
   theme as antdTheme,
   Button,
+  App,
   Select,
   Input,
   Space,
@@ -54,7 +54,29 @@ function loadChannel(): AppUpdateChannel {
 }
 
 export default function Settings() {
-  const aiEnabled = useAppStore((s) => s.aiEnabled)
+  const [section, setSection] = useState('常规')
+  const { message } = App.useApp()
+  const [closeToTray, setCloseToTray] = useState<boolean>()
+  const [savingCloseMode, setSavingCloseMode] = useState(false)
+
+  useEffect(() => {
+    void tauriApi.settings
+      .get('closeToTray')
+      .then((saved) => setCloseToTray(saved === 'true'))
+      .catch((error) => message.error(String(error)))
+  }, [message])
+
+  async function saveCloseMode(enabled: boolean) {
+    setSavingCloseMode(true)
+    try {
+      await tauriApi.settings.set('closeToTray', String(enabled))
+      setCloseToTray(enabled)
+    } catch (error) {
+      message.error('未能保存窗口关闭设置：' + String(error))
+    } finally {
+      setSavingCloseMode(false)
+    }
+  }
   const { token } = antdTheme.useToken()
   const [portable, setPortable] = useState<boolean>()
   useEffect(() => {
@@ -133,12 +155,14 @@ export default function Settings() {
     { key: 'version', label: '版本', children: <Tag>{version || '...'}</Tag> },
     { key: 'platform', label: '运行平台', children: <Tag>{platform || '...'}</Tag> },
     {
-      key: 'plugins',
-      label: '插件目录',
+      key: 'font',
+      label: '界面字体',
       children: (
-        <Text type="secondary" style={{ fontSize: 12 }}>
-          %APPDATA%/CrucibleBox/plugins/
-        </Text>
+        <span>
+          HarmonyOS Sans Fonts · 鸿蒙黑体
+          <br />
+          <Text type="secondary">Copyright 2021 Huawei Device Co., Ltd.</Text>
+        </span>
       )
     }
   ]
@@ -399,111 +423,135 @@ export default function Settings() {
         </div>
       </div>
 
-      <Card
-        className="ob-surface-card ob-settings-card"
-        data-card-variant="1"
-        title={<span className="ob-card-heading">应用信息</span>}
-        style={{
-          border: `1px solid ${token.colorBorder}`,
-          borderRadius: token.borderRadius,
-          boxShadow: 'none'
-        }}
-        styles={{ body: { padding: 24 } }}
-      >
-        <Descriptions
-          column={1}
-          bordered
-          size="small"
-          styles={descriptionStyles}
-          items={descriptionItems}
-        />
-      </Card>
-
-      <Card
-        className="ob-surface-card ob-settings-card"
-        data-card-variant="2"
-        title={<span className="ob-card-heading">下载网络</span>}
-        style={{
-          marginTop: 16,
-          border: `1px solid ${token.colorBorder}`,
-          borderRadius: token.borderRadius,
-          boxShadow: 'none'
-        }}
-        styles={{ body: { padding: 24 } }}
-      >
-        <Space direction="vertical" size="middle" style={{ width: '100%' }}>
-          <Text type="secondary">
-            此设置统一用于工具箱更新和插件市场。自动模式优先采用手动地址，否则跟随系统代理。
-          </Text>
-          <Space wrap align="start">
-            <Select<DownloadProxyMode>
-              aria-label="下载代理模式"
-              value={proxyMode}
-              style={{ width: 180 }}
-              options={[
-                { value: 'auto', label: '自动（推荐）' },
-                { value: 'system', label: '系统代理' },
-                { value: 'manual', label: '手动代理' },
-                { value: 'direct', label: '直连' }
-              ]}
-              onChange={(next) => {
-                setProxyMode(next)
-                void saveNetwork(next, proxyUrl).catch(() => {})
-              }}
-            />
-            <Input
-              aria-label="手动代理地址"
-              value={proxyUrl}
-              disabled={proxyMode !== 'manual' && proxyMode !== 'auto'}
-              placeholder="http://127.0.0.1:7890 或 socks5://127.0.0.1:7890"
-              style={{ width: 320 }}
-              onChange={(event) => setProxyUrl(event.target.value)}
-              onBlur={() => void saveNetwork(proxyMode, proxyUrl).catch(() => {})}
-            />
-            <Button loading={diagnosingNetwork} onClick={() => void diagnoseNetwork()}>
-              测试当前网络
-            </Button>
-          </Space>
-          {proxyError && (
-            <Alert type="error" showIcon message="代理配置未保存" description={proxyError} />
-          )}
-          {networkDiagnostic && (
-            <Alert
-              type={
-                networkDiagnostic.stages.every((stage) => stage.success) ? 'success' : 'warning'
-              }
-              showIcon
-              message={`实际路由：${networkDiagnostic.route}`}
-              description={
-                <>
-                  {networkDiagnostic.fallbackReason && (
-                    <div>{networkDiagnostic.fallbackReason}</div>
-                  )}
-                  {networkDiagnostic.stages.map((stage) => (
-                    <div key={stage.name}>
-                      {stage.success ? '✓' : '×'} {stage.name} · {stage.elapsedMs}ms ·{' '}
-                      {stage.message}
-                    </div>
-                  ))}
-                </>
-              }
-            />
-          )}
-        </Space>
-      </Card>
-
-      <Storage portable={portable} />
-      <Card title="本地 AI" style={{ marginTop: 16 }}>
-        <Space>
-          <Switch checked={aiEnabled} onChange={(v) => useAppStore.getState().setAI(v)} />{' '}
-          使用已有的本机模型服务，不下载模型。关闭入口不会取消已批准的任务。
-        </Space>
-      </Card>
-      {portable === false && (
+      <Segmented
+        value={section}
+        onChange={setSection}
+        aria-label="设置分类"
+        size="large"
+        style={{ marginBottom: 12 }}
+        options={['常规', '数据与存储', '下载网络', '故障记录']}
+      />
+      <div hidden={section !== '常规'}>
         <Card
           className="ob-surface-card ob-settings-card"
-          data-card-variant="3"
-          title={<span className="ob-card-heading">应用更新</span>}
+          title={<span className="ob-card-heading">关闭窗口</span>}
+          style={{ marginBottom: 16 }}
+        >
+          <Space>
+            <Switch
+              aria-label="关闭主窗口后留在系统托盘"
+              checked={closeToTray === true}
+              disabled={closeToTray === undefined}
+              loading={savingCloseMode}
+              onChange={(enabled) => void saveCloseMode(enabled)}
+            />
+            <Text>关闭主窗口后留在系统托盘</Text>
+          </Space>
+        </Card>
+        <Card
+          className="ob-surface-card ob-settings-card"
+          data-card-variant="1"
+          title={<span className="ob-card-heading">应用信息</span>}
+          style={{
+            border: `1px solid ${token.colorBorder}`,
+            borderRadius: token.borderRadius,
+            boxShadow: 'none'
+          }}
+          styles={{ body: { padding: 24 } }}
+        >
+          <Descriptions
+            column={1}
+            bordered
+            size="small"
+            styles={descriptionStyles}
+            items={descriptionItems}
+          />
+        </Card>
+        {portable === false && (
+          <Card
+            className="ob-surface-card ob-settings-card"
+            data-card-variant="3"
+            title={<span className="ob-card-heading">应用更新</span>}
+            style={{
+              marginTop: 16,
+              border: `1px solid ${token.colorBorder}`,
+              borderRadius: token.borderRadius,
+              boxShadow: 'none'
+            }}
+            styles={{ body: { padding: 24 } }}
+          >
+            <Space direction="vertical" size="middle" style={{ width: '100%' }}>
+              <Space wrap>
+                <Text>更新通道</Text>
+                <Select<AppUpdateChannel>
+                  aria-label="更新通道"
+                  className="ob-update-channel-select"
+                  value={channel}
+                  disabled={updateBusy}
+                  options={[
+                    { value: 'stable', label: '稳定版' },
+                    { value: 'beta', label: '测试版' }
+                  ]}
+                  onChange={(next) => {
+                    setChannel(next)
+                    void tauriApi.settings.set('updateChannel', next).catch(() => {})
+                    try {
+                      localStorage.setItem(UPDATE_CHANNEL_KEY, next)
+                    } catch {
+                      // localStorage 不可用时静默降级
+                    }
+                  }}
+                />
+                <Tag color={updateState.phase === 'error' ? 'error' : 'blue'}>{updateStatus}</Tag>
+              </Space>
+
+              {updateState.phase === 'available' && (
+                <Alert
+                  type="success"
+                  showIcon
+                  icon={<CheckCircleOutlined />}
+                  message={`发现新版本 v${updateState.availableVersion ?? ''}`}
+                  description={updateState.message ?? '可下载并安装到最新版本。'}
+                />
+              )}
+              {updateState.message && updateState.phase === 'error' && (
+                <Alert type="error" message={updateState.message} />
+              )}
+              {updateState.phase === 'downloading' && (
+                <Progress percent={Math.round(updateState.progressPercent ?? 0)} />
+              )}
+
+              <Space wrap>
+                <Button loading={checking} disabled={updateBusy} onClick={() => void handleCheck()}>
+                  检查更新
+                </Button>
+                {updateState.phase === 'available' && (
+                  <Button
+                    type="primary"
+                    loading={downloading}
+                    onClick={() => void handleDownload()}
+                  >
+                    下载更新
+                  </Button>
+                )}
+                {updateState.phase === 'downloaded' && (
+                  <Button type="primary" danger onClick={() => void handleInstall()}>
+                    重启并安装
+                  </Button>
+                )}
+              </Space>
+            </Space>
+          </Card>
+        )}
+      </div>
+      <div hidden={section !== '数据与存储'}>
+        <Storage portable={portable} />
+      </div>
+      <div hidden={section !== '下载网络'}>
+        <Card
+          className="ob-surface-card ob-settings-card"
+          data-card-variant="2"
+          title={<span className="ob-card-heading">下载网络</span>}
           style={{
             marginTop: 16,
             border: `1px solid ${token.colorBorder}`,
@@ -513,124 +561,128 @@ export default function Settings() {
           styles={{ body: { padding: 24 } }}
         >
           <Space direction="vertical" size="middle" style={{ width: '100%' }}>
-            <Space wrap>
-              <Text>更新通道</Text>
-              <Select<AppUpdateChannel>
-                aria-label="更新通道"
-                className="ob-update-channel-select"
-                value={channel}
-                disabled={updateBusy}
+            <Text type="secondary">
+              此设置统一用于工具箱更新和插件市场。自动模式优先采用手动地址，否则跟随系统代理。
+            </Text>
+            <Space wrap align="start">
+              <Select<DownloadProxyMode>
+                aria-label="下载代理模式"
+                value={proxyMode}
+                style={{ width: 180 }}
                 options={[
-                  { value: 'stable', label: '稳定版' },
-                  { value: 'beta', label: '测试版' }
+                  { value: 'auto', label: '自动（推荐）' },
+                  { value: 'system', label: '系统代理' },
+                  { value: 'manual', label: '手动代理' },
+                  { value: 'direct', label: '直连' }
                 ]}
                 onChange={(next) => {
-                  setChannel(next)
-                  void tauriApi.settings.set('updateChannel', next).catch(() => {})
-                  try {
-                    localStorage.setItem(UPDATE_CHANNEL_KEY, next)
-                  } catch {
-                    // localStorage 不可用时静默降级
-                  }
+                  setProxyMode(next)
+                  void saveNetwork(next, proxyUrl).catch(() => {})
                 }}
               />
-              <Tag color={updateState.phase === 'error' ? 'error' : 'blue'}>{updateStatus}</Tag>
+              <Input
+                aria-label="手动代理地址"
+                value={proxyUrl}
+                disabled={proxyMode !== 'manual' && proxyMode !== 'auto'}
+                placeholder="http://127.0.0.1:7890 或 socks5://127.0.0.1:7890"
+                style={{ width: 320 }}
+                onChange={(event) => setProxyUrl(event.target.value)}
+                onBlur={() => void saveNetwork(proxyMode, proxyUrl).catch(() => {})}
+              />
+              <Button loading={diagnosingNetwork} onClick={() => void diagnoseNetwork()}>
+                测试当前网络
+              </Button>
             </Space>
-
-            {updateState.phase === 'available' && (
+            {proxyError && (
+              <Alert type="error" showIcon message="代理配置未保存" description={proxyError} />
+            )}
+            {networkDiagnostic && (
               <Alert
-                type="success"
+                type={
+                  networkDiagnostic.stages.every((stage) => stage.success) ? 'success' : 'warning'
+                }
                 showIcon
-                icon={<CheckCircleOutlined />}
-                message={`发现新版本 v${updateState.availableVersion ?? ''}`}
-                description={updateState.message ?? '可下载并安装到最新版本。'}
+                message={`实际路由：${networkDiagnostic.route}`}
+                description={
+                  <>
+                    {networkDiagnostic.fallbackReason && (
+                      <div>{networkDiagnostic.fallbackReason}</div>
+                    )}
+                    {networkDiagnostic.stages.map((stage) => (
+                      <div key={stage.name}>
+                        {stage.success ? '✓' : '×'} {stage.name} · {stage.elapsedMs}ms ·{' '}
+                        {stage.message}
+                      </div>
+                    ))}
+                  </>
+                }
               />
             )}
-            {updateState.message && updateState.phase === 'error' && (
-              <Alert type="error" message={updateState.message} />
-            )}
-            {updateState.phase === 'downloading' && (
-              <Progress percent={Math.round(updateState.progressPercent ?? 0)} />
-            )}
-
-            <Space wrap>
-              <Button loading={checking} disabled={updateBusy} onClick={() => void handleCheck()}>
-                检查更新
-              </Button>
-              {updateState.phase === 'available' && (
-                <Button type="primary" loading={downloading} onClick={() => void handleDownload()}>
-                  下载更新
-                </Button>
-              )}
-              {updateState.phase === 'downloaded' && (
-                <Button type="primary" danger onClick={() => void handleInstall()}>
-                  重启并安装
-                </Button>
-              )}
-            </Space>
           </Space>
         </Card>
-      )}
-      <Card
-        className="ob-surface-card ob-settings-card"
-        data-card-variant="4"
-        title={<span className="ob-card-heading">本地故障记录</span>}
-        style={{ marginTop: 16 }}
-      >
-        <Space direction="vertical" style={{ width: '100%' }}>
-          <Text type="secondary">
-            仅记录版本、运行阶段和插件标识，不记录文档内容，也不会自动上传。
-          </Text>
-          <Space>
-            <Button
-              onClick={() =>
-                void tauriApi.app
-                  .faultHistory()
-                  .then((result) => {
-                    setFaultHistory(result)
-                    setFaultError(null)
-                  })
-                  .catch((error) => setFaultError(String(error)))
-              }
-            >
-              查看记录
-            </Button>
-            <Button
-              disabled={!faultHistory}
-              onClick={() => {
-                if (!faultHistory) return
-                const url = URL.createObjectURL(
-                  new Blob([faultHistory.text], { type: 'text/plain;charset=utf-8' })
-                )
-                const anchor = document.createElement('a')
-                anchor.href = url
-                anchor.download = 'CrucibleBox-故障记录.txt'
-                anchor.click()
-                window.setTimeout(() => URL.revokeObjectURL(url), 1000)
-              }}
-            >
-              导出记录
-            </Button>
-          </Space>
-          {faultError && <Alert type="error" message={faultError} />}
-          {faultHistory && (
-            <>
-              <Text type="secondary">保存位置：{faultHistory.path}</Text>
-              <pre
-                style={{
-                  maxHeight: 240,
-                  overflow: 'auto',
-                  padding: 12,
-                  border: `1px solid ${token.colorBorder}`,
-                  whiteSpace: 'pre-wrap'
+      </div>
+      <div hidden={section !== '故障记录'}>
+        <Card
+          className="ob-surface-card ob-settings-card"
+          data-card-variant="4"
+          title={<span className="ob-card-heading">本地故障记录</span>}
+          style={{ marginTop: 16 }}
+        >
+          <Space direction="vertical" style={{ width: '100%' }}>
+            <Text type="secondary">
+              仅记录版本、运行阶段和插件标识，不记录文档内容，也不会自动上传。
+            </Text>
+            <Space>
+              <Button
+                onClick={() =>
+                  void tauriApi.app
+                    .faultHistory()
+                    .then((result) => {
+                      setFaultHistory(result)
+                      setFaultError(null)
+                    })
+                    .catch((error) => setFaultError(String(error)))
+                }
+              >
+                查看记录
+              </Button>
+              <Button
+                disabled={!faultHistory}
+                onClick={() => {
+                  if (!faultHistory) return
+                  const url = URL.createObjectURL(
+                    new Blob([faultHistory.text], { type: 'text/plain;charset=utf-8' })
+                  )
+                  const anchor = document.createElement('a')
+                  anchor.href = url
+                  anchor.download = 'CrucibleBox-故障记录.txt'
+                  anchor.click()
+                  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
                 }}
               >
-                {faultHistory.text || '暂无记录'}
-              </pre>
-            </>
-          )}
-        </Space>
-      </Card>
+                导出记录
+              </Button>
+            </Space>
+            {faultError && <Alert type="error" message={faultError} />}
+            {faultHistory && (
+              <>
+                <Text type="secondary">保存位置：{faultHistory.path}</Text>
+                <pre
+                  style={{
+                    maxHeight: 240,
+                    overflow: 'auto',
+                    padding: 12,
+                    border: `1px solid ${token.colorBorder}`,
+                    whiteSpace: 'pre-wrap'
+                  }}
+                >
+                  {faultHistory.text || '暂无记录'}
+                </pre>
+              </>
+            )}
+          </Space>
+        </Card>
+      </div>
     </div>
   )
 }

@@ -1,0 +1,65 @@
+{
+  "verifiedBy": "gh attestation verify --repo Xuancheng75/CrucibleBox --source-ref refs/tags/tauri-v2.2.0",
+  "certificate": {
+    "certificateIssuer": "CN=sigstore-intermediate,O=sigstore.dev",
+    "subjectAlternativeName": "https://github.com/Xuancheng75/CrucibleBox/.github/workflows/tauri-release.yml@refs/tags/tauri-v2.2.0",
+    "issuer": "https://token.actions.githubusercontent.com",
+    "githubWorkflowTrigger": "push",
+    "githubWorkflowSHA": "403f948fb4b04c17e7479528eff8a3d78af18fea",
+    "githubWorkflowName": "Tauri Release",
+    "githubWorkflowRepository": "Xuancheng75/CrucibleBox",
+    "githubWorkflowRef": "refs/tags/tauri-v2.2.0",
+    "buildSignerURI": "https://github.com/Xuancheng75/CrucibleBox/.github/workflows/tauri-release.yml@refs/tags/tauri-v2.2.0",
+    "buildSignerDigest": "403f948fb4b04c17e7479528eff8a3d78af18fea",
+    "runnerEnvironment": "github-hosted",
+    "sourceRepositoryURI": "https://github.com/Xuancheng75/CrucibleBox",
+    "sourceRepositoryDigest": "403f948fb4b04c17e7479528eff8a3d78af18fea",
+    "sourceRepositoryRef": "refs/tags/tauri-v2.2.0",
+    "sourceRepositoryIdentifier": "1331907588",
+    "sourceRepositoryOwnerURI": "https://github.com/Xuancheng75",
+    "sourceRepositoryOwnerIdentifier": "220742972",
+    "buildConfigURI": "https://github.com/Xuancheng75/CrucibleBox/.github/workflows/tauri-release.yml@refs/tags/tauri-v2.2.0",
+    "buildConfigDigest": "403f948fb4b04c17e7479528eff8a3d78af18fea",
+    "buildTrigger": "push",
+    "runInvocationURI": "https://github.com/Xuancheng75/CrucibleBox/actions/runs/43453984387/attempts/1",
+    "sourceRepositoryVisibilityAtSigning": "public"
+  },
+  "subjects": [
+    {
+      "name": "cruciblebox-plugin-host.cdx.json",
+      "digest": {
+        "sha256": "0384fa7183c2550b76c991769c392454fb14b3d5b6714009f716ae7b415e0bc6"
+      }
+    },
+    {
+      "name": "cruciblebox.cdx.json",
+      "digest": {
+        "sha256": "26bd3ab705802715c65295ce9774944056e164d68ab951bf33fea7aa9cba1951"
+      }
+    },
+    {
+      "name": "CrucibleBox_2.2.0_win-x64-portable.zip",
+      "digest": {
+        "sha256": "19d99a09c73c3e9dd328b0d25ba2042b86f6aeb854545a157f00e54b2630d57c"
+      }
+    },
+    {
+      "name": "CrucibleBox_2.2.0_x64-setup.exe",
+      "digest": {
+        "sha256": "38826d67bd2b883a7792759502aa4f5389caebb4324df322b627b92d70fa56e5"
+      }
+    },
+    {
+      "name": "CrucibleBox_2.2.0_x64-setup.exe.sig",
+      "digest": {
+        "sha256": "1609a3af0ab1e694dd2af48dbbef9fae0c9cdc655037b70dec4be160f84ac913"
+      }
+    },
+    {
+      "name": "latest.json",
+      "digest": {
+        "sha256": "a0a06e61fd72d688d74e92daed9a645fc900a815f44054dea044db8572766757"
+      }
+    }
+  ]
+}

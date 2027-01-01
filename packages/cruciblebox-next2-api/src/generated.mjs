@@ -150,8 +150,7 @@ export const contract = {
       required: ['commands'],
       properties: {
         navigation: { $ref: '#/$defs/Navigation' },
-        commands: { type: 'array', items: { $ref: '#/$defs/Command' }, maxItems: 64 },
-        fileHandlers: { type: 'array', maxItems: 16, items: { $ref: '#/$defs/FileHandler' } }
+        commands: { type: 'array', items: { $ref: '#/$defs/Command' }, maxItems: 64 }
       }
     },
     LegacyServiceMethod: { type: 'string', minLength: 1, maxLength: 128 },
@@ -222,7 +221,6 @@ export const contract = {
         name: { $ref: '#/$defs/LegacyServiceMethod' },
         params: { $ref: '#/$defs/CapabilitySchema' },
         result: { $ref: '#/$defs/CapabilitySchema' },
-        aiDescription: { type: 'string', minLength: 1, maxLength: 256 },
         contexts: {
           type: 'array',
           items: { enum: ['renderer', 'backend'] },
@@ -580,8 +578,7 @@ export const contract = {
         params: {},
         timeoutMs: { type: 'integer', minimum: 100, maximum: 86400000 },
         queue: { type: 'boolean' },
-        parentTaskId: { type: 'string', minLength: 1, maxLength: 128 },
-        projectId: { type: 'string', minLength: 1, maxLength: 128 }
+        parentTaskId: { type: 'string', minLength: 1, maxLength: 128 }
       }
     },
     TaskProgressParams: {
@@ -1401,20 +1398,6 @@ export const contract = {
         headers: { type: 'object', additionalProperties: true }
       },
       required: ['status', 'body', 'headers']
-    },
-    FileHandler: {
-      type: 'object',
-      additionalProperties: false,
-      required: ['extensions'],
-      properties: {
-        extensions: {
-          type: 'array',
-          minItems: 1,
-          maxItems: 64,
-          uniqueItems: true,
-          items: { type: 'string', minLength: 1, maxLength: 20, pattern: '^[a-z0-9]+$' }
-        }
-      }
     },
     ThemeLayout: {
       type: 'object',

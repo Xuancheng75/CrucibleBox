@@ -557,10 +557,8 @@ impl InstallManager {
         if let Some(row) = &existing {
             let repair = manifest.version == row.version
                 && next2_source.is_some()
-                && !Path::new(&row.installed_path)
-                    .join("plugin.json")
-                    .try_exists()
-                    .map_err(|e| e.to_string())?;
+                && crate::next2_install::inspect(&lock(&self.db), Path::new(&row.installed_path))
+                    .is_err();
             if repair {
                 crate::next2_install::load(&lock(&self.db), &root)
                     .map_err(|e| format!("同版本修复需要原先批准的安装包：{e}"))?;
@@ -1430,6 +1428,23 @@ mod tests {
         lock(&mgr.db)
             .storage_set("acme-independent", "sentinel", r#"{"text":"原始数据"}"#)
             .unwrap();
+        let row = lock(&mgr.db)
+            .plugin_find_by_name("acme-independent")
+            .unwrap()
+            .unwrap();
+        let payload = Path::new(&row.installed_path).join("dist/renderer.js");
+        assert!(mgr.preview(directory_source(&source)).is_err());
+        std::fs::write(&payload, "damaged").unwrap();
+        let repair = mgr.preview(directory_source(&source)).unwrap();
+        mgr.commit_approved(
+            repair["installToken"].as_str().unwrap().into(),
+            Some(next2_approval(&repair)),
+        )
+        .unwrap();
+        assert_eq!(
+            std::fs::read_to_string(payload).unwrap(),
+            "export function mount(){}"
+        );
         // Reproduce a missing installation with its DB row and user data intact.
         let installed = plugins.join("acme-independent");
         std::fs::rename(&installed, root.join("detached")).unwrap();

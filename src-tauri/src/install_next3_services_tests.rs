@@ -197,6 +197,57 @@ module.exports.activate = context => Object.fromEntries(
 }
 
 #[test]
+#[ignore = "requires the official build key and pairs of local and signed market ZIPs"]
+fn upgrade_local_packages_from_official_market() {
+    let pairs: Vec<[PathBuf; 2]> =
+        serde_json::from_str(&std::env::var("CRUCIBLEBOX_MARKET_UPGRADES").unwrap()).unwrap();
+    assert!(!pairs.is_empty());
+    let (manager, _, _) = setup("market-upgrades");
+    let db = &manager.db;
+    for [local, update] in &pairs {
+        let install = |path: &Path, source: Option<i64>| {
+            manager.remember_trusted_path(path.to_owned());
+            let preview = manager
+                .preview(InstallSource {
+                    source_type: "zip".into(),
+                    path: path.to_string_lossy().into_owned(),
+                })
+                .unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+            let mut approval = next2_approval(&preview);
+            approval.accept_native_code = true;
+            approval.accept_unsigned_local = source.is_none();
+            crate::commands::commit_install(
+                &manager,
+                db,
+                preview["installToken"].as_str().unwrap().into(),
+                source,
+                None,
+                Some(approval),
+            )
+            .unwrap()["data"]["id"]
+                .as_str()
+                .unwrap()
+                .to_owned()
+        };
+        let id = install(local, None);
+        lock(db)
+            .plugin_update_config(&id, r#"{"preserve":true}"#)
+            .unwrap();
+        assert_eq!(install(update, Some(0)), id);
+        let row = lock(db).plugin_find_by_id(&id).unwrap().unwrap();
+        assert_eq!(row.config_data, r#"{"preserve":true}"#);
+        assert_eq!(
+            update.file_name().unwrap().to_str().unwrap(),
+            format!("{}-{}.zip", row.name, row.version)
+        );
+        println!("{} {} verified", row.name, row.version);
+    }
+    let origins = lock(db).marketplace_origins().unwrap();
+    assert_eq!(origins.len(), pairs.len());
+    assert!(origins.iter().all(|entry| entry.source_id == 0));
+}
+
+#[test]
 #[ignore = "requires a signed two-plugin snapshot and a matching independent upgrade"]
 fn offline_snapshot_and_single_update() {
     let root = PathBuf::from(std::env::var_os("CRUCIBLEBOX_CHANNEL_FIXTURE").unwrap());
@@ -256,80 +307,6 @@ fn offline_snapshot_and_single_update() {
     let origins = lock(db).marketplace_origins().unwrap();
     assert_eq!(origins.len(), 2);
     assert!(origins.iter().all(|item| item.source_id == 0));
-}
-
-#[test]
-#[ignore = "requires an isolated workspace with native packages and approved plan"]
-fn approved_native_plan() {
-    let dir = PathBuf::from(std::env::var_os("CRUCIBLEBOX_PLAN_ROOT").unwrap());
-    assert!(crate::portable::workspace().unwrap().starts_with(&dir));
-    let (manager, _, root) = setup("approved-native");
-    for entry in fs::read_dir(dir.join("packages")).unwrap() {
-        let path = entry.unwrap().path();
-        let manifest: Value =
-            serde_json::from_slice(&fs::read(path.join("plugin.json")).unwrap()).unwrap();
-        let id = manifest["id"].as_str().unwrap();
-        manager.remember_trusted_path(path.clone());
-        let preview = manager.preview(directory(&path)).unwrap();
-        let mut approval = next2_approval(&preview);
-        approval.accept_native_code = true;
-        manager
-            .commit_approved(
-                preview["installToken"].as_str().unwrap().into(),
-                Some(approval),
-            )
-            .unwrap();
-        let resource = dir.join("resources").join(id);
-        if resource.is_dir() {
-            manager.remember_trusted_path(resource.clone());
-            let inspect = manager
-                .resources
-                .preview(&manager, id, directory(&resource))
-                .unwrap();
-            let approval = Approval {
-                manifest_sha256: serde_json::from_value(inspect["manifestSha256"].clone()).unwrap(),
-                accept_native_code: true,
-                accept_unsigned_local: true,
-                accept_permissions: true,
-            };
-            manager
-                .resources
-                .commit(inspect["token"].as_str().unwrap(), approval)
-                .unwrap();
-        }
-        manager.next_backend.next2.enable(id).unwrap();
-    }
-    let request: Value = serde_json::from_slice(&fs::read(dir.join("plan.json")).unwrap()).unwrap();
-    let plan = serde_json::from_value(request.clone()).unwrap();
-    let parent =
-        crate::next2_host::assistant::start_approved(manager.next_backend.next2.clone(), plan)
-            .unwrap();
-    let services = manager.next_backend.services();
-    let start = Instant::now();
-    loop {
-        let state = services.runtime.get("assistant", &parent).unwrap();
-        match state["status"].as_str() {
-            Some("succeeded") => break,
-            Some("failed" | "interrupted" | "cancelled") => panic!("{state}"),
-            _ => assert!(start.elapsed() < Duration::from_secs(90), "{state}"),
-        }
-        thread::sleep(Duration::from_millis(100));
-    }
-    manager.next_backend.shutdown().unwrap();
-    let reopened = cruciblebox_repository::Db::open(&root.join("data/openbox.db")).unwrap();
-    let review = cruciblebox_repository::task_projection::task_plan(&reopened, &parent).unwrap();
-    let resolve = |plan: &Value| {
-        plan["inputs"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .map(|value| Path::new(value.as_str().unwrap()).canonicalize().unwrap())
-            .collect::<Vec<_>>()
-    };
-    assert_eq!(resolve(&review), resolve(&request));
-    for key in ["tools", "sources"] {
-        assert_eq!(review[key], request[key]);
-    }
 }
 
 #[test]
@@ -405,11 +382,7 @@ fn builtin_task_target_preserves_inner_permissions_and_host_identity() {
         "files.temporary",
         json!({"kind":"directory","name":"target"}),
     );
-    let db = fixture.manager.db.lock().unwrap().clone();
-    let projection = db.repository();
-    cruciblebox_repository::task_projection::open_project(projection, "demo", &fixture.root)
-        .unwrap();
-    let mut params = json!({"projectId":"demo","target":{"kind":"platform"},"method":"files.copy","params":{"ref":source["result"]["ref"],"directory":root["result"]["ref"],"name":"copied"}});
+    let mut params = json!({"target":{"kind":"platform"},"method":"files.copy","params":{"ref":source["result"]["ref"],"directory":root["result"]["ref"],"name":"copied"}});
     let response = fixture.call("tasks.start", params.clone());
     let id = response["result"]["taskId"]
         .as_str()
@@ -418,14 +391,6 @@ fn builtin_task_target_preserves_inner_permissions_and_host_identity() {
     assert_eq!(result["status"], "succeeded", "{result}");
     assert_eq!(result["providerId"], "cruciblebox-host");
     assert_eq!(result["initiatorId"], PLUGIN);
-    assert_eq!(
-        cruciblebox_repository::task_projection::get(projection, id)
-            .unwrap()
-            .unwrap()
-            .project_id
-            .as_deref(),
-        Some("demo")
-    );
     params["parentTaskId"] = json!(id);
     let denied = fixture.call("tasks.start", params);
     assert_eq!(denied["error"]["code"], "TASK_AUTHORITY_DENIED", "{denied}");

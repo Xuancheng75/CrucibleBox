@@ -21,7 +21,6 @@ mod install_cleanup;
 #[cfg(windows)]
 mod instance_lock;
 mod journal;
-mod local_ai;
 mod manifest;
 mod marketplace_download;
 mod marketplace_transport;
@@ -34,7 +33,6 @@ mod next_backend;
 mod next_renderer;
 mod platform_storage;
 mod portable;
-mod projects;
 
 mod output_transaction;
 mod plugin_protocol;
@@ -43,10 +41,10 @@ mod rand_token;
 mod task_runtime;
 mod theme_assets;
 mod transaction;
+mod window_lifecycle;
 
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
-static SHUTDOWN_STARTED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 use tauri::{Emitter, Manager};
 use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut};
 
@@ -175,36 +173,7 @@ fn main() {
         .register_uri_scheme_protocol(theme_assets::SCHEME, |ctx, request| {
             theme_assets::from_app(ctx.app_handle()).handle(&request.uri().to_string())
         })
-        .on_window_event(|window, event| {
-            if let tauri::WindowEvent::CloseRequested { api, .. } = event {
-                if window.label() != "main" {
-                    return;
-                }
-                api.prevent_close();
-                if SHUTDOWN_STARTED.swap(true, std::sync::atomic::Ordering::SeqCst) {
-                    return;
-                }
-                diagnostics::record("shutdown-requested", None);
-                let app = window.app_handle().clone();
-                std::thread::spawn(move || {
-                    let result = app.state::<Arc<next_backend::Manager>>().shutdown();
-                    match result {
-                        Ok(()) => app.exit(0),
-                        Err(error) => {
-                            diagnostics::record("shutdown-failed", None);
-                            eprintln!("[next2] shutdown failed: {error}");
-                            SHUTDOWN_STARTED.store(false, std::sync::atomic::Ordering::SeqCst);
-                            use tauri_plugin_dialog::DialogExt;
-                            app.dialog()
-                                .message(format!("插件进程尚未确认停止，窗口保持打开。\n{error}"))
-                                .title("无法完成退出")
-                                .kind(tauri_plugin_dialog::MessageDialogKind::Error)
-                                .show(|_| {});
-                        }
-                    }
-                });
-            }
-        })
+        .on_window_event(window_lifecycle::handle_event)
         .setup(|app| {
             // 1) L3 数据路径迁移。
             //    策略：迁移失败是数据完整性风险（checkpoint 失败/IO 错误），中止启动并给
@@ -365,18 +334,12 @@ fn main() {
             portable::portable_mode,
             portable::picker_directory,
             portable::storage_overview,
-            projects::project_action,
-            local_ai::local_ai,
-            next2_host::assistant::assistant_tools,
-            next2_host::assistant::assistant_review,
-            next2_host::assistant::assistant_start,
             commands::app_get_platform,
             commands::app_fault_history,
             commands::app_check_update,
             commands::window_apply_theme,
             commands::plugin_list,
             commands::plugin_command_contributions_list,
-            commands::plugin_file_handlers_list,
             commands::plugin_get,
             commands::plugin_tags_list,
             commands::plugin_tags_create,
@@ -392,6 +355,7 @@ fn main() {
             commands::plugin_uninstall,
             commands::plugin_install_preview,
             commands::marketplace_download_plugin,
+            commands::plugin_collection::plugin_import_kind,
             commands::plugin_collection::collection_import,
             commands::marketplace_cancel_task,
             commands::marketplace_catalog,
@@ -419,7 +383,6 @@ fn main() {
             next_renderer::create_next_renderer_session,
             next_renderer::renew_next_renderer_session,
             next_renderer::next_renderer_request,
-            next_renderer::grant_drop,
             commands::dispose_renderer_session,
             commands::plugin_execute_command,
         ])

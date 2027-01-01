@@ -98,6 +98,41 @@ fn unpack(
     Ok(path)
 }
 
+// Only route the selection. The existing preview still verifies the complete package.
+#[tauri::command(async)]
+pub fn plugin_import_kind(
+    window: WebviewWindow,
+    path: String,
+) -> Result<Option<&'static str>, String> {
+    if !super::is_main_window(&window) {
+        return Err("unauthorized".into());
+    }
+    let path = Path::new(&path);
+    if path.is_dir() {
+        return Ok(path.join("plugin.json").is_file().then_some("directory"));
+    }
+    if !path
+        .extension()
+        .is_some_and(|ext| ext.eq_ignore_ascii_case("zip"))
+    {
+        return Ok(None);
+    }
+    let file = File::open(path).map_err(|error| error.to_string())?;
+    if file.metadata().map_err(|e| e.to_string())?.len() > crate::archive::MAX_ZIP_BYTES {
+        return Ok(None);
+    }
+    let Ok(archive) = zip::ZipArchive::new(file) else {
+        return Ok(None);
+    };
+    if archive.file_names().any(|name| name == "plugins.json") {
+        return Ok(Some("collection"));
+    }
+    let plugin = archive
+        .file_names()
+        .any(|name| name == "plugin.json" || name.ends_with("/plugin.json"));
+    Ok(plugin.then_some("zip"))
+}
+
 #[tauri::command(async)]
 pub fn collection_import(
     window: WebviewWindow,
@@ -134,7 +169,11 @@ pub(crate) fn import(
             let current = Version::parse(&row.version).map_err(|e| e.to_string())?;
             current > version
                 || (current == version
-                    && Path::new(&row.installed_path).join("plugin.json").is_file())
+                    && crate::next2_install::inspect(
+                        &super::lock(db),
+                        Path::new(&row.installed_path),
+                    )
+                    .is_ok())
         } else {
             false
         };

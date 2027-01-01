@@ -1,7 +1,10 @@
 import type { ThemeTokens, ToolboxTheme } from '../types/theme.types'
 
-const DEFAULT_FONT =
+export const LEGACY_FONT =
   "Inter, 'Segoe UI Variable', 'Segoe UI', MiSans, 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans SC', sans-serif"
+
+export const DEFAULT_FONT =
+  "'HarmonyOS Sans SC', 'HarmonyOS Sans', 'Microsoft YaHei UI', sans-serif"
 
 export function createLightTokens(
   primary: string,
@@ -39,18 +42,18 @@ export function createDarkTokens(
   primaryBg: string
 ): ThemeTokens {
   return {
-    colorBg: '#0a0c10',
-    colorBgLayout: '#08090d',
-    colorBgContainer: '#171a21',
-    colorBgElevated: '#1e2230',
+    colorBg: '#181818',
+    colorBgLayout: '#141414',
+    colorBgContainer: '#202020',
+    colorBgElevated: '#282828',
     colorPrimary: primary,
     colorPrimaryHover: primaryHover,
     colorPrimaryBg: primaryBg,
     colorText: '#e8e8e8',
     colorTextSecondary: '#9c9c9c',
     colorTextTertiary: '#6b6b6b',
-    colorBorder: '#2a2e3a',
-    colorBorderSecondary: '#232736',
+    colorBorder: '#363636',
+    colorBorderSecondary: '#303030',
     colorSuccess: '#49aa19',
     colorSuccessBg: '#162312',
     colorWarning: '#d89614',
@@ -65,18 +68,18 @@ export function createDarkTokens(
 
 function createBlueWorkbenchTokens(): ThemeTokens {
   return {
-    ...createLightTokens('#2f78c2', '#2068ad', '#e7f0fb'),
-    colorBg: '#f7fbff',
-    colorBgLayout: '#f1f5fa',
+    ...createLightTokens('#365fb4', '#244c99', '#dbe7ff'),
+    colorBg: '#f8f9fe',
+    colorBgLayout: '#f1f4fa',
     colorBgContainer: '#ffffff',
     colorBgElevated: '#ffffff',
-    colorText: '#20344c',
-    colorTextSecondary: '#556c84',
-    colorTextTertiary: '#677d92',
-    colorBorder: '#dce5ee',
-    colorBorderSecondary: '#e3eaf1',
-    colorLink: '#2f78c2',
-    borderRadius: 10
+    colorText: '#1d2637',
+    colorTextSecondary: '#515d72',
+    colorTextTertiary: '#637188',
+    colorBorder: '#cad2e1',
+    colorBorderSecondary: '#e1e6f1',
+    colorLink: '#365fb4',
+    borderRadius: 16
   }
 }
 
@@ -91,7 +94,15 @@ export const PRESET_THEMES: ToolboxTheme[] = [
     id: 'dark',
     name: '深色',
     mode: 'dark',
-    tokens: createDarkTokens('#818cf8', '#a5b4fc', '#2a2b52')
+    tokens: {
+      ...createDarkTokens('#adc7ff', '#d9e5ff', '#233d68'),
+      colorBgLayout: '#11151e',
+      colorBgContainer: '#1c202b',
+      colorBgElevated: '#262d3b',
+      colorTextSecondary: '#bec6d7',
+      colorTextTertiary: '#9da9c0',
+      borderRadius: 16
+    }
   }
 ]
 

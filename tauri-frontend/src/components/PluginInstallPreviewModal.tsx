@@ -210,7 +210,7 @@ export function InstallPreviewDetail({ preview }: { preview: PluginInstallPrevie
         <Alert
           type="info"
           showIcon
-          message={`修复 v${preview.version} 的缺失文件，保留配置和数据`}
+          message={`修复 v${preview.version} 的缺失或损坏文件，保留配置和数据`}
           style={{ marginBottom: 16 }}
         />
       ) : preview.isUpgrade ? (

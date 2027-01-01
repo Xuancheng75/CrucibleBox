@@ -1,27 +1,13 @@
+import { readShortcuts, saveShortcuts } from '../utils/plugin-shortcuts'
 import { create } from 'zustand'
 import type { AppPage } from '../app-pages'
 import { changePage, discardPageChange } from '../theme/page-handoff'
 
-export type PlanTool = {
-  plugin: string
-  version: string
-  method: string
-  description: string
-  input: string
-  output: string
-}
-export type AssistantPlan = {
-  sources: number[][]
-  tools: PlanTool[]
-  inputs: string[]
-  run: string
-  project?: string
-}
 interface AppState {
-  reviewPlan?: AssistantPlan
-  assistantFiles: string[]
-  aiEnabled: boolean
-  setAI: (enabled: boolean) => void
+  pinned: string[]
+  recent: string[]
+  togglePin: (id: string) => void
+  rememberPlugin: (id: string) => void
   sidebarCollapsed: boolean
   toggleSidebar: () => void
   setSidebarCollapsed: (collapsed: boolean) => void
@@ -50,6 +36,20 @@ interface AppState {
 }
 
 export const useAppStore = create<AppState>((set, get) => ({
+  pinned: readShortcuts('cb.pinned'),
+  recent: readShortcuts('cb.recentPlugins'),
+  togglePin: (id) => {
+    const ids = get().pinned
+    const pinned = ids.includes(id) ? ids.filter((item) => item !== id) : [id, ...ids]
+    saveShortcuts('cb.pinned', pinned)
+    set({ pinned })
+  },
+  rememberPlugin: (id) => {
+    if (get().recent[0] === id) return
+    const recent = [id, ...get().recent.filter((item) => item !== id)].slice(0, 6)
+    saveShortcuts('cb.recentPlugins', recent)
+    set({ recent })
+  },
   sidebarCollapsed: false,
   toggleSidebar: () => set((state) => ({ sidebarCollapsed: !state.sidebarCollapsed })),
   setSidebarCollapsed: (collapsed) => set({ sidebarCollapsed: collapsed }),
@@ -112,20 +112,6 @@ export const useAppStore = create<AppState>((set, get) => ({
   commandOpen: false,
   setCommandOpen: (open) => set({ commandOpen: open }),
 
-  assistantFiles: [],
-  aiEnabled: typeof localStorage !== 'undefined' && localStorage.getItem('cb.aiEnabled') === '1',
-  setAI: (enabled) => {
-    localStorage.setItem('cb.aiEnabled', enabled ? '1' : '0')
-    set(
-      enabled
-        ? { aiEnabled: true }
-        : {
-            aiEnabled: false,
-            assistantFiles: [],
-            reviewPlan: undefined
-          }
-    )
-  },
   loading: false,
   setLoading: (loading) => set({ loading })
 }))

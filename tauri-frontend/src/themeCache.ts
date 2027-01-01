@@ -5,7 +5,12 @@
 import { invoke } from '@tauri-apps/api/core'
 import type { ToolboxTheme } from '../../shared/types/theme.types'
 import { normalizeTheme } from '../../shared/themes/normalize'
-import { DEFAULT_THEME, PRESET_THEMES } from '../../shared/themes/presets'
+import {
+  DEFAULT_THEME,
+  PRESET_THEMES,
+  LEGACY_FONT,
+  DEFAULT_FONT
+} from '../../shared/themes/presets'
 
 const THEME_SETTING_KEY = 'theme'
 let cached: ToolboxTheme | null = null
@@ -16,7 +21,9 @@ function parseTheme(raw: string | null): ToolboxTheme | null {
   if (raw === null) return null
   try {
     const parsed = JSON.parse(raw) as unknown
-    return normalizeTheme(parsed)
+    const theme = normalizeTheme(parsed)
+    if (theme?.tokens.fontFamily === LEGACY_FONT) theme.tokens.fontFamily = DEFAULT_FONT
+    return theme
   } catch {
     return null
   }

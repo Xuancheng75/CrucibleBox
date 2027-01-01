@@ -1,0 +1,8 @@
+{
+  "bytes": 7228397,
+  "from": "2.1.1",
+  "passed": true,
+  "scope": "production updater download/signature/install; mock Tauri shell",
+  "to": "2.2.0",
+  "updater": "2.10.1"
+}

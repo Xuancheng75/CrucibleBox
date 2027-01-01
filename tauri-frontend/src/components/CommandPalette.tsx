@@ -10,6 +10,8 @@ import { message } from 'antd'
 import { useAppStore } from '../store/app.store'
 import { usePluginStore } from '../store/plugin.store'
 import { tauriApi, type UserPluginTag, type PluginCommandContribution } from '../api/tauriApi'
+import { rankShortcuts } from '../utils/plugin-shortcuts'
+import { searchPlugins } from '../plugin-search'
 import SearchDialog, { type SearchResult } from './SearchDialog'
 
 export default function CommandPalette() {
@@ -19,13 +21,25 @@ export default function CommandPalette() {
   const setActivePluginId = useAppStore((state) => state.setActivePluginId)
   const setActivityTab = useAppStore((state) => state.setActivityTab)
   const plugins = usePluginStore((state) => state.plugins)
+  const pinned = useAppStore((s) => s.pinned)
+  const recent = useAppStore((s) => s.recent)
   const [query, setQuery] = useState('')
   const [userTags, setUserTags] = useState<UserPluginTag[]>([])
   const [pluginCommands, setPluginCommands] = useState<PluginCommandContribution[]>([])
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      if (
+        !(event.metaKey || event.ctrlKey) ||
+        event.altKey ||
+        event.shiftKey ||
+        event.repeat ||
+        event.isComposing ||
+        document.querySelector('.ant-modal-wrap:not([style*="display: none"])')
+      )
+        return
+      const key = event.key.toLowerCase()
+      if (key === 'k') {
         event.preventDefault()
         setOpen(!open)
       }
@@ -63,6 +77,7 @@ export default function CommandPalette() {
   }, [open])
 
   const results = useMemo((): SearchResult[] => {
+    if (!open) return []
     const pages = [
       {
         key: 'home',
@@ -90,8 +105,8 @@ export default function CommandPalette() {
         label: '插件日志',
         icon: <FileTextOutlined />,
         run: () => {
-          setActivityTab('logs')
           setCurrentPage('tasks')
+          setActivityTab('logs')
         }
       },
       {
@@ -102,33 +117,45 @@ export default function CommandPalette() {
       }
     ]
     const needle = query.trim().toLowerCase()
+    const enabled = plugins.filter((p) => p.enabled && !p.packageError)
+    const shortcuts = rankShortcuts(
+      enabled.filter((p) => p.entryRenderer),
+      pinned,
+      recent
+    )
+    const found = searchPlugins(shortcuts, query, (p) => ({
+      name: p.displayName,
+      id: p.id,
+      keywords: [
+        p.name,
+        p.navigationTitle ?? '',
+        ...userTags.filter((tag) => tag.pluginIds.includes(p.id)).map((t) => t.name)
+      ],
+      description: p.description
+    }))
     return [
-      ...plugins
-        .filter(
-          (plugin) =>
-            plugin.entryRenderer &&
-            (!needle ||
-              `${plugin.navigationTitle ?? ''} ${plugin.displayName} ${plugin.name} ${plugin.description} ${userTags
-                .filter((tag) => tag.pluginIds.includes(plugin.id))
-                .map((tag) => tag.name)
-                .join(' ')}`
-                .toLowerCase()
-                .includes(needle))
-        )
-        .map((plugin) => ({
-          key: `plugin-${plugin.id}`,
-          label: plugin.navigationTitle ?? plugin.displayName,
-          icon: <AppstoreOutlined />,
-          kind: '插件',
-          run: () => {
-            setActivePluginId(plugin.id)
-            setCurrentPage('pluginView')
-          }
-        })),
+      ...found.map((plugin) => ({
+        key: 'plugin-' + plugin.id,
+        label: plugin.navigationTitle ?? plugin.displayName,
+        kind: pinned.includes(plugin.id)
+          ? '已固定'
+          : recent.includes(plugin.id)
+            ? '最近使用'
+            : '插件',
+        run: () => {
+          setActivePluginId(plugin.id)
+          setCurrentPage('pluginView')
+        }
+      })),
       ...pages
         .filter((page) => !needle || page.label.toLowerCase().includes(needle))
-        .map((page) => ({ ...page, key: `page-${page.key}`, kind: '页面' })),
+        .map((page) => ({
+          ...page,
+          key: `page-${page.key}`,
+          kind: '页面'
+        })),
       ...pluginCommands
+        .filter((c) => enabled.some((p) => p.id === c.pluginId))
         .filter(
           (command) =>
             !needle ||
@@ -137,8 +164,7 @@ export default function CommandPalette() {
         .map((command) => ({
           key: `command-${command.pluginId}-${command.id}`,
           label: command.title,
-          icon: <AppstoreOutlined />,
-          kind: '插件命令',
+          kind: plugins.find((p) => p.id === command.pluginId)?.displayName ?? '插件命令',
           run: () => {
             void tauriApi.plugin
               .executeCommand(command.pluginId, command.id)
@@ -146,7 +172,18 @@ export default function CommandPalette() {
           }
         }))
     ]
-  }, [query, plugins, userTags, pluginCommands, setActivePluginId, setActivityTab, setCurrentPage])
+  }, [
+    open,
+    pinned,
+    recent,
+    query,
+    plugins,
+    userTags,
+    pluginCommands,
+    setActivePluginId,
+    setActivityTab,
+    setCurrentPage
+  ])
 
   return (
     <SearchDialog
@@ -155,7 +192,7 @@ export default function CommandPalette() {
       query={query}
       onQueryChange={setQuery}
       results={results}
-      title="命令面板"
+      title="快捷搜索"
     />
   )
 }

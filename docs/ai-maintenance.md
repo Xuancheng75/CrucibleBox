@@ -1,8 +1,8 @@
 # Next 3.0 维护与交接指南
 
-2.2.0 已正式发布并完成本轮交付。实际交付与验证见 [交付记录](2.2.0-delivery.md)，逐项证据及失败历史见 [补完记录](2.2.0-completion-audit.md)。
+2.2.0 已正式发布并完成本轮交付。实际交付与验证见 [交付记录](2.2.0-update-notes.md#v2-2-0-delivery)，逐项证据及失败历史见 [补完记录](2.2.0-plan-and-progress.md#v2-2-0-completion-audit)。
 
-架构名称为 Next 3.0，宿主为 2.2.0，包名和目录继续使用 next2。固定 CI 程序的公共能力、真实业务和故障恢复，以及云端签名实际安装切换通过；用户回执覆盖原界面清单及 r4 六项补修。Release、稳定渠道、唯一 Portable、配套插件和实际数据核验均完成，旧测试程序已清理。不得复跑用户已取消的一小时长测，也不得将历史 beta.6 的证据冒作当前程序结果。原告警及续行依据见 [安全记录](2.2.0-security-incident-20261107.md)。
+架构名称为 Next 3.0，宿主为 2.2.0，包名和目录继续使用 next2。固定 CI 程序的公共能力、真实业务和故障恢复，以及云端签名实际安装切换通过；用户回执覆盖原界面清单及 r4 六项补修。Release、稳定渠道、唯一 Portable、配套插件和实际数据核验均完成，旧测试程序已清理。不得复跑用户已取消的一小时长测，也不得将历史 beta.6 的证据冒作当前程序结果。原告警及续行依据见 [安全记录](2.2.0-test-notes.md#v2-2-0-security-incident-20261107)。
 
 ## 开始工作
 
@@ -10,16 +10,16 @@
 
 ## 代码定位
 
-| 职责       | 入口及调用关系                                                                                                                                                                                                            |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 启动与退出 | src-tauri/src/main.rs 的 main 装配 Tauri、数据库、会话与服务；CloseRequested 经 next_backend::Manager::shutdown 停止实例。instance_lock::acquire 在当前源码候选中先取得数据目录排他句柄，阻止第二个新宿主写同一 profile。 |
-| 安装许可   | commands.rs 的 preview/commit 进入 install.rs 事务，next2_install.rs 保存按清单摘要绑定的批准，next2-runtime/package.rs 核对文件、签名和架构。                                                                            |
-| 路由       | next2_host::Manager::registry_with 从获批清单装配 gateway::Registry；renderer 与 Worker 回调都经身份、权限、上下文及依赖裁决。选中的执行包仍做完整性验证。                                                                |
-| 实例       | next2_host/lifecycle.rs 管理 Service/Task 独立实例；next2-runtime/worker.rs 与 process.rs 管理握手、协议和进程树。QuickJS runner 位于 cruciblebox-plugin-host。                                                           |
-| 公共能力   | next2_host/platform_service.rs 是可信命名空间装配，文件/网络/进程/流/事件分别由相应模块处理。不要增加业务方法枚举。                                                                                                       |
-| 持久任务   | task-core、task-store、task-runtime、file-publication 分别负责状态、SQLite、执行投影与文件发布；next2_host.rs 的 task/restore_task_outcome 将已保存执行结果合回公共查询。                                                 |
-| 界面隔离   | plugin_session.rs 签发会话，plugin_protocol.rs 提供受管资源，next_frame_runtime.js 与 NextFrameBridge.ts 建立 MessagePort；NextPluginFrame.tsx 连接主题控制器与可信主窗口。                                               |
-| 公开契约   | contracts/next2/contract.json 为生成源；generate-next2-contract.mjs 生成 Rust、TypeScript、frame Schema 及 API 索引。SDK 不能依赖 Tauri 或宿主业务文件。                                                                  |
+| 职责       | 入口及调用关系                                                                                                                                                                                                                                         |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 启动与退出 | src-tauri/src/main.rs 的 main 装配 Tauri、数据库、会话与服务；window_lifecycle.rs 根据设置决定隐藏到托盘或经 next_backend::Manager::shutdown 停止实例。instance_lock::acquire 在当前源码候选中先取得数据目录排他句柄，阻止第二个新宿主写同一 profile。 |
+| 安装许可   | commands.rs 的 preview/commit 进入 install.rs 事务，next2_install.rs 保存按清单摘要绑定的批准，next2-runtime/package.rs 核对文件、签名和架构。                                                                                                         |
+| 路由       | next2_host::Manager::registry_with 从获批清单装配 gateway::Registry；renderer 与 Worker 回调都经身份、权限、上下文及依赖裁决。选中的执行包仍做完整性验证。                                                                                             |
+| 实例       | next2_host/lifecycle.rs 管理 Service/Task 独立实例；next2-runtime/worker.rs 与 process.rs 管理握手、协议和进程树。QuickJS runner 位于 cruciblebox-plugin-host。                                                                                        |
+| 公共能力   | next2_host/platform_service.rs 是可信命名空间装配，文件/网络/进程/流/事件分别由相应模块处理。不要增加业务方法枚举。                                                                                                                                    |
+| 持久任务   | task-core、task-store、task-runtime、file-publication 分别负责状态、SQLite、执行投影与文件发布；next2_host.rs 的 task/restore_task_outcome 将已保存执行结果合回公共查询。                                                                              |
+| 界面隔离   | plugin_session.rs 签发会话，plugin_protocol.rs 提供受管资源，next_frame_runtime.js 与 NextFrameBridge.ts 建立 MessagePort；NextPluginFrame.tsx 连接主题控制器与可信主窗口。                                                                            |
+| 公开契约   | contracts/next2/contract.json 为生成源；generate-next2-contract.mjs 生成 Rust、TypeScript、frame Schema 及 API 索引。SDK 不能依赖 Tauri 或宿主业务文件。                                                                                               |
 
 ## 实施规则
 

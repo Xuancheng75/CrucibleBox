@@ -15,10 +15,14 @@ import {
   arrayMove
 } from '@dnd-kit/sortable'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { App, Alert, Button, Checkbox, Empty, Input, Modal, Spin } from 'antd'
+import { App, Alert, Button, Checkbox, Dropdown, Empty, Input, Modal, Spin } from 'antd'
 import {
   CheckSquareOutlined,
   ImportOutlined,
+  ControlOutlined,
+  EllipsisOutlined,
+  SafetyCertificateOutlined,
+  ArrowUpOutlined,
   ReloadOutlined,
   SearchOutlined
 } from '@ant-design/icons'
@@ -74,6 +78,8 @@ export default function HomeFocus() {
     batchOperationBusy,
     reorderBusy
   } = usePlugins()
+  const pinned = useAppStore((s) => s.pinned)
+  const togglePin = useAppStore((s) => s.togglePin)
   const tasks = useTaskStore((state) => state.tasks)
   const failedOperation = usePluginStore((state) => state.failedOperation)
   const setCurrentPage = useAppStore((state) => state.setCurrentPage)
@@ -96,20 +102,17 @@ export default function HomeFocus() {
   const [configPlugin, setConfigPlugin] = useState<PluginMeta | null>(null)
   const [refreshing, setRefreshing] = useState(false)
 
-  const preview = useMemo(
-    () => plugins.find((plugin) => plugin.id === previewId) ?? plugins[0] ?? null,
-    [plugins, previewId]
-  )
   const visiblePlugins = useMemo(() => {
     return searchPlugins(plugins, query, (plugin) => {
       return {
-        name: plugin.displayName || plugin.name,
+        name: plugin.navigationTitle || plugin.displayName || plugin.name,
         id: plugin.id,
-        keywords: [plugin.name],
+        keywords: [plugin.name, plugin.displayName],
         description: plugin.description
       }
     })
   }, [plugins, query])
+  const preview = visiblePlugins.find((item) => item.id === previewId) ?? visiblePlugins[0]
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds])
   const selectedVisibleCount = visiblePlugins.filter((plugin) => selectedSet.has(plugin.id)).length
   const allVisibleSelected =
@@ -136,6 +139,10 @@ export default function HomeFocus() {
 
   const openPlugin = useCallback(
     (plugin: PluginMeta) => {
+      if (plugin.packageError) {
+        setConfigPlugin(plugin)
+        return
+      }
       if (!plugin.enabled) {
         setPreviewId(plugin.id)
         message.info('请先启用插件')
@@ -263,36 +270,6 @@ export default function HomeFocus() {
 
   return (
     <div className="cbx-workbench">
-      <header className="cbx-workbench-head">
-        <div className="cbx-workbench-heading">
-          <h1>工作台</h1>
-        </div>
-        <div className="cbx-workbench-actions">
-          <Button
-            icon={<ReloadOutlined />}
-            onClick={() => void refresh()}
-            loading={refreshing}
-            disabled={busy}
-          >
-            刷新
-          </Button>
-          <Button icon={<ImportOutlined />} onClick={() => setImportOpen(true)} disabled={busy}>
-            导入插件
-          </Button>
-          <Button
-            type={batchMode ? 'primary' : 'default'}
-            icon={<CheckSquareOutlined />}
-            onClick={() => {
-              setBatchMode((current) => !current)
-              setSelectedIds([])
-            }}
-            disabled={busy}
-          >
-            {batchMode ? '完成管理' : '批量管理'}
-          </Button>
-        </div>
-      </header>
-
       {error && (
         <Alert
           className="cbx-workbench-error"
@@ -327,82 +304,105 @@ export default function HomeFocus() {
       ) : (
         <div className="cbx-workbench-body">
           <section className="cbx-focus-panel ob-surface-card" aria-label="插件简介">
-            <div className="cbx-focus-top">
-              <span>{preview ? `v${preview.version}` : '插件版本'}</span>
-              <span>
-                {String(plugins.findIndex((plugin) => plugin.id === preview?.id) + 1).padStart(
-                  2,
-                  '0'
-                )}{' '}
-                / {plugins.length}
-              </span>
-            </div>
-            {preview && (
+            {!preview ? (
+              <Empty description="试试其他名称或关键词" />
+            ) : (
               <>
-                <div className="cbx-focus-summary">
-                  <h2>{preview.displayName}</h2>
-                  <p>{preview.description || '暂无简介'}</p>
-                </div>
-                <div className="cbx-focus-facts">
-                  <div>
-                    <span>启用状态</span>
-                    <strong>{preview.enabled ? '已启用' : '已停用'}</strong>
-                  </div>
-                  <div>
-                    <span>插件来源</span>
-                    <strong>
-                      {isOfficialPlugin(preview) ? 'CrucibleBox 官方' : preview.author || '第三方'}
-                    </strong>
-                  </div>
-                </div>
-                <div className="cbx-focus-activity">
-                  <strong>任务动态</strong>
-                  <span>
-                    {activeTaskCount > 0 ? `${activeTaskCount} 个任务进行中` : '暂无进行中任务'}
+                <div className="cbx-focus-top">
+                  <span data-ready={preview.enabled && !preview.packageError}>
+                    {preview.packageError ? '需检查' : preview.enabled ? '已启用' : '已停用'}
                   </span>
+                  <span>v{preview.version}</span>
                 </div>
-                <div className="cbx-focus-actions">
-                  {preview.entryRenderer && (
+                <div className="cbx-focus-summary">
+                  <h2>{preview.navigationTitle || preview.displayName}</h2>
+                  <p>{preview.description}</p>
+                  <div className="cbx-focus-actions">
+                    {preview.entryRenderer && !preview.packageError && (
+                      <Button
+                        type="primary"
+                        shape="round"
+                        size="large"
+                        disabled={busy || batchMode}
+                        onClick={() =>
+                          preview.enabled ? openPlugin(preview) : void togglePreviewEnabled()
+                        }
+                      >
+                        {preview.enabled ? '打开插件' : '启用插件'} <ArrowUpOutlined rotate={45} />
+                      </Button>
+                    )}
                     <Button
-                      type="primary"
-                      disabled={!preview.enabled || busy}
-                      onClick={() => openPlugin(preview)}
+                      size="large"
+                      icon={<ControlOutlined />}
+                      disabled={batchMode}
+                      title="插件配置"
+                      aria-label="插件配置"
+                      shape={preview.entryRenderer && !preview.packageError ? 'circle' : 'round'}
+                      onClick={() => setConfigPlugin(preview)}
                     >
-                      打开插件
+                      {preview.packageError
+                        ? '检查与修复'
+                        : !preview.entryRenderer
+                          ? '服务配置'
+                          : null}
+                    </Button>
+                  </div>
+                  {activeTaskCount > 0 && (
+                    <Button type="link" onClick={() => setCurrentPage('tasks')}>
+                      {activeTaskCount} 个任务进行中
                     </Button>
                   )}
-                  <Button
-                    type={preview.entryRenderer ? 'default' : 'primary'}
-                    onClick={() => setConfigPlugin(preview)}
-                  >
-                    {preview.entryRenderer ? '插件配置' : '服务配置'}
-                  </Button>
                 </div>
-                <div className="cbx-focus-utilities">
-                  <Button
-                    type="link"
-                    size="small"
-                    onClick={() => void togglePreviewEnabled()}
-                    disabled={busy}
+                <div className="cbx-focus-foot">
+                  <span>
+                    {isOfficialPlugin(preview) ? (
+                      <>
+                        <SafetyCertificateOutlined /> CrucibleBox 官方
+                      </>
+                    ) : (
+                      preview.author || '第三方'
+                    )}
+                  </span>
+                  <Dropdown
+                    trigger={['click']}
+                    menu={{
+                      items: [
+                        {
+                          key: 'pin',
+                          label: pinned.includes(preview.id) ? '取消固定' : '固定到快捷搜索',
+                          onClick: () => togglePin(preview.id)
+                        },
+                        ...(!preview.packageError && (preview.enabled || !preview.entryRenderer)
+                          ? [
+                              {
+                                key: 'toggle',
+                                label: preview.enabled ? '停用插件' : '启用插件',
+                                onClick: () => void togglePreviewEnabled()
+                              }
+                            ]
+                          : []),
+                        {
+                          key: 'up',
+                          label: '上移',
+                          disabled: plugins[0]?.id === preview.id,
+                          onClick: () => void movePreview(-1)
+                        },
+                        {
+                          key: 'down',
+                          label: '下移',
+                          disabled: plugins.at(-1)?.id === preview.id,
+                          onClick: () => void movePreview(1)
+                        }
+                      ]
+                    }}
                   >
-                    {preview.enabled ? '停用插件' : '启用插件'}
-                  </Button>
-                  <Button
-                    type="link"
-                    size="small"
-                    onClick={() => void movePreview(-1)}
-                    disabled={busy || plugins[0]?.id === preview.id}
-                  >
-                    上移
-                  </Button>
-                  <Button
-                    type="link"
-                    size="small"
-                    onClick={() => void movePreview(1)}
-                    disabled={busy || plugins[plugins.length - 1]?.id === preview.id}
-                  >
-                    下移
-                  </Button>
+                    <Button
+                      aria-label="更多插件操作"
+                      disabled={busy || batchMode}
+                      type="text"
+                      icon={<EllipsisOutlined />}
+                    />
+                  </Dropdown>
                 </div>
               </>
             )}
@@ -411,14 +411,84 @@ export default function HomeFocus() {
           <section className="cbx-directory ob-surface-card" aria-label="已安装插件">
             <div className="cbx-directory-head">
               <div>
-                <strong>插件目录</strong>
+                <strong>插件目录</strong> <span>{visiblePlugins.length}</span>
               </div>
+              {batchMode ? (
+                <Button
+                  type="text"
+                  disabled={busy}
+                  onClick={() => {
+                    setBatchMode(false)
+                    setSelectedIds([])
+                  }}
+                >
+                  完成管理
+                </Button>
+              ) : (
+                <Dropdown
+                  trigger={['click']}
+                  menu={{
+                    items: [
+                      {
+                        key: 'import',
+                        icon: <ImportOutlined />,
+                        label: '导入插件',
+                        onClick: () => setImportOpen(true)
+                      },
+                      {
+                        key: 'batch',
+                        icon: <CheckSquareOutlined />,
+                        label: '批量管理',
+                        onClick: () => {
+                          setSelectedIds([])
+                          setBatchMode(true)
+                        }
+                      },
+                      {
+                        key: 'refresh',
+                        icon: <ReloadOutlined />,
+                        label: '刷新列表',
+                        onClick: () => void refresh()
+                      }
+                    ]
+                  }}
+                >
+                  <Button
+                    type="text"
+                    loading={refreshing}
+                    disabled={busy}
+                    icon={<EllipsisOutlined />}
+                    aria-label="管理插件目录"
+                  />
+                </Dropdown>
+              )}
             </div>
             <div className="cbx-directory-tools">
               <Input
                 prefix={<SearchOutlined />}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
+                onKeyDown={(e) => {
+                  if (e.nativeEvent.isComposing || !preview || busy) return
+                  if (e.key === 'Enter') {
+                    e.preventDefault()
+                    if (batchMode) toggleSelected(preview.id)
+                    else openPlugin(preview)
+                  }
+                  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                    e.preventDefault()
+                    const next =
+                      (visiblePlugins.indexOf(preview) +
+                        (e.key === 'ArrowDown' ? 1 : -1) +
+                        visiblePlugins.length) %
+                      visiblePlugins.length
+                    setPreviewId(visiblePlugins[next].id)
+                    e.currentTarget
+                      .closest('.cbx-directory')
+                      ?.querySelectorAll('.cbx-directory-row')
+                      [next]?.scrollIntoView({ block: 'nearest' })
+                  }
+                }}
                 placeholder="搜索插件"
                 aria-label="搜索插件"
                 allowClear
@@ -453,8 +523,8 @@ export default function HomeFocus() {
                     <PluginDirectoryRow
                       key={plugin.id}
                       id={plugin.id}
-                      reorderDisabled={busy || batchMode}
-                      displayName={plugin.displayName}
+                      reorderDisabled={busy || batchMode || !!query}
+                      displayName={plugin.navigationTitle || plugin.displayName}
                       enabled={plugin.enabled}
                       previewed={preview?.id === plugin.id}
                       batchMode={batchMode}
@@ -502,7 +572,9 @@ export default function HomeFocus() {
                   </Button>
                 </div>
               </div>
-            ) : null}
+            ) : (
+              <div className="cbx-directory-foot">双击或按 Enter 打开插件</div>
+            )}
           </section>
         </div>
       )}

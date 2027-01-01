@@ -1,0 +1,5625 @@
+{
+  "at": "2026-11-17T06:58:07.391Z",
+  "bytes": 46133415036,
+  "groups": [
+    {
+      "path": ".workbench/2.2.0-target",
+      "bytes": 31726043283,
+      "files": 41779
+    },
+    {
+      "path": ".workbench/optional-runtimes",
+      "bytes": 2357363941,
+      "files": 19800
+    },
+    {
+      "path": ".workbench/2.2.0-formal-transition",
+      "bytes": 1991813239,
+      "files": 2090
+    },
+    {
+      "path": ".workbench/updater-transition-target",
+      "bytes": 1285602321,
+      "files": 3100
+    },
+    {
+      "path": ".workbench/temp",
+      "bytes": 834709439,
+      "files": 21640
+    },
+    {
+      "path": ".workbench/2.2.0-final",
+      "bytes": 810692677,
+      "files": 3243
+    },
+    {
+      "path": ".workbench/2.2.0-final-r4",
+      "bytes": 723311699,
+      "files": 2507
+    },
+    {
+      "path": ".workbench/2.2.0-final-r5",
+      "bytes": 530085602,
+      "files": 2057
+    },
+    {
+      "path": ".workbench/2.2.0-p7-beta6",
+      "bytes": 419364588,
+      "files": 2067
+    },
+    {
+      "path": ".workbench/cyclonedx-target",
+      "bytes": 415281021,
+      "files": 1187
+    },
+    {
+      "path": ".workbench/2.2.0-p7-beta5",
+      "bytes": 409518653,
+      "files": 1843
+    },
+    {
+      "path": ".workbench/npm-cache",
+      "bytes": 358927704,
+      "files": 1130
+    },
+    {
+      "path": ".workbench/2.1.1-acceptance",
+      "bytes": 334493109,
+      "files": 753
+    },
+    {
+      "path": ".workbench/2.2.0-completion-beta7",
+      "bytes": 326342723,
+      "files": 655
+    },
+    {
+      "path": ".workbench/2.1.1-p5",
+      "bytes": 293862273,
+      "files": 843
+    },
+    {
+      "path": ".workbench/2.1.1-p7-repair",
+      "bytes": 269866537,
+      "files": 1323
+    },
+    {
+      "path": ".workbench/2.1.1-release-20261105",
+      "bytes": 246555393,
+      "files": 555
+    },
+    {
+      "path": ".workbench/2.1.1-p6",
+      "bytes": 238542938,
+      "files": 450
+    },
+    {
+      "path": "node_modules",
+      "bytes": 217343504,
+      "files": 25971
+    },
+    {
+      "path": ".workbench/2.1.1-red-black-review",
+      "bytes": 215131983,
+      "files": 680
+    },
+    {
+      "path": ".workbench/2.2.0-p4-p5",
+      "bytes": 135715319,
+      "files": 852
+    },
+    {
+      "path": ".workbench/2.1.1-handoff-review",
+      "bytes": 135287047,
+      "files": 585
+    },
+    {
+      "path": ".workbench/2.1.1-direction-review",
+      "bytes": 135221138,
+      "files": 521
+    },
+    {
+      "path": ".workbench/cyclonedx-cargo-home",
+      "bytes": 131463427,
+      "files": 6226
+    },
+    {
+      "path": ".workbench/2.1.1-cutout-theme-review",
+      "bytes": 131056253,
+      "files": 521
+    },
+    {
+      "path": ".workbench/2.1.1-readable-theme-review",
+      "bytes": 130754054,
+      "files": 506
+    },
+    {
+      "path": ".workbench/2.2.0-p0-p3-review",
+      "bytes": 129952377,
+      "files": 850
+    },
+    {
+      "path": ".workbench/2.2.0-p7-beta4",
+      "bytes": 129883626,
+      "files": 943
+    },
+    {
+      "path": ".workbench/2.1.1-theme-review",
+      "bytes": 123774496,
+      "files": 626
+    },
+    {
+      "path": ".git",
+      "bytes": 121839673,
+      "files": 1202
+    },
+    {
+      "path": ".workbench/2.2.0-p6-beta3",
+      "bytes": 101449479,
+      "files": 396
+    },
+    {
+      "path": ".workbench/2.2.0-p6",
+      "bytes": 100207782,
+      "files": 371
+    },
+    {
+      "path": ".workbench/2.2.0-native-sdk-package-target",
+      "bytes": 98015896,
+      "files": 320
+    },
+    {
+      "path": ".workbench/2.2.0-p8-beta6",
+      "bytes": 90347392,
+      "files": 567
+    },
+    {
+      "path": ".workbench/2.2.0-final-r2",
+      "bytes": 81046624,
+      "files": 442
+    },
+    {
+      "path": ".workbench/2.2.0-release-ci",
+      "bytes": 54431028,
+      "files": 105
+    },
+    {
+      "path": "tauri-frontend/node_modules/antd",
+      "bytes": 48376800,
+      "files": 3755
+    },
+    {
+      "path": ".workbench/2.2.0-release-final",
+      "bytes": 27016133,
+      "files": 21
+    },
+    {
+      "path": "tauri-frontend/node_modules/typescript",
+      "bytes": 23625066,
+      "files": 132
+    },
+    {
+      "path": ".workbench/2.2.0-final-r3",
+      "bytes": 22569992,
+      "files": 209
+    },
+    {
+      "path": ".workbench/2.2.0-p7-initial",
+      "bytes": 19340038,
+      "files": 374
+    },
+    {
+      "path": ".workbench/cleanup-20261105",
+      "bytes": 13884060,
+      "files": 13
+    },
+    {
+      "path": "tauri-frontend/node_modules/@ant-design",
+      "bytes": 13703152,
+      "files": 9583
+    },
+    {
+      "path": "tauri-frontend/node_modules/@esbuild",
+      "bytes": 10617862,
+      "files": 3
+    },
+    {
+      "path": ".workbench/p4-pdf-searchable-acceptance",
+      "bytes": 10046386,
+      "files": 4
+    },
+    {
+      "path": ".workbench/p4-main-business",
+      "bytes": 9975011,
+      "files": 134
+    },
+    {
+      "path": "tauri-frontend/node_modules/@babel",
+      "bytes": 8532442,
+      "files": 1048
+    },
+    {
+      "path": "src-tauri/binaries/cruciblebox-plugin-host-x86_64-pc-windows-msvc.exe",
+      "bytes": 7472640,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-office-text-order",
+      "bytes": 7105724,
+      "files": 1253
+    },
+    {
+      "path": ".workbench/p4-pdf-acceptance",
+      "bytes": 6541798,
+      "files": 21
+    },
+    {
+      "path": ".workbench/build-tools",
+      "bytes": 5667918,
+      "files": 3
+    },
+    {
+      "path": "tauri-frontend/node_modules/@rollup",
+      "bytes": 4656707,
+      "files": 6
+    },
+    {
+      "path": "tauri-frontend/node_modules/react-dom",
+      "bytes": 4513549,
+      "files": 32
+    },
+    {
+      "path": "src-tauri/binaries/cruciblebox-plugin-host-x86_64-pc-windows-gnu.exe",
+      "bytes": 3557376,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/rollup",
+      "bytes": 2851905,
+      "files": 27
+    },
+    {
+      "path": "tauri-frontend/node_modules/vite",
+      "bytes": 2663493,
+      "files": 35
+    },
+    {
+      "path": ".workbench/p4-cjk-font-acceptance",
+      "bytes": 2353929,
+      "files": 417
+    },
+    {
+      "path": ".workbench/p4-pdf-docx-acceptance",
+      "bytes": 2057661,
+      "files": 156
+    },
+    {
+      "path": "tauri-frontend/dist/assets",
+      "bytes": 1970386,
+      "files": 26
+    },
+    {
+      "path": ".workbench/p4-basic-ocr",
+      "bytes": 1539269,
+      "files": 46
+    },
+    {
+      "path": "tauri-frontend/node_modules/caniuse-lite",
+      "bytes": 1459825,
+      "files": 841
+    },
+    {
+      "path": "tauri-frontend/node_modules/@dnd-kit",
+      "bytes": 1409514,
+      "files": 244
+    },
+    {
+      "path": ".workbench/p4-image-docx-acceptance",
+      "bytes": 1304865,
+      "files": 160
+    },
+    {
+      "path": "tauri-frontend/node_modules/csstype",
+      "bytes": 1253449,
+      "files": 5
+    },
+    {
+      "path": ".workbench/p4-document-renderer.js",
+      "bytes": 1245571,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/icons/openbox-neon-chromakey.png",
+      "bytes": 1194699,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-writer-acceptance",
+      "bytes": 1132449,
+      "files": 157
+    },
+    {
+      "path": ".workbench/p4-docx-work-acceptance",
+      "bytes": 1059609,
+      "files": 152
+    },
+    {
+      "path": ".workbench/p3-document-engine-renderer.js",
+      "bytes": 1047824,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/pinyin-pro",
+      "bytes": 950223,
+      "files": 67
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-picker",
+      "bytes": 899414,
+      "files": 569
+    },
+    {
+      "path": ".workbench/p4-slide-acceptance",
+      "bytes": 875116,
+      "files": 197
+    },
+    {
+      "path": ".workbench/p4-workflow-acceptance",
+      "bytes": 836572,
+      "files": 146
+    },
+    {
+      "path": "build",
+      "bytes": 781399,
+      "files": 3
+    },
+    {
+      "path": ".workbench/p3-diary-renderer.js",
+      "bytes": 777430,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/@rc-component",
+      "bytes": 749230,
+      "files": 422
+    },
+    {
+      "path": "tauri-frontend/node_modules/@tauri-apps",
+      "bytes": 744509,
+      "files": 80
+    },
+    {
+      "path": "tauri-frontend/node_modules/dayjs",
+      "bytes": 680086,
+      "files": 451
+    },
+    {
+      "path": "artifacts",
+      "bytes": 621913,
+      "files": 41
+    },
+    {
+      "path": ".workbench/2.2.0-p8-beta5",
+      "bytes": 482378,
+      "files": 2
+    },
+    {
+      "path": "tauri-frontend/node_modules/@jridgewell",
+      "bytes": 440052,
+      "files": 150
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-table",
+      "bytes": 418213,
+      "files": 200
+    },
+    {
+      "path": ".workbench/2.1.1-p7-review",
+      "bytes": 375027,
+      "files": 13
+    },
+    {
+      "path": ".workbench/de-p3-renderer.js",
+      "bytes": 368532,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-tree",
+      "bytes": 358780,
+      "files": 68
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-select",
+      "bytes": 344944,
+      "files": 137
+    },
+    {
+      "path": "docs",
+      "bytes": 336466,
+      "files": 48
+    },
+    {
+      "path": ".workbench/p1-acceptance",
+      "bytes": 326371,
+      "files": 11
+    },
+    {
+      "path": "src-tauri/gen/schemas",
+      "bytes": 325990,
+      "files": 4
+    },
+    {
+      "path": ".workbench/p3-unienv-renderer.js",
+      "bytes": 322965,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/react",
+      "bytes": 318101,
+      "files": 20
+    },
+    {
+      "path": ".workbench/p3-gif-editor-renderer.js",
+      "bytes": 302962,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-turntable-renderer.js",
+      "bytes": 302487,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-archive-extractor-renderer.js",
+      "bytes": 290789,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-field-form",
+      "bytes": 280821,
+      "files": 71
+    },
+    {
+      "path": ".workbench/2.2.0-p1",
+      "bytes": 266668,
+      "files": 70
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-menu",
+      "bytes": 256498,
+      "files": 114
+    },
+    {
+      "path": "scripts",
+      "bytes": 245460,
+      "files": 44
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-util",
+      "bytes": 243316,
+      "files": 189
+    },
+    {
+      "path": "tauri-frontend/node_modules/json5",
+      "bytes": 235198,
+      "files": 20
+    },
+    {
+      "path": ".workbench/2.2.0-verification",
+      "bytes": 231554,
+      "files": 53
+    },
+    {
+      "path": "src-tauri/crates/next2-protocol",
+      "bytes": 220358,
+      "files": 8
+    },
+    {
+      "path": "tauri-frontend/node_modules/postcss",
+      "bytes": 217775,
+      "files": 55
+    },
+    {
+      "path": ".workbench/p4-paper-acceptance",
+      "bytes": 216080,
+      "files": 5
+    },
+    {
+      "path": "tauri-frontend/node_modules/electron-to-chromium",
+      "bytes": 197639,
+      "files": 12
+    },
+    {
+      "path": "src-tauri/vendor/cookie",
+      "bytes": 195369,
+      "files": 18
+    },
+    {
+      "path": ".workbench/p4-docx-acceptance",
+      "bytes": 193749,
+      "files": 6
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 188901,
+      "files": 1
+    },
+    {
+      "path": "contracts",
+      "bytes": 188811,
+      "files": 4
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-cascader",
+      "bytes": 180909,
+      "files": 95
+    },
+    {
+      "path": "packages/cruciblebox-next2-api/src",
+      "bytes": 179683,
+      "files": 6
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-tree-select",
+      "bytes": 179293,
+      "files": 77
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-tabs",
+      "bytes": 176519,
+      "files": 84
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-slider",
+      "bytes": 173163,
+      "files": 68
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-pagination",
+      "bytes": 165737,
+      "files": 309
+    },
+    {
+      "path": "tauri-frontend/node_modules/@types",
+      "bytes": 162989,
+      "files": 21
+    },
+    {
+      "path": ".workbench/p4-mc-renderer.js",
+      "bytes": 161614,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-image",
+      "bytes": 158829,
+      "files": 72
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-virtual-list",
+      "bytes": 148351,
+      "files": 87
+    },
+    {
+      "path": "tauri-frontend/node_modules/resize-observer-polyfill",
+      "bytes": 147320,
+      "files": 23
+    },
+    {
+      "path": "src-tauri/crates/repository",
+      "bytes": 147293,
+      "files": 8
+    },
+    {
+      "path": "tauri-frontend/node_modules/source-map-js",
+      "bytes": 142723,
+      "files": 18
+    },
+    {
+      "path": "tauri-frontend/node_modules/stylis",
+      "bytes": 142708,
+      "files": 16
+    },
+    {
+      "path": "src-tauri/src/next2_host",
+      "bytes": 140931,
+      "files": 12
+    },
+    {
+      "path": "src-tauri/Cargo.lock",
+      "bytes": 140371,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/esbuild",
+      "bytes": 135343,
+      "files": 7
+    },
+    {
+      "path": "tauri-frontend/node_modules/baseline-browser-mapping",
+      "bytes": 134395,
+      "files": 9
+    },
+    {
+      "path": ".workbench/p4-text-renderer-metafile.json",
+      "bytes": 113328,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/src/pages",
+      "bytes": 112298,
+      "files": 7
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-motion",
+      "bytes": 106717,
+      "files": 55
+    },
+    {
+      "path": ".workbench/p4-ocr-bridge",
+      "bytes": 105697,
+      "files": 13
+    },
+    {
+      "path": "tauri-frontend/package-lock.json",
+      "bytes": 102535,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/src/components",
+      "bytes": 102524,
+      "files": 18
+    },
+    {
+      "path": "tauri-frontend/node_modules/compute-scroll-into-view",
+      "bytes": 95312,
+      "files": 9
+    },
+    {
+      "path": "tauri-frontend/node_modules/zustand",
+      "bytes": 95173,
+      "files": 52
+    },
+    {
+      "path": ".workbench/p4-long-main",
+      "bytes": 94511,
+      "files": 6
+    },
+    {
+      "path": "tests",
+      "bytes": 93396,
+      "files": 24
+    },
+    {
+      "path": "tauri-frontend/node_modules/scheduler",
+      "bytes": 93383,
+      "files": 17
+    },
+    {
+      "path": "src-tauri/crates/next2-runtime",
+      "bytes": 93300,
+      "files": 13
+    },
+    {
+      "path": "tauri-frontend/node_modules/picomatch",
+      "bytes": 92989,
+      "files": 10
+    },
+    {
+      "path": "tauri-frontend/node_modules/tslib",
+      "bytes": 90359,
+      "files": 14
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-notification",
+      "bytes": 89318,
+      "files": 37
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-upload",
+      "bytes": 87970,
+      "files": 35
+    },
+    {
+      "path": ".workbench/infix-postfix-20261107",
+      "bytes": 85200,
+      "files": 4
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-input-number",
+      "bytes": 81560,
+      "files": 28
+    },
+    {
+      "path": "src-tauri/crates/task-runtime",
+      "bytes": 78664,
+      "files": 6
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-mentions",
+      "bytes": 78552,
+      "files": 35
+    },
+    {
+      "path": "src-tauri/src/install.rs",
+      "bytes": 78404,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-publication-error",
+      "bytes": 77413,
+      "files": 5
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-dialog",
+      "bytes": 77412,
+      "files": 45
+    },
+    {
+      "path": "tauri-frontend/node_modules/.package-lock.json",
+      "bytes": 77339,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/src/commands.rs",
+      "bytes": 76650,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-input",
+      "bytes": 73862,
+      "files": 33
+    },
+    {
+      "path": "tauri-frontend/node_modules/browserslist",
+      "bytes": 71444,
+      "files": 11
+    },
+    {
+      "path": "tauri-frontend/node_modules/throttle-debounce",
+      "bytes": 68632,
+      "files": 13
+    },
+    {
+      "path": "tauri-frontend/node_modules/semver",
+      "bytes": 68343,
+      "files": 6
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-textarea",
+      "bytes": 61356,
+      "files": 25
+    },
+    {
+      "path": "tauri-frontend/node_modules/node-releases",
+      "bytes": 61286,
+      "files": 5
+    },
+    {
+      "path": "tauri-frontend/node_modules/@vitejs",
+      "bytes": 60271,
+      "files": 8
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-drawer",
+      "bytes": 59629,
+      "files": 32
+    },
+    {
+      "path": "src-tauri/src/install_next2_tests.rs",
+      "bytes": 59344,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/src/manifest.rs",
+      "bytes": 59308,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-overflow",
+      "bytes": 58803,
+      "files": 32
+    },
+    {
+      "path": "tauri-frontend/node_modules/react-refresh",
+      "bytes": 58408,
+      "files": 9
+    },
+    {
+      "path": "src-tauri/src/journal.rs",
+      "bytes": 58167,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/src/next2_host.rs",
+      "bytes": 57658,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-tooltip",
+      "bytes": 56233,
+      "files": 23
+    },
+    {
+      "path": ".workbench/p4-qpdf-help.txt",
+      "bytes": 56156,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/fdir",
+      "bytes": 53291,
+      "files": 7
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-collapse",
+      "bytes": 52402,
+      "files": 28
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-progress",
+      "bytes": 52266,
+      "files": 35
+    },
+    {
+      "path": "src-tauri/crates/file-publication",
+      "bytes": 51869,
+      "files": 4
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-segmented",
+      "bytes": 50038,
+      "files": 14
+    },
+    {
+      "path": "src-tauri/src/install_next3_services_tests.rs",
+      "bytes": 49290,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-steps",
+      "bytes": 48272,
+      "files": 20
+    },
+    {
+      "path": "tsconfig.node.tsbuildinfo",
+      "bytes": 47063,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/src/transaction.rs",
+      "bytes": 44843,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/scroll-into-view-if-needed",
+      "bytes": 44784,
+      "files": 10
+    },
+    {
+      "path": "tauri-frontend/src/styles",
+      "bytes": 44208,
+      "files": 6
+    },
+    {
+      "path": ".workbench/infix-answer-20261107",
+      "bytes": 43966,
+      "files": 2
+    },
+    {
+      "path": ".workbench/2.2.0-p3",
+      "bytes": 43185,
+      "files": 30
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-dropdown",
+      "bytes": 43056,
+      "files": 24
+    },
+    {
+      "path": "tauri-frontend/node_modules/debug",
+      "bytes": 42793,
+      "files": 7
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-rate",
+      "bytes": 40563,
+      "files": 24
+    },
+    {
+      "path": "src-tauri/crates/next-data",
+      "bytes": 40138,
+      "files": 5
+    },
+    {
+      "path": "tauri-frontend/node_modules/tinyglobby",
+      "bytes": 39288,
+      "files": 7
+    },
+    {
+      "path": "src-tauri/icons/openbox-neon-1024.png",
+      "bytes": 39165,
+      "files": 1
+    },
+    {
+      "path": "shared",
+      "bytes": 36983,
+      "files": 11
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-resize-observer",
+      "bytes": 36516,
+      "files": 25
+    },
+    {
+      "path": "src-tauri/crates/task-core",
+      "bytes": 36507,
+      "files": 5
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 33946,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-security-acceptance",
+      "bytes": 33518,
+      "files": 9
+    },
+    {
+      "path": "src-tauri/crates/task-store",
+      "bytes": 32764,
+      "files": 4
+    },
+    {
+      "path": "tauri-frontend/node_modules/jsesc",
+      "bytes": 32280,
+      "files": 6
+    },
+    {
+      "path": "src-tauri/src/network_policy.rs",
+      "bytes": 31745,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-backend-session-native-gates-final.log",
+      "bytes": 31098,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/src/store",
+      "bytes": 30671,
+      "files": 4
+    },
+    {
+      "path": ".workbench/p2-native-gates.log",
+      "bytes": 29299,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/gensync",
+      "bytes": 28891,
+      "files": 7
+    },
+    {
+      "path": ".workbench/p1-session-native-gates.log",
+      "bytes": 28581,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/cruciblebox-plugin-host/src",
+      "bytes": 28362,
+      "files": 4
+    },
+    {
+      "path": ".workbench/2.2.0-p2",
+      "bytes": 28221,
+      "files": 11
+    },
+    {
+      "path": "packages/cruciblebox-next2-build/cli.mjs",
+      "bytes": 27563,
+      "files": 1
+    },
+    {
+      "path": ".github",
+      "bytes": 27094,
+      "files": 4
+    },
+    {
+      "path": "tauri-frontend/node_modules/@rolldown",
+      "bytes": 26450,
+      "files": 6
+    },
+    {
+      "path": ".workbench/p4-sheet-acceptance",
+      "bytes": 26025,
+      "files": 5
+    },
+    {
+      "path": ".workbench/p1-followup-native-gates.log",
+      "bytes": 25351,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/nanoid",
+      "bytes": 25198,
+      "files": 25
+    },
+    {
+      "path": "tauri-frontend/node_modules/react-is",
+      "bytes": 24013,
+      "files": 8
+    },
+    {
+      "path": "tauri-frontend/node_modules/classnames",
+      "bytes": 23581,
+      "files": 10
+    },
+    {
+      "path": "src-tauri/src/plugin_session.rs",
+      "bytes": 22731,
+      "files": 1
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 22590,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/icons/icon.ico",
+      "bytes": 22337,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/@emotion",
+      "bytes": 22313,
+      "files": 28
+    },
+    {
+      "path": "tauri-frontend/node_modules/.bin",
+      "bytes": 21455,
+      "files": 42
+    },
+    {
+      "path": ".workbench/p0-backend-registry-audit.json",
+      "bytes": 20968,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-switch",
+      "bytes": 20546,
+      "files": 8
+    },
+    {
+      "path": "tauri-frontend/node_modules/rc-checkbox",
+      "bytes": 20513,
+      "files": 8
+    },
+    {
+      "path": "tauri-frontend/src/api",
+      "bytes": 20030,
+      "files": 2
+    },
+    {
+      "path": "src-tauri/src/plugin_protocol.rs",
+      "bytes": 19836,
+      "files": 1
+    },
+    {
+      "path": "packages/cruciblebox-next2-native/src",
+      "bytes": 19489,
+      "files": 2
+    },
+    {
+      "path": ".workbench/p4-pdf-epub-acceptance",
+      "bytes": 18908,
+      "files": 6
+    },
+    {
+      "path": "src-tauri/src/main.rs",
+      "bytes": 17862,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/update-browserslist-db",
+      "bytes": 17504,
+      "files": 8
+    },
+    {
+      "path": "src-tauri/src/next2_resources.rs",
+      "bytes": 17461,
+      "files": 1
+    },
+    {
+      "path": ".workbench/document-native-tests.log",
+      "bytes": 16980,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-host-test.log",
+      "bytes": 16829,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/src/theme_assets.rs",
+      "bytes": 16787,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-host-test.log",
+      "bytes": 16464,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/src/features",
+      "bytes": 16380,
+      "files": 6
+    },
+    {
+      "path": "src-tauri/src/archive.rs",
+      "bytes": 16350,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-task-result-final-gates.log",
+      "bytes": 16235,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/convert-source-map",
+      "bytes": 15854,
+      "files": 4
+    },
+    {
+      "path": "tauri-frontend/node_modules/lru-cache",
+      "bytes": 15714,
+      "files": 4
+    },
+    {
+      "path": ".workbench/p4-image-related-regression.log",
+      "bytes": 15321,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/copy-to-clipboard",
+      "bytes": 15135,
+      "files": 8
+    },
+    {
+      "path": "tauri-frontend/node_modules/js-tokens",
+      "bytes": 15069,
+      "files": 5
+    },
+    {
+      "path": "src-tauri/icons/openbox-neon-512.png",
+      "bytes": 14825,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/yallist",
+      "bytes": 14766,
+      "files": 5
+    },
+    {
+      "path": "src-tauri/src/host_task.rs",
+      "bytes": 14519,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-pause-commit-gates.log",
+      "bytes": 14189,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-size-acceptance",
+      "bytes": 14141,
+      "files": 7
+    },
+    {
+      "path": ".workbench/p1-backend-session-native-gates.log",
+      "bytes": 13962,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/cruciblebox-plugin-host/Cargo.lock",
+      "bytes": 13535,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-task-result-gates.log",
+      "bytes": 13342,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-clippy-closure.log",
+      "bytes": 12984,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/src/assets",
+      "bytes": 12963,
+      "files": 4
+    },
+    {
+      "path": ".workbench/p4-main-clippy-final.log",
+      "bytes": 12854,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/escalade",
+      "bytes": 12385,
+      "files": 11
+    },
+    {
+      "path": ".workbench/p5-navigation-native-gates.log",
+      "bytes": 12383,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-session-host-tests.log",
+      "bytes": 11962,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p7-repair-host-tests.log",
+      "bytes": 11893,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-related-tests-final.log",
+      "bytes": 11717,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/src/retired_backend.rs",
+      "bytes": 11601,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-native-tests.log",
+      "bytes": 11350,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-office-native-tests.log",
+      "bytes": 11304,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-host-check.log",
+      "bytes": 11075,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-cargo-check.log",
+      "bytes": 11071,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-unienv-config-gates.log",
+      "bytes": 11005,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-qpdf-sample.json",
+      "bytes": 10813,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/src/install_cleanup.rs",
+      "bytes": 10670,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-fixed-theme-compiler.mjs",
+      "bytes": 10661,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-preset-input.mjs",
+      "bytes": 10595,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/src/next_frame_runtime.js",
+      "bytes": 10297,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/src/output_transaction.rs",
+      "bytes": 10288,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-native-library-pdfium-tests.log",
+      "bytes": 9863,
+      "files": 1
+    },
+    {
+      "path": ".workbench/extract-optional-runtimes.py",
+      "bytes": 9832,
+      "files": 1
+    },
+    {
+      "path": ".workbench/export-npm-check.log",
+      "bytes": 9803,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-work-library-regression.log",
+      "bytes": 9800,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-related-tests.log",
+      "bytes": 9743,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/src/data_dir.rs",
+      "bytes": 9740,
+      "files": 1
+    },
+    {
+      "path": "packages/cruciblebox-next2-ui/src",
+      "bytes": 9517,
+      "files": 2
+    },
+    {
+      "path": ".workbench/p1-backend-session-npm-check.log",
+      "bytes": 9505,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-session-check.log",
+      "bytes": 9501,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-navigation-check-final.log",
+      "bytes": 9388,
+      "files": 1
+    },
+    {
+      "path": "packages/cruciblebox-next2-api/test",
+      "bytes": 9346,
+      "files": 4
+    },
+    {
+      "path": "tauri-frontend/src/hooks",
+      "bytes": 9208,
+      "files": 3
+    },
+    {
+      "path": ".workbench/p3-libreoffice-duplicate-records.json",
+      "bytes": 8930,
+      "files": 1
+    },
+    {
+      "path": ".workbench/verify-p4-main-outputs.py",
+      "bytes": 8739,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-npm-check.log",
+      "bytes": 8699,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-npm-check.log",
+      "bytes": 8605,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/src/next_renderer.rs",
+      "bytes": 8604,
+      "files": 1
+    },
+    {
+      "path": ".workbench/export-npm-check-permitted.log",
+      "bytes": 8599,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-editor-dependency-metadata.json",
+      "bytes": 8447,
+      "files": 1
+    },
+    {
+      "path": ".workbench/qpdf-job-help.json",
+      "bytes": 8325,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-native-tests-final.log",
+      "bytes": 8270,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-office-native-tests-normal.log",
+      "bytes": 8244,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/src/utils",
+      "bytes": 7807,
+      "files": 4
+    },
+    {
+      "path": ".workbench/p4-docx-format-component-tests.log",
+      "bytes": 7720,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/src/next2_files.rs",
+      "bytes": 7661,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-tiff-acceptance",
+      "bytes": 7627,
+      "files": 11
+    },
+    {
+      "path": ".workbench/p5-task-result-check.log",
+      "bytes": 7566,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-work-regression-final.log",
+      "bytes": 7502,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/icons/openbox-neon-256.png",
+      "bytes": 7250,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-backend-session-npm-check-final.log",
+      "bytes": 7116,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-navigation-check-permitted.log",
+      "bytes": 7115,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-session-check-final.log",
+      "bytes": 7113,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-rust-gates.json",
+      "bytes": 7088,
+      "files": 1
+    },
+    {
+      "path": ".workbench/test-tls",
+      "bytes": 6989,
+      "files": 5
+    },
+    {
+      "path": "src-tauri/src/marketplace_download.rs",
+      "bytes": 6970,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p2-npm-check.log",
+      "bytes": 6930,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/src/layouts",
+      "bytes": 6874,
+      "files": 1
+    },
+    {
+      "path": ".workbench/verify-p4-image-docx.py",
+      "bytes": 6862,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-native-library-tests.log",
+      "bytes": 6798,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-followup-npm-check.log",
+      "bytes": 6746,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-npm-check.log",
+      "bytes": 6746,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/ms",
+      "bytes": 6721,
+      "files": 4
+    },
+    {
+      "path": ".workbench/release-rust-gates.json",
+      "bytes": 6633,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-scan-acceptance",
+      "bytes": 6603,
+      "files": 11
+    },
+    {
+      "path": "tauri-frontend/src/App.tsx",
+      "bytes": 6520,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/picocolors",
+      "bytes": 6373,
+      "files": 7
+    },
+    {
+      "path": "src-tauri/src/marketplace_transport.rs",
+      "bytes": 6361,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-stamp-clippy.log",
+      "bytes": 6257,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-office-final-clippy.log",
+      "bytes": 6135,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/json2mq",
+      "bytes": 6036,
+      "files": 6
+    },
+    {
+      "path": ".workbench/p4-qpdf-json-help.txt",
+      "bytes": 6007,
+      "files": 1
+    },
+    {
+      "path": "packages/cruciblebox-next2-api/README.md",
+      "bytes": 5998,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-clippy-final.log",
+      "bytes": 5849,
+      "files": 1
+    },
+    {
+      "path": "package.json",
+      "bytes": 5843,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/loose-envify",
+      "bytes": 5814,
+      "files": 8
+    },
+    {
+      "path": ".workbench/p4-office-components-clippy.log",
+      "bytes": 5727,
+      "files": 1
+    },
+    {
+      "path": ".workbench/document-clippy.log",
+      "bytes": 5590,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-native-clippy.log",
+      "bytes": 5588,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-document-native-library-tests.log",
+      "bytes": 5577,
+      "files": 1
+    },
+    {
+      "path": ".workbench/prepare-p1-acceptance.mjs",
+      "bytes": 5473,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p0-library-regressions-normal-permissions.log",
+      "bytes": 5405,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/src/theme",
+      "bytes": 5341,
+      "files": 4
+    },
+    {
+      "path": ".workbench/completion-format-final.log",
+      "bytes": 5217,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-format-release.log",
+      "bytes": 5196,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-format.log",
+      "bytes": 5180,
+      "files": 1
+    },
+    {
+      "path": ".workbench/refactor-document-workspace.mjs",
+      "bytes": 5097,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-enhancement-tests.log",
+      "bytes": 5042,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-services-boundaries.log",
+      "bytes": 5027,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-websocket-proxy.log",
+      "bytes": 5018,
+      "files": 1
+    },
+    {
+      "path": ".workbench/verify-p4-workflow.py",
+      "bytes": 4987,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p0-pdf-plan-tests.log",
+      "bytes": 4982,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-host-clippy.log",
+      "bytes": 4866,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-epub-pure-regression.log",
+      "bytes": 4773,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-image-tests.log",
+      "bytes": 4753,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-file-check.log",
+      "bytes": 4719,
+      "files": 1
+    },
+    {
+      "path": ".workbench/verify-p4-pdf-docx.py",
+      "bytes": 4687,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/src/next2_install.rs",
+      "bytes": 4675,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-builtin-task.log",
+      "bytes": 4656,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-host-release.log",
+      "bytes": 4587,
+      "files": 1
+    },
+    {
+      "path": ".workbench/verify-p4-cjk-font.py",
+      "bytes": 4496,
+      "files": 1
+    },
+    {
+      "path": ".workbench/probe-libreoffice-uno.py",
+      "bytes": 4409,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-format.log",
+      "bytes": 4323,
+      "files": 1
+    },
+    {
+      "path": ".workbench/qpdf-password-shape-probe.pdf",
+      "bytes": 4248,
+      "files": 1
+    },
+    {
+      "path": ".workbench/qpdf-arg-stdin-probe.pdf",
+      "bytes": 4245,
+      "files": 1
+    },
+    {
+      "path": ".workbench/audit-backend-registry.py",
+      "bytes": 4242,
+      "files": 1
+    },
+    {
+      "path": "packages/cruciblebox-next2-api/examples",
+      "bytes": 4184,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/string-convert",
+      "bytes": 4142,
+      "files": 10
+    },
+    {
+      "path": ".workbench/completion-provider-python.log",
+      "bytes": 4106,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-native-worker-clippy.log",
+      "bytes": 4090,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-services-current.log",
+      "bytes": 4089,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-runtime-check.log",
+      "bytes": 4073,
+      "files": 1
+    },
+    {
+      "path": ".workbench/update-theme-contract.mjs",
+      "bytes": 4025,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-websocket-proxy-tls.log",
+      "bytes": 4018,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/cruciblebox-plugin-host/host-sim.mjs",
+      "bytes": 4008,
+      "files": 1
+    },
+    {
+      "path": ".workbench/verify-p4-slides.py",
+      "bytes": 3888,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-build.log",
+      "bytes": 3860,
+      "files": 1
+    },
+    {
+      "path": ".workbench/prepare-p2-acceptance.mjs",
+      "bytes": 3816,
+      "files": 1
+    },
+    {
+      "path": ".workbench/run-p4-sheets-direct.py",
+      "bytes": 3804,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/icons/openbox-neon-128.png",
+      "bytes": 3794,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-host-check-msvc.log",
+      "bytes": 3759,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-ocr-document-model.mjs",
+      "bytes": 3716,
+      "files": 1
+    },
+    {
+      "path": ".workbench/diagnose-office-text-order.py",
+      "bytes": 3620,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p0-library-regressions.log",
+      "bytes": 3589,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-writer-closure.log",
+      "bytes": 3519,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p0-backend-dependency-tree.txt",
+      "bytes": 3513,
+      "files": 1
+    },
+    {
+      "path": ".workbench/probe-office-cjk-font.py",
+      "bytes": 3511,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-conversion-tools-tests.log",
+      "bytes": 3458,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-library-tests.log",
+      "bytes": 3424,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/src/next_backend.rs",
+      "bytes": 3389,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-epub-worker-order.log",
+      "bytes": 3386,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-host-clippy.log",
+      "bytes": 3383,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-sdk-network.log",
+      "bytes": 3371,
+      "files": 1
+    },
+    {
+      "path": ".workbench/probe-p4-sheet-worker.py",
+      "bytes": 3333,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/node_modules/toggle-selection",
+      "bytes": 3320,
+      "files": 6
+    },
+    {
+      "path": ".workbench/verify-p4-pdf-searchable.py",
+      "bytes": 3309,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-rust-gates.ps1",
+      "bytes": 3292,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-build-default-target.log",
+      "bytes": 3270,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-epub-component.log",
+      "bytes": 3260,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-resume-test.log",
+      "bytes": 3189,
+      "files": 1
+    },
+    {
+      "path": ".workbench/adapt-p4-plugin-frames.mjs",
+      "bytes": 3178,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-native-final.log",
+      "bytes": 3115,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-sdk-tests.log",
+      "bytes": 3100,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-epub-worker-final.log",
+      "bytes": 3088,
+      "files": 1
+    },
+    {
+      "path": "packages/cruciblebox-next2-build/README.md",
+      "bytes": 3040,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-network-integration.log",
+      "bytes": 3032,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-runtime-protocol.log",
+      "bytes": 3018,
+      "files": 1
+    },
+    {
+      "path": "packages/cruciblebox-next2-native/examples",
+      "bytes": 3001,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-backend-source-check.log",
+      "bytes": 2990,
+      "files": 1
+    },
+    {
+      "path": ".workbench/verify-p4-pdf-epub.py",
+      "bytes": 2983,
+      "files": 1
+    },
+    {
+      "path": "packages/cruciblebox-next2-native/README.md",
+      "bytes": 2944,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-protocol.log",
+      "bytes": 2938,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-tools-clippy.log",
+      "bytes": 2934,
+      "files": 1
+    },
+    {
+      "path": ".workbench/download-optional-runtimes.py",
+      "bytes": 2916,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-frontend-build.log",
+      "bytes": 2878,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-frontend-build.log",
+      "bytes": 2849,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-worker-tests.log",
+      "bytes": 2802,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-text-bundled-dependencies.json",
+      "bytes": 2743,
+      "files": 1
+    },
+    {
+      "path": ".workbench/verify-p4-scan.py",
+      "bytes": 2732,
+      "files": 1
+    },
+    {
+      "path": ".workbench/verify-p4-paper.py",
+      "bytes": 2726,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p2-assets-tests.log",
+      "bytes": 2720,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-backend-session-native-gates-final.ps1",
+      "bytes": 2713,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/src/platform_storage.rs",
+      "bytes": 2707,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-session-frontend-build.log",
+      "bytes": 2698,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-backend-session-frontend-build.log",
+      "bytes": 2697,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p2-build.log",
+      "bytes": 2697,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-navigation-build-permitted.log",
+      "bytes": 2697,
+      "files": 1
+    },
+    {
+      "path": "packages/cruciblebox-next2-native/Cargo.lock",
+      "bytes": 2681,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-spreadsheet-worker-tests.log",
+      "bytes": 2664,
+      "files": 1
+    },
+    {
+      "path": ".workbench/bundle-p4-text-editor.mjs",
+      "bytes": 2648,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-followup-frontend-build.log",
+      "bytes": 2621,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-frontend-build.log",
+      "bytes": 2621,
+      "files": 1
+    },
+    {
+      "path": ".workbench/verify-p4-writer.py",
+      "bytes": 2556,
+      "files": 1
+    },
+    {
+      "path": ".workbench/verify-p4-pdf.py",
+      "bytes": 2554,
+      "files": 1
+    },
+    {
+      "path": ".workbench/verify-p4-sheets.py",
+      "bytes": 2515,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p2-clippy.log",
+      "bytes": 2512,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-uno-probe.log",
+      "bytes": 2511,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-provider-check.log",
+      "bytes": 2491,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-host-build.log",
+      "bytes": 2457,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-writer-permitted.log",
+      "bytes": 2452,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-theme-tests.log",
+      "bytes": 2445,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/Cargo.toml",
+      "bytes": 2420,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-task-runtime-final.log",
+      "bytes": 2419,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-backend-session-native-gates.ps1",
+      "bytes": 2413,
+      "files": 1
+    },
+    {
+      "path": ".workbench/read-optional-runtime-catalog.py",
+      "bytes": 2403,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-acceptance",
+      "bytes": 2317,
+      "files": 3
+    },
+    {
+      "path": ".workbench/release-workflow-watch.log",
+      "bytes": 2292,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-websocket-check.log",
+      "bytes": 2284,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-paper-component-final.log",
+      "bytes": 2284,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-docx-component-check.log",
+      "bytes": 2260,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/src/themeCache.ts",
+      "bytes": 2257,
+      "files": 1
+    },
+    {
+      "path": ".workbench/verify-p4-docx.py",
+      "bytes": 2254,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-spreadsheet-build.log",
+      "bytes": 2251,
+      "files": 1
+    },
+    {
+      "path": ".workbench/refactor-image-loading.mjs",
+      "bytes": 2237,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-provider-failure.log",
+      "bytes": 2228,
+      "files": 1
+    },
+    {
+      "path": ".workbench/verify-p4-pdf-security.py",
+      "bytes": 2216,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p2-native-gates.ps1",
+      "bytes": 2201,
+      "files": 1
+    },
+    {
+      "path": ".workbench/verify-p4-image-size.py",
+      "bytes": 2183,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p0-pdf-prototype-check.log",
+      "bytes": 2170,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "bytes": 2163,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-protocol-initial.log",
+      "bytes": 2155,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p0-real-pdf-prototype.log",
+      "bytes": 2149,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-repository-test.log",
+      "bytes": 2142,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-repository-test.log",
+      "bytes": 2142,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-shared-python.log",
+      "bytes": 2132,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-file-integration.log",
+      "bytes": 2131,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-security-protocol-regression.log",
+      "bytes": 2131,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-enhancement-check.log",
+      "bytes": 2111,
+      "files": 1
+    },
+    {
+      "path": ".workbench/verify-p4-docx-format.py",
+      "bytes": 2109,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-backend-clippy.log",
+      "bytes": 2088,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-task-runtime-recovery-test.log",
+      "bytes": 2066,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-runtime-shared-final.log",
+      "bytes": 2056,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-process-final.log",
+      "bytes": 2050,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-outcome-repository-tests.log",
+      "bytes": 2050,
+      "files": 1
+    },
+    {
+      "path": ".workbench/make-p4-slides.py",
+      "bytes": 2046,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-libreoffice-runtime-tests.log",
+      "bytes": 2045,
+      "files": 1
+    },
+    {
+      "path": ".workbench/make-p4-pdf.py",
+      "bytes": 2008,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-stamp-check.log",
+      "bytes": 1989,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-task-runtime-test.log",
+      "bytes": 1984,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-spreadsheet-external-path-retest.log",
+      "bytes": 1984,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-presentation-worker-tests.log",
+      "bytes": 1983,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-spreadsheet-profile-init-retest.log",
+      "bytes": 1983,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-task-runtime-test.log",
+      "bytes": 1965,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/icons/openbox-neon-64.png",
+      "bytes": 1960,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-docx-protocol-final.log",
+      "bytes": 1950,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-task-result-check-final.log",
+      "bytes": 1915,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-next2-runtime-test.log",
+      "bytes": 1901,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-session-native-gates.ps1",
+      "bytes": 1899,
+      "files": 1
+    },
+    {
+      "path": "LICENSE-SCOPE.md",
+      "bytes": 1895,
+      "files": 1
+    },
+    {
+      "path": ".workbench/verify-p4-tiff.py",
+      "bytes": 1894,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-network-check.log",
+      "bytes": 1892,
+      "files": 1
+    },
+    {
+      "path": ".workbench/render-p4-docx-work.py",
+      "bytes": 1884,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-spreadsheet-profile-diagnostic.log",
+      "bytes": 1879,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/src/rand_token.rs",
+      "bytes": 1874,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-component-tests.log",
+      "bytes": 1873,
+      "files": 1
+    },
+    {
+      "path": ".workbench/render-p4-docx-format.py",
+      "bytes": 1866,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-presentation-jump-tests.log",
+      "bytes": 1855,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-structure-tests.log",
+      "bytes": 1840,
+      "files": 1
+    },
+    {
+      "path": ".workbench/render-p4-writer.py",
+      "bytes": 1833,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-next2-protocol-test.log",
+      "bytes": 1816,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-next2-protocol-test.log",
+      "bytes": 1816,
+      "files": 1
+    },
+    {
+      "path": "themes",
+      "bytes": 1798,
+      "files": 2
+    },
+    {
+      "path": ".workbench/release-next2-runtime-test.log",
+      "bytes": 1796,
+      "files": 1
+    },
+    {
+      "path": "README.md",
+      "bytes": 1790,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-storage-business.log",
+      "bytes": 1777,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/src/plugin-search.ts",
+      "bytes": 1776,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-runner-check.log",
+      "bytes": 1736,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-epub-converter-regression.log",
+      "bytes": 1735,
+      "files": 1
+    },
+    {
+      "path": ".workbench/verify-p4-pdf-stamp.py",
+      "bytes": 1733,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-runtime-shared-final.log",
+      "bytes": 1727,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p2-native-check.log",
+      "bytes": 1725,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-outcome-runtime-tests.log",
+      "bytes": 1722,
+      "files": 1
+    },
+    {
+      "path": ".workbench/make-p3-office-fixtures.py",
+      "bytes": 1719,
+      "files": 1
+    },
+    {
+      "path": ".workbench/verify-p4-docx-work.py",
+      "bytes": 1715,
+      "files": 1
+    },
+    {
+      "path": "eslint.config.mjs",
+      "bytes": 1704,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-spreadsheet-diagnostic-retest.log",
+      "bytes": 1700,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-spreadsheet-path-retest.log",
+      "bytes": 1700,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-spreadsheet-launcher-retest.log",
+      "bytes": 1699,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-spreadsheet-worker-retest.log",
+      "bytes": 1699,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-correction-protocol-final.log",
+      "bytes": 1692,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-workflow-protocol-regression.log",
+      "bytes": 1692,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-writer-sheet-component-regression-final.log",
+      "bytes": 1656,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-backend-session-native-burst.log",
+      "bytes": 1655,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-backend-check.log",
+      "bytes": 1655,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-process-final.log",
+      "bytes": 1653,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-package-integrity.json",
+      "bytes": 1651,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-backend-tests-final.log",
+      "bytes": 1632,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-worker-tests.log",
+      "bytes": 1625,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-business-closure.log",
+      "bytes": 1620,
+      "files": 1
+    },
+    {
+      "path": ".workbench/next3-pr-body.md",
+      "bytes": 1609,
+      "files": 1
+    },
+    {
+      "path": ".workbench/refactor-p4-docx-package.mjs",
+      "bytes": 1604,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-worker-source-check.log",
+      "bytes": 1576,
+      "files": 1
+    },
+    {
+      "path": "vitest.config.ts",
+      "bytes": 1574,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-outcome-native-business.log",
+      "bytes": 1563,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-tiff-component-tests.log",
+      "bytes": 1558,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/src/diagnostics.rs",
+      "bytes": 1557,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/icons/openbox-neon-48.png",
+      "bytes": 1548,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-archive-lock.log",
+      "bytes": 1546,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-task-runtime-permitted.log",
+      "bytes": 1506,
+      "files": 1
+    },
+    {
+      "path": ".workbench/inspect-lo-duplicates.py",
+      "bytes": 1504,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-writer-sheet-component-regression.log",
+      "bytes": 1483,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-writer-component-final.log",
+      "bytes": 1471,
+      "files": 1
+    },
+    {
+      "path": ".workbench/verify-p4-image.py",
+      "bytes": 1469,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-xlsx-parser-tests.log",
+      "bytes": 1468,
+      "files": 1
+    },
+    {
+      "path": ".workbench/make-p4-docx-fixture.py",
+      "bytes": 1457,
+      "files": 1
+    },
+    {
+      "path": ".workbench/verify-p4-theme-style.mjs",
+      "bytes": 1454,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-presentation-component-tests.log",
+      "bytes": 1441,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-next-data-test.log",
+      "bytes": 1426,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-next-data-test.log",
+      "bytes": 1426,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-searchable-independent.log",
+      "bytes": 1419,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-security-component-tests.log",
+      "bytes": 1414,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-backend-session-protocol.log",
+      "bytes": 1413,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-office-profiles-regression.log",
+      "bytes": 1409,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-backend-session-native-release-fixture.log",
+      "bytes": 1402,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-presentation-parts-tests.log",
+      "bytes": 1402,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-spreadsheet-components-full.log",
+      "bytes": 1399,
+      "files": 1
+    },
+    {
+      "path": ".workbench/extract-p4-text-styles.mjs",
+      "bytes": 1395,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-tiff-image-regression-final.log",
+      "bytes": 1393,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-office-tests.log",
+      "bytes": 1377,
+      "files": 1
+    },
+    {
+      "path": ".workbench/host-export-buffer-release.log",
+      "bytes": 1374,
+      "files": 1
+    },
+    {
+      "path": ".workbench/host-export-release.log",
+      "bytes": 1374,
+      "files": 1
+    },
+    {
+      "path": ".workbench/bump-p2.mjs",
+      "bytes": 1371,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-enhancement-worker.log",
+      "bytes": 1355,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-epub-order.log",
+      "bytes": 1353,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-session-native-lifecycle-diagnostic.log",
+      "bytes": 1329,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-direct-backend-source-check.log",
+      "bytes": 1316,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-service-result-regression.log",
+      "bytes": 1316,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-sheet-worker-normal-permissions.log",
+      "bytes": 1312,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-task-core-recovery-test.log",
+      "bytes": 1300,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/src/app-pages.ts",
+      "bytes": 1296,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-new-capability-deps.log",
+      "bytes": 1295,
+      "files": 1
+    },
+    {
+      "path": ".workbench/finish-theme-schema.mjs",
+      "bytes": 1295,
+      "files": 1
+    },
+    {
+      "path": ".workbench/cleanup-20261117",
+      "bytes": 1281,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-format-order-tests.log",
+      "bytes": 1275,
+      "files": 1
+    },
+    {
+      "path": "packages/cruciblebox-next2-ui/README.md",
+      "bytes": 1269,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-docx-component.log",
+      "bytes": 1264,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-task-store-test.log",
+      "bytes": 1260,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-cjk-font-properties.log",
+      "bytes": 1248,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-workflow-check.log",
+      "bytes": 1245,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-session-protocol-tests.log",
+      "bytes": 1238,
+      "files": 1
+    },
+    {
+      "path": ".workbench/mount-theme-editor.mjs",
+      "bytes": 1237,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-native.log",
+      "bytes": 1235,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-writer-component-context-fix.log",
+      "bytes": 1232,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-size-library.log",
+      "bytes": 1217,
+      "files": 1
+    },
+    {
+      "path": ".workbench/adapt-p3-layouts.mjs",
+      "bytes": 1212,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-task-core-test.log",
+      "bytes": 1205,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-task-core-test.log",
+      "bytes": 1205,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/src/instance_lock.rs",
+      "bytes": 1203,
+      "files": 1
+    },
+    {
+      "path": ".workbench/author-p4-theme-palette.mjs",
+      "bytes": 1202,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-runner-build.log",
+      "bytes": 1192,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-p5r-style-closure.log",
+      "bytes": 1189,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-workflow-worker-pagination.log",
+      "bytes": 1177,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-backend-tests.log",
+      "bytes": 1169,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-task-store-test.log",
+      "bytes": 1165,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-file-publication-test.log",
+      "bytes": 1150,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-file-publication-test.log",
+      "bytes": 1150,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-docx-clippy.log",
+      "bytes": 1137,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-p5r-style-validation.json",
+      "bytes": 1134,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-docx-independent-final.log",
+      "bytes": 1131,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-docx-independent.log",
+      "bytes": 1131,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-direct-conversion-tests.log",
+      "bytes": 1125,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-basic-closure.log",
+      "bytes": 1118,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-size-typecheck.log",
+      "bytes": 1115,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-independent-closure.log",
+      "bytes": 1110,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-archive-test.log",
+      "bytes": 1094,
+      "files": 1
+    },
+    {
+      "path": ".workbench/trim-old-conversion-adapter.mjs",
+      "bytes": 1092,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-image-document-tests.log",
+      "bytes": 1090,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-epub-worker-complete.log",
+      "bytes": 1086,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-workflow-worker.log",
+      "bytes": 1074,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/icons/openbox-neon-32.png",
+      "bytes": 1070,
+      "files": 1
+    },
+    {
+      "path": "packages/cruciblebox-next2-ui/LICENSE",
+      "bytes": 1068,
+      "files": 1
+    },
+    {
+      "path": "packages/cruciblebox-next2-native/LICENSE",
+      "bytes": 1068,
+      "files": 1
+    },
+    {
+      "path": "packages/cruciblebox-next2-build/LICENSE",
+      "bytes": 1068,
+      "files": 1
+    },
+    {
+      "path": "packages/cruciblebox-next2-api/LICENSE",
+      "bytes": 1068,
+      "files": 1
+    },
+    {
+      "path": "LICENSES",
+      "bytes": 1068,
+      "files": 1
+    },
+    {
+      "path": ".workbench/make-p4-paper-fixture.py",
+      "bytes": 1066,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-tiff-worker-tests.log",
+      "bytes": 1063,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-build-closure.log",
+      "bytes": 1060,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-searchable-check.log",
+      "bytes": 1048,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-native-complete.log",
+      "bytes": 1046,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-docx-manual-regeneration.log",
+      "bytes": 1032,
+      "files": 1
+    },
+    {
+      "path": ".workbench/document-non-ocr-smoke.log",
+      "bytes": 1030,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-business-basic-short-root.log",
+      "bytes": 1026,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-basic-ocr.log",
+      "bytes": 1021,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-tiff-component-final.log",
+      "bytes": 1017,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-navigation-check.log",
+      "bytes": 1017,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-sheet-worker-direct-test-launch.log",
+      "bytes": 1013,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-uninstall-tests.log",
+      "bytes": 1000,
+      "files": 1
+    },
+    {
+      "path": ".workbench/make-p4-sheets.py",
+      "bytes": 999,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-runner-test.log",
+      "bytes": 995,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-runner-test.log",
+      "bytes": 988,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-session-native-lifecycle.log",
+      "bytes": 982,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p7-repair-plugin-build.log",
+      "bytes": 978,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-workflow-worker-final.log",
+      "bytes": 976,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-workflow-pdf.log",
+      "bytes": 973,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-docx-background-test.log",
+      "bytes": 959,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-business-closure-final.log",
+      "bytes": 953,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-outcome-storage-business.log",
+      "bytes": 951,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-build-final.log",
+      "bytes": 935,
+      "files": 1
+    },
+    {
+      "path": ".workbench/document-build.log",
+      "bytes": 928,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-docx-diag.log",
+      "bytes": 928,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-spreadsheet-component-test.log",
+      "bytes": 928,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-docx-check.log",
+      "bytes": 920,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-cjk-font-workflow.log",
+      "bytes": 919,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-clippy.log",
+      "bytes": 916,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-sheet-worker-profile-layout-retest.log",
+      "bytes": 913,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-sheet-profile-control.log",
+      "bytes": 910,
+      "files": 1
+    },
+    {
+      "path": ".workbench/optional-runtime-catalog.json",
+      "bytes": 909,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-business-basic.log",
+      "bytes": 906,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/src/db.rs",
+      "bytes": 904,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-sheet-profile-short-dot.log",
+      "bytes": 893,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-sheet-short-profile-diagnostic.log",
+      "bytes": 892,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-outcome-control-final.log",
+      "bytes": 879,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-pause-native-business.log",
+      "bytes": 869,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-tiff-component-check.log",
+      "bytes": 866,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-final-worker-component-tests.log",
+      "bytes": 865,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-paper-component.log",
+      "bytes": 851,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-document-library-clippy.log",
+      "bytes": 849,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-workflow-worker-retest.log",
+      "bytes": 840,
+      "files": 1
+    },
+    {
+      "path": ".workbench/sync-p4-public-theme-sdk.mjs",
+      "bytes": 837,
+      "files": 1
+    },
+    {
+      "path": ".workbench/make-p4-writer.py",
+      "bytes": 831,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p7-repair-plugin-build-final.log",
+      "bytes": 829,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-direct-worker-ipc-tests.log",
+      "bytes": 828,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/icons/openbox-neon-24.png",
+      "bytes": 821,
+      "files": 1
+    },
+    {
+      "path": ".workbench/make-p4-tiff.py",
+      "bytes": 810,
+      "files": 1
+    },
+    {
+      "path": ".workbench/update-document-conversion-config.mjs",
+      "bytes": 809,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p7-repair-plugin-build-resumed.log",
+      "bytes": 800,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-native-lifecycle.log",
+      "bytes": 790,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-task-result-tests.log",
+      "bytes": 786,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-conversion-routes-tests.log",
+      "bytes": 785,
+      "files": 1
+    },
+    {
+      "path": ".workbench/docx-edit-tests.log",
+      "bytes": 780,
+      "files": 1
+    },
+    {
+      "path": ".workbench/inspect-p4-editor-dependencies.mjs",
+      "bytes": 779,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-business-basic-final.log",
+      "bytes": 778,
+      "files": 1
+    },
+    {
+      "path": ".workbench/mc-renderer-tests.log",
+      "bytes": 773,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-writer-sheet-worker-utf8-regression.log",
+      "bytes": 771,
+      "files": 1
+    },
+    {
+      "path": "tsconfig.test.json",
+      "bytes": 767,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-scan-component-tests.log",
+      "bytes": 764,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-stamp-worker.log",
+      "bytes": 756,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/src/plugin-identity.ts",
+      "bytes": 753,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/package.json",
+      "bytes": 751,
+      "files": 1
+    },
+    {
+      "path": ".workbench/bundle-p3-renderers.mjs",
+      "bytes": 750,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-archive-wire.log",
+      "bytes": 748,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-pr-body.md",
+      "bytes": 747,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/src/task_executor.rs",
+      "bytes": 746,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-components-clippy.log",
+      "bytes": 744,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-cjk-font-docx-work.log",
+      "bytes": 740,
+      "files": 1
+    },
+    {
+      "path": ".workbench/bundle-document-renderer.mjs",
+      "bytes": 732,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/cruciblebox-plugin-host/README.md",
+      "bytes": 725,
+      "files": 1
+    },
+    {
+      "path": ".workbench/make-p4-template.py",
+      "bytes": 719,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-independent.log",
+      "bytes": 719,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-pause-independent-check.log",
+      "bytes": 719,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-writer-sheet-utf8-regression.log",
+      "bytes": 714,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/src/marketplace-catalog.ts",
+      "bytes": 706,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-build-closure-final.log",
+      "bytes": 688,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-libreoffice-calc-impress-tests.log",
+      "bytes": 686,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-lifecycle-protocol.log",
+      "bytes": 686,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-native-publication-regression.log",
+      "bytes": 685,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-office-long-path.log",
+      "bytes": 682,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-work-component-tests.log",
+      "bytes": 681,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-security-worker-tests.log",
+      "bytes": 676,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-correction-worker.log",
+      "bytes": 675,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-docx-component-retest.log",
+      "bytes": 675,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-searchable-component.log",
+      "bytes": 675,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-pandoc-worker-tests.log",
+      "bytes": 674,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-office-text-order-fonts.log",
+      "bytes": 674,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-docx-native.log",
+      "bytes": 673,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-build.log",
+      "bytes": 672,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-text-format.log",
+      "bytes": 670,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-size-worker-final.log",
+      "bytes": 662,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-size-worker.log",
+      "bytes": 662,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-writer-component-tests.log",
+      "bytes": 661,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-stamp-component.log",
+      "bytes": 653,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/src/host_services.rs",
+      "bytes": 651,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-business-permitted.log",
+      "bytes": 648,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-correction-native.log",
+      "bytes": 642,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-writer-worker-tests.log",
+      "bytes": 642,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-sheet-worker-same-path-probe.log",
+      "bytes": 641,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/icons/openbox-neon-16.png",
+      "bytes": 635,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-security-component-final.log",
+      "bytes": 626,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-security-permissions-tests.log",
+      "bytes": 626,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-epub-worker-order-final.log",
+      "bytes": 623,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-client-only-final.log",
+      "bytes": 622,
+      "files": 1
+    },
+    {
+      "path": ".workbench/gif-editor-check.log",
+      "bytes": 614,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-final-native-clippy.log",
+      "bytes": 611,
+      "files": 1
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 606,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-paper-worker.log",
+      "bytes": 606,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-backend-session-native-release-fixture-final.log",
+      "bytes": 599,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-all-clippy.log",
+      "bytes": 593,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/windows/installer-hooks.nsh",
+      "bytes": 592,
+      "files": 1
+    },
+    {
+      "path": ".workbench/diary-check.log",
+      "bytes": 586,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-paper-worker-final.log",
+      "bytes": 583,
+      "files": 1
+    },
+    {
+      "path": "tsconfig.node.json",
+      "bytes": 579,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-native-sdk-test.log",
+      "bytes": 579,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-original-worker-build.log",
+      "bytes": 572,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-native-sdk-test.log",
+      "bytes": 572,
+      "files": 1
+    },
+    {
+      "path": ".workbench/turntable-check.log",
+      "bytes": 571,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/cruciblebox-plugin-host/Cargo.toml",
+      "bytes": 564,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-sheet-preview-budget-worker.log",
+      "bytes": 563,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-pause-result-recovery-final.log",
+      "bytes": 563,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-searchable-unit.log",
+      "bytes": 561,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-workflow-model-unit.log",
+      "bytes": 560,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/tsconfig.json",
+      "bytes": 554,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-epub-component-complete.log",
+      "bytes": 553,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-epub-component-final.log",
+      "bytes": 553,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-epub-component-order-final.log",
+      "bytes": 553,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-docx-native-final.log",
+      "bytes": 550,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-pandoc-runtime-tests.log",
+      "bytes": 545,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-docx-worker-final.log",
+      "bytes": 543,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-docx-worker.log",
+      "bytes": 543,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-epub-docx-regression.log",
+      "bytes": 543,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-epub-worker.log",
+      "bytes": 543,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-session-host-clippy.log",
+      "bytes": 542,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-outcome-lifecycle.log",
+      "bytes": 542,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-pause-lifecycle.log",
+      "bytes": 542,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-refrozen-lifecycle.log",
+      "bytes": 542,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-size-workflow-final.log",
+      "bytes": 541,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-size-workflow.log",
+      "bytes": 541,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-security-worker-final.log",
+      "bytes": 540,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-security-worker-legacy-tests.log",
+      "bytes": 540,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-searchable-worker.log",
+      "bytes": 538,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-workflow-long-report.log",
+      "bytes": 538,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-docx-worker-final.log",
+      "bytes": 536,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-docx-worker.log",
+      "bytes": 536,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-format-worker-order-final.log",
+      "bytes": 534,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-format-worker-tests.log",
+      "bytes": 534,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-work-worker-tests.log",
+      "bytes": 534,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-task-result-check-closure.log",
+      "bytes": 534,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-docx-background-retest.log",
+      "bytes": 533,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-docx-component-final.log",
+      "bytes": 533,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-docx-geometry-test.log",
+      "bytes": 533,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-docx-structure-regression.log",
+      "bytes": 531,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-searchable-stamp-regression.log",
+      "bytes": 531,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-stamp-regression.log",
+      "bytes": 531,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-stamp-unit-retest.log",
+      "bytes": 531,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-lifecycle-active.log",
+      "bytes": 531,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-lifecycle.log",
+      "bytes": 531,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p2-candidate-build.log",
+      "bytes": 527,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-scan-worker-tests.log",
+      "bytes": 525,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-format-integration-final.log",
+      "bytes": 519,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-office-text-order-options.log",
+      "bytes": 519,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-backend-session-fixture-release.log",
+      "bytes": 515,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-commit-gate.log",
+      "bytes": 505,
+      "files": 1
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 500,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/vite.config.ts",
+      "bytes": 486,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-business-build.log",
+      "bytes": 483,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-business-build.log",
+      "bytes": 483,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-unienv-config-build.log",
+      "bytes": 477,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-backend-session-js-task.log",
+      "bytes": 475,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-candidate-build.log",
+      "bytes": 472,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-direct-source-clippy.log",
+      "bytes": 472,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-session-native-lifecycle-wait.log",
+      "bytes": 468,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-identity-check.log",
+      "bytes": 468,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-cjk-font-check.log",
+      "bytes": 467,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-cjk-font-clippy.log",
+      "bytes": 467,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-format-clippy.log",
+      "bytes": 467,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-work-clippy.log",
+      "bytes": 467,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-correction-clippy-final.log",
+      "bytes": 467,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-docx-clippy.log",
+      "bytes": 467,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-enhancement-clippy.log",
+      "bytes": 467,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-size-clippy.log",
+      "bytes": 467,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-paper-clippy.log",
+      "bytes": 467,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-epub-clippy.log",
+      "bytes": 467,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-searchable-clippy.log",
+      "bytes": 467,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-security-clippy.log",
+      "bytes": 467,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-security-final-clippy.log",
+      "bytes": 467,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-scan-clippy.log",
+      "bytes": 467,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-tiff-clippy.log",
+      "bytes": 467,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-workflow-clippy.log",
+      "bytes": 467,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-writer-component-clippy.log",
+      "bytes": 467,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-archive-recovery-after.log",
+      "bytes": 458,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-pause-result-recovery.log",
+      "bytes": 425,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/icons/cruciblebox.svg",
+      "bytes": 424,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-ocr-bridge.log",
+      "bytes": 422,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-workflow-client-only.log",
+      "bytes": 422,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-office-long-closure.log",
+      "bytes": 418,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-lifecycle-complete.log",
+      "bytes": 412,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-service-result-fresh-runner.log",
+      "bytes": 407,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/dist/index.html",
+      "bytes": 398,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-docx-userunit.log",
+      "bytes": 397,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-correction-bridge.log",
+      "bytes": 394,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-runner-clippy.log",
+      "bytes": 392,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-runner-clippy.log",
+      "bytes": 385,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-runner-release.log",
+      "bytes": 383,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-format.log",
+      "bytes": 383,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-outcome-control.log",
+      "bytes": 379,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-unienv-config-rejection.log",
+      "bytes": 379,
+      "files": 1
+    },
+    {
+      "path": "packages/cruciblebox-next2-build/package.json",
+      "bytes": 378,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-runner-build.log",
+      "bytes": 376,
+      "files": 1
+    },
+    {
+      "path": ".workbench/document-frontend-check.log",
+      "bytes": 375,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-uno-probe.json",
+      "bytes": 372,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-native-fixture.log",
+      "bytes": 371,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-workflow-independent.log",
+      "bytes": 370,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-office-format.log",
+      "bytes": 368,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-task-runtime-recovery-clippy.log",
+      "bytes": 366,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-lifecycle-final.log",
+      "bytes": 364,
+      "files": 1
+    },
+    {
+      "path": "packages/cruciblebox-next2-api/package.json",
+      "bytes": 362,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-check.log",
+      "bytes": 345,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-format-final-clippy.log",
+      "bytes": 345,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-format-order-clippy.log",
+      "bytes": 345,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-work-final-clippy.log",
+      "bytes": 345,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-docx-clippy-final.log",
+      "bytes": 345,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-size-clippy-final.log",
+      "bytes": 345,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-docx-clippy-final.log",
+      "bytes": 345,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-scan-final-clippy.log",
+      "bytes": 345,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-tiff-final-clippy.log",
+      "bytes": 345,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-workflow-check-retest.log",
+      "bytes": 345,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-writer-final-clippy.log",
+      "bytes": 345,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-frontend-closure.log",
+      "bytes": 339,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-archive-extractor-tests.log",
+      "bytes": 337,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-archive-extractor-tests.log",
+      "bytes": 337,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-theme-manager-tests.log",
+      "bytes": 334,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-cjk-font-client-only.log",
+      "bytes": 331,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-correction-client-only.log",
+      "bytes": 331,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-docx-client-only.log",
+      "bytes": 331,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-size-client-only.log",
+      "bytes": 331,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-paper-client-only.log",
+      "bytes": 331,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-epub-client-only.log",
+      "bytes": 331,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-workflow-client-only-final.log",
+      "bytes": 331,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-control-native-loop.log",
+      "bytes": 331,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-gif-editor-tests.log",
+      "bytes": 330,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-correction-frontend.log",
+      "bytes": 327,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-tiff-frontend-tests.log",
+      "bytes": 327,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-cjk-font-frontend.log",
+      "bytes": 326,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-size-frontend.log",
+      "bytes": 326,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-frontend-complete.log",
+      "bytes": 326,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-writer-frontend-tests.log",
+      "bytes": 326,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-format-frontend-tests.log",
+      "bytes": 325,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-work-frontend-tests.log",
+      "bytes": 325,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-correction-frontend-final.log",
+      "bytes": 325,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-docx-frontend.log",
+      "bytes": 325,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-enhancement-frontend.log",
+      "bytes": 325,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-paper-frontend.log",
+      "bytes": 325,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-office-frontend-final.log",
+      "bytes": 325,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-security-frontend-final.log",
+      "bytes": 325,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-security-frontend-tests.log",
+      "bytes": 325,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-stamp-frontend-tests.log",
+      "bytes": 325,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-scan-frontend-tests.log",
+      "bytes": 325,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-text-tests.log",
+      "bytes": 323,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-document-engine-tests.log",
+      "bytes": 320,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/src/app.rs",
+      "bytes": 319,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-document-engine-tests.log",
+      "bytes": 319,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-document-ui-tests.log",
+      "bytes": 319,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-frontend-tests.log",
+      "bytes": 319,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p7-repair-mc-build.log",
+      "bytes": 319,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-diary-tests.log",
+      "bytes": 318,
+      "files": 1
+    },
+    {
+      "path": "packages/cruciblebox-next2-native/Cargo.toml",
+      "bytes": 316,
+      "files": 1
+    },
+    {
+      "path": "packages/cruciblebox-next2-ui/package.json",
+      "bytes": 315,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-uno-probe-normal.log",
+      "bytes": 314,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/capabilities/default.json",
+      "bytes": 313,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-turntable-tests.log",
+      "bytes": 306,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-presentation-independent.log",
+      "bytes": 305,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-unienv-tests.log",
+      "bytes": 301,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-unienv-tests.log",
+      "bytes": 301,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/index.html",
+      "bytes": 300,
+      "files": 1
+    },
+    {
+      "path": "tauri-frontend/src/main.tsx",
+      "bytes": 294,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-independent-check.log",
+      "bytes": 292,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-outcome-control-resumed.log",
+      "bytes": 290,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-independent-check-final.log",
+      "bytes": 288,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-business-extended.log",
+      "bytes": 286,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-sheet-format.log",
+      "bytes": 286,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-cjk-font-workflow-independent.log",
+      "bytes": 282,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-theme-format.log",
+      "bytes": 282,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-next-data-clippy.log",
+      "bytes": 273,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-next-data-clippy.log",
+      "bytes": 273,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-task-store-clippy.log",
+      "bytes": 265,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-format.log",
+      "bytes": 263,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-outcome-native-tools-final.log",
+      "bytes": 263,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-frontend-tests.log",
+      "bytes": 255,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-docx-frontend-final.log",
+      "bytes": 254,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-docx-frontend.log",
+      "bytes": 254,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-searchable-frontend.log",
+      "bytes": 254,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-workflow-frontend-final.log",
+      "bytes": 254,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-workflow-frontend.log",
+      "bytes": 254,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-sheet-tests.log",
+      "bytes": 253,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/build.rs",
+      "bytes": 252,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-docx-protocol.log",
+      "bytes": 252,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-office-frontend-tests.log",
+      "bytes": 252,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-workflow-panel.log",
+      "bytes": 249,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-session-candidate-build.log",
+      "bytes": 239,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-outcome-candidate-build.log",
+      "bytes": 239,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-backend-session-candidate-build.log",
+      "bytes": 238,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-workflow-typecheck.log",
+      "bytes": 233,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-pause-workflow-retry.log",
+      "bytes": 230,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-workflow-independent-final.log",
+      "bytes": 221,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-renderer-bundles.log",
+      "bytes": 218,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p7-repair-front-targeted.log",
+      "bytes": 216,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-notify-update.log",
+      "bytes": 214,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-workflow-clippy-final.log",
+      "bytes": 209,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-writer-final-all-targets.log",
+      "bytes": 209,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-tiff-image-regression.log",
+      "bytes": 205,
+      "files": 1
+    },
+    {
+      "path": ".prettierrc",
+      "bytes": 192,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-npm-sbom.log",
+      "bytes": 192,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-backend-session-fixture-clippy.log",
+      "bytes": 186,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-native-sdk-clippy.log",
+      "bytes": 185,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-runner-debug.log",
+      "bytes": 184,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-backend-clippy-final.log",
+      "bytes": 183,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-native-tools-final.log",
+      "bytes": 181,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-next2-protocol-clippy.log",
+      "bytes": 178,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-native-sdk-clippy.log",
+      "bytes": 178,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-next2-protocol-clippy.log",
+      "bytes": 178,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-runner-debug.log",
+      "bytes": 177,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-next2-runtime-clippy.log",
+      "bytes": 176,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-next2-runtime-clippy.log",
+      "bytes": 176,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-task-runtime-clippy.log",
+      "bytes": 174,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-repository-clippy.log",
+      "bytes": 170,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-repository-clippy.log",
+      "bytes": 170,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-task-core-recovery-clippy.log",
+      "bytes": 168,
+      "files": 1
+    },
+    {
+      "path": ".workbench/runner-export-release.log",
+      "bytes": 168,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-navigation-format.log",
+      "bytes": 160,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-package.log",
+      "bytes": 151,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-navigation-candidate-build.log",
+      "bytes": 142,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p7-repair-host-clippy.log",
+      "bytes": 142,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-backend-session-host-clippy-final.log",
+      "bytes": 141,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-publication-error-regression.log",
+      "bytes": 141,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-pause-candidate-build.log",
+      "bytes": 141,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-business-extended-final.log",
+      "bytes": 133,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-correction-manifest.log",
+      "bytes": 125,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-epub-independent.log",
+      "bytes": 122,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-theme-build.log",
+      "bytes": 122,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-paper-independent-final.log",
+      "bytes": 118,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-paper-independent.log",
+      "bytes": 118,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/src/task_runtime.rs",
+      "bytes": 117,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-independent-fixtures.log",
+      "bytes": 117,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-independent-fixtures.log",
+      "bytes": 117,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-correction-independent-final.log",
+      "bytes": 114,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-cjk-font-renderer.log",
+      "bytes": 113,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-format-renderer-build.log",
+      "bytes": 113,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-work-renderer-build.log",
+      "bytes": 113,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-correction-renderer-final.log",
+      "bytes": 113,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-docx-renderer.log",
+      "bytes": 113,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-size-renderer.log",
+      "bytes": 113,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-office-renderer-build.log",
+      "bytes": 113,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-paper-renderer.log",
+      "bytes": 113,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-docx-renderer.log",
+      "bytes": 113,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-searchable-renderer.log",
+      "bytes": 113,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-security-renderer-build.log",
+      "bytes": 113,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-security-renderer-final.log",
+      "bytes": 113,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-scan-renderer-build.log",
+      "bytes": 113,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-text-build.log",
+      "bytes": 113,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-tiff-renderer-build.log",
+      "bytes": 113,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-workflow-renderer-final.log",
+      "bytes": 113,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-workflow-renderer.log",
+      "bytes": 113,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-writer-renderer-build.log",
+      "bytes": 113,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-prepare.log",
+      "bytes": 112,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-cjk-font-independent.log",
+      "bytes": 108,
+      "files": 1
+    },
+    {
+      "path": ".npmrc",
+      "bytes": 105,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p7-repair-gif-final.log",
+      "bytes": 99,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/src/next_stream_storage.rs",
+      "bytes": 95,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-session-renderer-typecheck.log",
+      "bytes": 92,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-docx-independent-final.log",
+      "bytes": 87,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-docx-independent.log",
+      "bytes": 87,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-turntable-typecheck.log",
+      "bytes": 87,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-pause-result-recovery-paged.log",
+      "bytes": 85,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/tauri.base.conf.json",
+      "bytes": 78,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-archive-extractor-typecheck.log",
+      "bytes": 76,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-archive-extractor-typecheck.log",
+      "bytes": 76,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-unienv-config-rejection-resumed.log",
+      "bytes": 75,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-document-ui-build.log",
+      "bytes": 74,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-outcome-test-tool-reset.log",
+      "bytes": 74,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-file-publication-clippy.log",
+      "bytes": 73,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-task-core-clippy.log",
+      "bytes": 73,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-task-store-clippy.log",
+      "bytes": 73,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-runner-refresh.log",
+      "bytes": 73,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-file-publication-clippy.log",
+      "bytes": 73,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-task-core-clippy.log",
+      "bytes": 73,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-task-runtime-clippy.log",
+      "bytes": 73,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-theme-manager-typecheck.log",
+      "bytes": 72,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-theme-typecheck.log",
+      "bytes": 72,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-pause-result-capture.log",
+      "bytes": 71,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-result-capture.log",
+      "bytes": 71,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-gif-editor-typecheck.log",
+      "bytes": 69,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-size-independent-final.log",
+      "bytes": 68,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-size-independent.log",
+      "bytes": 68,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-pause-active-crash.log",
+      "bytes": 67,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-unienv-format.log",
+      "bytes": 65,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-archive-extractor-format.log",
+      "bytes": 64,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-document-engine-format.log",
+      "bytes": 64,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-diary-typecheck.log",
+      "bytes": 64,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-private-boundaries.log",
+      "bytes": 61,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-release-boundaries.log",
+      "bytes": 61,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-unienv-config-lifecycle.log",
+      "bytes": 61,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p2-lint.log",
+      "bytes": 59,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-document-engine-typecheck.log",
+      "bytes": 56,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-document-ui-check.log",
+      "bytes": 56,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-cjk-font-typecheck.log",
+      "bytes": 56,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-document-engine-typecheck.log",
+      "bytes": 56,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-format-typecheck.log",
+      "bytes": 56,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-typecheck.log",
+      "bytes": 56,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-work-typecheck.log",
+      "bytes": 56,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-correction-typecheck-final.log",
+      "bytes": 56,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-correction-typecheck-final2.log",
+      "bytes": 56,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-correction-typecheck.log",
+      "bytes": 56,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-docx-typecheck.log",
+      "bytes": 56,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-image-size-typecheck-final.log",
+      "bytes": 56,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-typecheck-closure.log",
+      "bytes": 56,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-paper-typecheck.log",
+      "bytes": 56,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-security-typecheck-final.log",
+      "bytes": 56,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-security-typecheck.log",
+      "bytes": 56,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-stamp-typecheck.log",
+      "bytes": 56,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-scan-typecheck.log",
+      "bytes": 56,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-text-typecheck.log",
+      "bytes": 56,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-tiff-typecheck.log",
+      "bytes": 56,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-writer-typecheck.log",
+      "bytes": 56,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-unienv-typecheck.log",
+      "bytes": 47,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-unienv-typecheck.log",
+      "bytes": 47,
+      "files": 1
+    },
+    {
+      "path": ".gitattributes",
+      "bytes": 45,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-libreoffice-extraction.log",
+      "bytes": 42,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-control.log",
+      "bytes": 30,
+      "files": 1
+    },
+    {
+      "path": ".workbench/mc-ci.log",
+      "bytes": 29,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/.gitignore",
+      "bytes": 28,
+      "files": 1
+    },
+    {
+      "path": ".workbench/diary-ci.log",
+      "bytes": 28,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-editor-dependency-install.log",
+      "bytes": 28,
+      "files": 1
+    },
+    {
+      "path": ".workbench/document-ci.log",
+      "bytes": 27,
+      "files": 1
+    },
+    {
+      "path": ".workbench/gif-editor-ci.log",
+      "bytes": 27,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-archive-extractor-dependencies.log",
+      "bytes": 27,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-unienv-dependencies.log",
+      "bytes": 27,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-theme-dependencies.log",
+      "bytes": 27,
+      "files": 1
+    },
+    {
+      "path": ".workbench/turntable-ci.log",
+      "bytes": 27,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-table-dependency-install.log",
+      "bytes": 25,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p3-ui-format.log",
+      "bytes": 24,
+      "files": 1
+    },
+    {
+      "path": ".nvmrc",
+      "bytes": 9,
+      "files": 1
+    },
+    {
+      "path": "src-tauri/cruciblebox-plugin-host/.gitignore",
+      "bytes": 8,
+      "files": 1
+    },
+    {
+      "path": ".workbench/attestation-verify.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-archive-recovery-before.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-file-publication-fmt.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-fixed-business.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-fixed-diagnostics.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-fixed-extended.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-host-fmt.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-native-sdk-fmt.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-next-data-fmt.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-next2-protocol-fmt.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-next2-runtime-fmt.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-p7-fixtures.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-repository-fmt.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-runner-fmt.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-task-core-fmt.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-task-runtime-fmt.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/completion-task-store-fmt.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/document-format.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/installer-attestation-verify.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p0-document-dependency-metadata.json",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p1-rust-fmt.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-diffcheck.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-docx-stage.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-git-stage.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-main-fmt-final.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-office-typecheck.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-docx-typecheck.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-searchable-typecheck.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-pdf-typecheck.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-plugin-diffcheck-warnings.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-rich-completion-diffcheck.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-rich-completion-stage.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-sheet-typecheck.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-text-diffcheck.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-text-stage.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-workflow-typecheck-final.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p4-workflow-typecheck-pagination.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-outcome-storage-ordered.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-pause-control.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-pause-storage-business.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/p5-storage-business-final.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-file-publication-fmt.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-fixed-diagnostics.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-host-fmt.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-native-sdk-fmt.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-next-data-fmt.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-next2-protocol-fmt.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-next2-runtime-fmt.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-p7-fixtures.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-repository-fmt.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-runner-fmt.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-sdk-delivery.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-task-core-fmt.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-task-runtime-fmt.log",
+      "bytes": 0,
+      "files": 1
+    },
+    {
+      "path": ".workbench/release-task-store-fmt.log",
+      "bytes": 0,
+      "files": 1
+    }
+  ],
+  "links": [
+    ".workbench/temp/cruciblebox-txn-stage-symlink/source/evil",
+    ".workbench/temp/cruciblebox-txn-stage-node-modules/source/node_modules/.pnpm/linked-package",
+    ".workbench/temp/cruciblebox-install-test-next3-ipc-integration-7644/payload.bin",
+    ".workbench/temp/cruciblebox-install-test-next3-ipc-integration-6280/payload.bin",
+    ".workbench/temp/cruciblebox-install-test-next3-ipc-integration-47768/payload.bin",
+    ".workbench/temp/cruciblebox-install-test-next3-ipc-integration-41920/payload.bin",
+    ".workbench/temp/cruciblebox-install-test-next3-ipc-integration-41524/payload.bin",
+    ".workbench/temp/cruciblebox-install-test-next3-ipc-integration-39704/payload.bin",
+    ".workbench/temp/cruciblebox-install-test-next3-ipc-integration-38096/payload.bin",
+    ".workbench/temp/cruciblebox-install-test-next3-ipc-integration-37988/payload.bin",
+    ".workbench/temp/cruciblebox-install-test-next3-ipc-integration-37812/payload.bin",
+    ".workbench/temp/cruciblebox-install-test-next3-ipc-integration-37412/payload.bin",
+    ".workbench/temp/cruciblebox-install-test-next3-ipc-integration-37140/payload.bin",
+    ".workbench/temp/cruciblebox-install-test-next3-ipc-integration-36708/payload.bin",
+    ".workbench/temp/cruciblebox-install-test-next3-ipc-integration-36364/payload.bin",
+    ".workbench/temp/cruciblebox-install-test-next3-ipc-integration-35564/payload.bin",
+    ".workbench/temp/cruciblebox-install-test-next3-ipc-integration-30264/payload.bin",
+    ".workbench/temp/cruciblebox-install-test-next3-ipc-integration-24544/payload.bin",
+    ".workbench/temp/cruciblebox-install-test-next3-ipc-integration-20256/payload.bin",
+    ".workbench/temp/cruciblebox-install-test-next3-ipc-integration-19012/payload.bin",
+    ".workbench/temp/cruciblebox-install-test-next3-ipc-integration-17200/payload.bin",
+    ".workbench/temp/cruciblebox-install-test-next3-file-download-6280/input/link.txt",
+    ".workbench/temp/cruciblebox-install-test-next3-file-download-4948/input/link.txt",
+    ".workbench/temp/cruciblebox-install-test-next3-file-download-48556/input/link.txt",
+    ".workbench/temp/cruciblebox-install-test-next3-file-download-46096/input/link.txt",
+    ".workbench/temp/cruciblebox-install-test-next3-file-download-45792/input/link.txt",
+    ".workbench/temp/cruciblebox-install-test-next3-file-download-41920/input/link.txt",
+    ".workbench/temp/cruciblebox-install-test-next3-file-download-41524/input/link.txt",
+    ".workbench/temp/cruciblebox-install-test-next3-file-download-39704/input/link.txt",
+    ".workbench/temp/cruciblebox-install-test-next3-file-download-38096/input/link.txt",
+    ".workbench/temp/cruciblebox-install-test-next3-file-download-37988/input/link.txt",
+    ".workbench/temp/cruciblebox-install-test-next3-file-download-37812/input/link.txt",
+    ".workbench/temp/cruciblebox-install-test-next3-file-download-37412/input/link.txt",
+    ".workbench/temp/cruciblebox-install-test-next3-file-download-37140/input/link.txt",
+    ".workbench/temp/cruciblebox-install-test-next3-file-download-36708/input/link.txt",
+    ".workbench/temp/cruciblebox-install-test-next3-file-download-36364/input/link.txt",
+    ".workbench/temp/cruciblebox-install-test-next3-file-download-30264/input/link.txt",
+    ".workbench/temp/cruciblebox-install-test-next3-file-download-24544/input/link.txt",
+    ".workbench/temp/cruciblebox-install-test-next3-file-download-17200/input/link.txt",
+    ".workbench/temp/cb-next-pair-Z0sZkj/data-alias",
+    ".workbench/temp/cb-next-pair-Z0sZkj/old-data/redirect",
+    ".workbench/temp/cb-next-pair-VsTqAp/data-alias",
+    ".workbench/temp/cb-next-pair-VsTqAp/old-data/redirect",
+    ".workbench/temp/cb-next-pair-UwEBAr/data-alias",
+    ".workbench/temp/cb-next-pair-UwEBAr/old-data/redirect",
+    ".workbench/temp/cb-next-pair-uS0kIV/data-alias",
+    ".workbench/temp/cb-next-pair-uS0kIV/old-data/redirect",
+    ".workbench/temp/cb-next-pair-SyiNv6/data-alias",
+    ".workbench/temp/cb-next-pair-SyiNv6/old-data/redirect",
+    ".workbench/temp/cb-next-pair-QuKWDf/data-alias",
+    ".workbench/temp/cb-next-pair-PTeCMF/data-alias",
+    ".workbench/temp/cb-next-pair-PTeCMF/old-data/redirect",
+    ".workbench/temp/cb-next-pair-OGPAxG/data-alias",
+    ".workbench/temp/cb-next-pair-OGPAxG/old-data/redirect",
+    ".workbench/temp/cb-next-pair-Nlw2TU/data-alias",
+    ".workbench/temp/cb-next-pair-Nlw2TU/old-data/redirect",
+    ".workbench/temp/cb-next-pair-MWPb50/data-alias",
+    ".workbench/temp/cb-next-pair-MWPb50/old-data/redirect",
+    ".workbench/temp/cb-next-pair-LmNBrK/data-alias",
+    ".workbench/temp/cb-next-pair-lIJyB1/data-alias",
+    ".workbench/temp/cb-next-pair-lIJyB1/old-data/redirect",
+    ".workbench/temp/cb-next-pair-ld2cLP/data-alias",
+    ".workbench/temp/cb-next-pair-ld2cLP/old-data/redirect",
+    ".workbench/temp/cb-next-pair-Kqmd1m/data-alias",
+    ".workbench/temp/cb-next-pair-Kqmd1m/old-data/redirect",
+    ".workbench/temp/cb-next-pair-KL1kU7/data-alias",
+    ".workbench/temp/cb-next-pair-KL1kU7/old-data/redirect",
+    ".workbench/temp/cb-next-pair-JWAYsm/data-alias",
+    ".workbench/temp/cb-next-pair-JWAYsm/old-data/redirect",
+    ".workbench/temp/cb-next-pair-Itlfst/data-alias",
+    ".workbench/temp/cb-next-pair-Itlfst/old-data/redirect",
+    ".workbench/temp/cb-next-pair-inVMtY/data-alias",
+    ".workbench/temp/cb-next-pair-inVMtY/old-data/redirect",
+    ".workbench/temp/cb-next-pair-IHrGwT/data-alias",
+    ".workbench/temp/cb-next-pair-IHrGwT/old-data/redirect",
+    ".workbench/temp/cb-next-pair-H3gmm8/data-alias",
+    ".workbench/temp/cb-next-pair-H3gmm8/old-data/redirect",
+    ".workbench/temp/cb-next-pair-gPama2/data-alias",
+    ".workbench/temp/cb-next-pair-gPama2/old-data/redirect",
+    ".workbench/temp/cb-next-pair-Dq8tOY/data-alias",
+    ".workbench/temp/cb-next-pair-Dq8tOY/old-data/redirect",
+    ".workbench/temp/cb-next-pair-DJkpRW/data-alias",
+    ".workbench/temp/cb-next-pair-DJkpRW/old-data/redirect",
+    ".workbench/temp/cb-next-pair-d3b4dD/data-alias",
+    ".workbench/temp/cb-next-pair-d3b4dD/old-data/redirect",
+    ".workbench/temp/cb-next-pair-crNe0s/data-alias",
+    ".workbench/temp/cb-next-pair-crNe0s/old-data/redirect",
+    ".workbench/temp/cb-next-pair-cdUxAc/data-alias",
+    ".workbench/temp/cb-next-pair-cdUxAc/old-data/redirect",
+    ".workbench/temp/cb-next-pair-aSm7Ba/data-alias",
+    ".workbench/temp/cb-next-pair-aSm7Ba/old-data/redirect",
+    ".workbench/temp/cb-next-pair-aJO0l7/data-alias",
+    ".workbench/temp/cb-next-pair-aJO0l7/old-data/redirect",
+    ".workbench/temp/cb-next-pair-a6UD3p/data-alias",
+    ".workbench/temp/cb-next-pair-a6UD3p/old-data/redirect",
+    ".workbench/temp/cb-next-pair-8QWmSc/data-alias",
+    ".workbench/temp/cb-next-pair-8QWmSc/old-data/redirect",
+    ".workbench/temp/cb-next-pair-7xlCgJ/data-alias",
+    ".workbench/temp/cb-next-pair-7xlCgJ/old-data/redirect",
+    ".workbench/temp/cb-next-pair-7Au7SU/data-alias",
+    ".workbench/temp/cb-next-pair-77Wl7e/data-alias",
+    ".workbench/temp/cb-next-pair-77Wl7e/old-data/redirect",
+    ".workbench/temp/cb-next-pair-5xyI1U/data-alias",
+    ".workbench/temp/cb-next-pair-5xyI1U/old-data/redirect",
+    ".workbench/temp/cb-next-pair-5nr8yF/data-alias",
+    ".workbench/temp/cb-next-pair-5nr8yF/old-data/redirect",
+    ".workbench/temp/cb-next-pair-3g3jPY/data-alias",
+    ".workbench/temp/cb-next-pair-3g3jPY/old-data/redirect",
+    ".workbench/2.1.1-release-20261105/runtime/unienv-tools/node/current",
+    ".workbench/2.1.1-p7-repair/runtime/unienv-tools/node/current",
+    ".workbench/2.1.1-p6/runtime/unienv-tools/node/current",
+    ".workbench/2.1.1-p5/runtime/unienv-tools/node/current"
+  ]
+}
