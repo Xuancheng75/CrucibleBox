@@ -2,7 +2,7 @@
 
 Windows 10/11 x64 可扩展工具箱，基于 Tauri 2、Rust、React 与 SQLite。当前源码为 [2.3.3](docs/2.3.3-update-notes.md)，沿用 Manifest 7、API 7、wire 5 和数据 schema 1。
 
-[下载最新正式版](https://github.com/Xuancheng75/CrucibleBox/releases/latest) · [历史交付记录](docs/2.2.0-update-notes.md#v2-2-0-delivery)
+[下载最新正式版](https://github.com/Xuancheng75/CrucibleBox/releases/latest) · [版本索引](docs/version-history.md) · [官方插件](https://github.com/Xuancheng75/CrucibleBox/releases/tag/official-plugins)
 
 底座提供插件安装与管理、隔离界面、JS/原生 backend 生命周期、通用存储与配置、任务、文件引用、网络、主题和资源包。业务功能通过独立插件补充；宿主不包含业务插件源码、业务 worker、模型或按插件名称分支的执行规则。
 
