@@ -1,24 +1,59 @@
 # CrucibleBox
 
-Windows 10/11 x64 可扩展工具箱，基于 Tauri 2、Rust、React 与 SQLite。当前源码为 [2.3.3](docs/2.3.3-update-notes.md)，沿用 Manifest 7、API 7、wire 5 和数据 schema 1。
+CrucibleBox 是一个给 Windows 10 / 11（64 位）用的桌面工具箱。你可以用它剪 GIF、做个转盘抽签，或者给工具箱换个主题。需要哪个工具，就装哪个插件。
 
-[下载最新正式版](https://github.com/Xuancheng75/CrucibleBox/releases/latest) · [版本索引](docs/version-history.md) · [官方插件](https://github.com/Xuancheng75/CrucibleBox/releases/tag/official-plugins)
+[下载便携版](https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-v2.3.3/CrucibleBox_2.3.3_win-x64-portable.zip) · [下载安装版](https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-v2.3.3/CrucibleBox_2.3.3_x64-setup.exe) · [下载插件合集](https://github.com/Xuancheng75/CrucibleBox/releases/download/tauri-v2.3.3/CrucibleBox_2.3.3_plugins.zip)
 
-底座提供插件安装与管理、隔离界面、JS/原生 backend 生命周期、通用存储与配置、任务、文件引用、网络、主题和资源包。业务功能通过独立插件补充；宿主不包含业务插件源码、业务 worker、模型或按插件名称分支的执行规则。
+上面的下载链接对应 **2.3.3**。[查看最新版本](https://github.com/Xuancheng75/CrucibleBox/releases/latest)
 
-关闭主窗口默认完全退出。可在设置的「常规」中启用关闭主窗口后留在系统托盘，并从托盘菜单恢复或完全退出。具体产品取舍见 [开发方向](docs/product-direction.md)。
+## 第一次用，从这里开始
 
-- [架构](docs/architecture.md)
-- [Next 3.0 版本策略与 P0–P3 复核](docs/2.2.0-test-notes.md#v2-2-0-p0-p3-recheck)
-- [P4 公共能力与 P5 开发工具](docs/2.2.0-plan-and-progress.md#v2-2-0-p4-p5)
-- [P5/P6 固定宿主验收](docs/2.2.0-test-notes.md#v2-2-0-p5-p6)
-- [当前 P7/P8 状态](docs/2.2.0-plan-and-progress.md#v2-2-0-p7-p8)
-- [支持的插件与公共能力](docs/plugin-sdk.md)
-- [API 索引](docs/plugin-api-reference.md) · [Provider 指南](docs/provider-guide.md)
-- [维护交接](docs/ai-maintenance.md) · [测试指南](docs/testing.md) · [数据迁移](docs/next3-migration.md)
-- [开发与验证](docs/development.md)
-- [安全边界](docs/security-model.md)
-- [安装与恢复](docs/install-recovery.md)
-- [本地交付](docs/release-runbook.md)
+1. **打开工具箱。** 想免安装就选便携版，把 ZIP 完整解压到自己能写入的文件夹，双击里面的 `CrucibleBox.exe`。想用安装版就下载 Setup，按提示安装。两种选一种即可。
+2. **装一个工具。** 第一次打开时，工作台可能是空的。点左侧的「插件市场」，找到想用的插件，点「获取」。下载完成后，查看它需要的权限，确认安装。
+3. **开始用。** 回到「工作台」，选中刚装好的插件，点「打开插件」。如果看到的是「启用插件」，先点一下启用。
 
-公共 SDK/协议及明确列出的通用组件采用 MIT，宿主采用 AGPL-3.0-only，详见 LICENSE-SCOPE.md。旧代码保留 Git 历史；归档资料由独立插件仓库管理。
+比如你想裁掉 GIF 四周的空白，就装「GIF 动画编辑」，在插件里导入 GIF，选好要保留的区域，裁剪后导出。
+
+## 现在有哪些工具？
+
+| 插件 | 可以用来做什么 |
+| --- | --- |
+| GIF 动画编辑 | 逐帧查看和编辑 GIF、裁剪画面、旋转图片，或修复上一帧留下的残影。 |
+| 随机决策 | 把备选项填进转盘，转一下决定午饭吃什么。可以给选项设置不同的抽中概率，也可以直接掷骰子。 |
+| 主题管理 | 切换内置主题，或导入以前保存的主题。主题包里有图片时，先解压，再一起选中 JSON 文件和图片。 |
+
+### 不方便联网时怎么装插件？
+
+提前下载上面的插件合集，和工具箱一起拷到要用的电脑上。**工具箱便携版要解压，插件合集保留 ZIP 原样。**
+
+在「工作台」点「导入插件」→「选择插件包或官方合集」，选中合集 ZIP，勾选需要的工具，再点「逐项确认安装」。只想下载一个工具，也可以去[官方插件页](https://github.com/Xuancheng75/CrucibleBox/releases/tag/official-plugins)选择单独的 ZIP，用同一个入口导入。
+
+## 日常使用
+
+- **快速打开工具**　按 `Ctrl + K`，输入插件名或拼音，按回车打开。常用的插件可以在工作台的「更多」里选「固定到快捷搜索」。
+- **查看下载进度**　打开左侧的「任务中心」。下载失败时可以查看原因。如果连插件列表都加载不出来，先在「插件市场」点「刷新」，再检查「设置 → 下载网络」里的代理设置。
+- **关掉窗口后继续运行**　默认点关闭就会退出。想让工具箱留在后台，打开「设置 → 常规」，勾选「关闭主窗口后留在系统托盘」。之后可以从任务栏右下角的托盘菜单重新打开或彻底退出。
+
+## 怎么更新？换电脑怎么办？
+
+**更新插件**　在「插件市场」选「可更新」，可以单独更新，也可以点「全部更新」。插件和工具箱分开更新。
+
+**更新安装版**　在「设置 → 常规 → 应用更新」点「检查更新」，按提示下载和安装。
+
+**更新便携版**　先彻底退出工具箱，把新版解压到另一个文件夹。将新版的 `CrucibleBox.exe` 和 `App` 文件夹复制到旧目录，提示时覆盖同名文件。保留原来的 `Data`、`Plugins` 和其他个人文件，别先删掉旧目录。
+
+**把便携版搬到另一台电脑**　退出后复制整个工具箱文件夹。只复制 EXE 会漏掉程序组件、插件和设置。自己另存到工具箱目录以外的文件，需要另外带走。
+
+## 从旧版升级前，请留意
+
+2.3.3 移除了工具箱里的 AI 助手、项目管理和「发送到」入口。现在要处理文件，请先打开对应的插件，再从插件里选文件。主题管理 1.2.0 保留主题选择和导入，移除了编辑和导出。
+
+日记与笔记、压缩与解压、Document Engine、Math Structure Lab、Minecraft 整合包转换器和 UniEnv 已停止维护并从市场下架。下架不会自动卸载你装过的插件，也不会删除已有数据。如果仍依赖旧功能，建议先保留原来的便携版目录。
+
+[各版本有什么变化](docs/version-history.md) · [2.3.3 更新说明](docs/2.3.3-update-notes.md) · [安装与恢复](docs/install-recovery.md)
+
+## 开发与许可
+
+想写插件可以从[插件开发指南](docs/plugin-sdk.md)和 [API 索引](docs/plugin-api-reference.md)开始。想从源码构建工具箱，请看[开发说明](docs/development.md)、[架构](docs/architecture.md)和[安全模型](docs/security-model.md)。
+
+工具箱主程序采用 AGPL-3.0-only，公共 SDK、协议及指定组件采用 MIT。详见[许可范围](LICENSE-SCOPE.md)。
